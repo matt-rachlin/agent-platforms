@@ -1,0 +1,33 @@
+schema_version: 1
+name: default-workspace
+single_operator: true
+models:
+  remote_allowed: true
+  provider_allow: []
+  provider_deny: []
+  max_run_cost_usd: 50
+agents:
+  ad_hoc_enabled: true
+  max_depth: 4
+  max_instances_per_run: 16
+  service_agents_enabled: false
+tools:
+  maximum_side_effect_without_approval: workspace_write
+  external_write_requires_approval: true
+  destructive_requires_approval: true
+network:
+  default: deny
+  approval_scope: execution_job
+filesystem:
+  writable_roots: [worktrees, runs, scratch]
+  protected_roots: [.harness/policies, .harness/manifests, artifacts]
+memory:
+  durable_write_mode: candidate
+  operator_approval_required_for_sensitive: true
+artifacts:
+  immutable_after_promotion: true
+execution:
+  default_sandbox_profile: workspace-development
+  privileged_containers: false
+  host_pid: false
+  container_socket_mount: false

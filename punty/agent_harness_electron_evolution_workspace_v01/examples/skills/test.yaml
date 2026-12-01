@@ -1,0 +1,53 @@
+skill_id: skill_system_test
+name: test
+title: Focused test pass
+description: Resolve and run the relevant test set and return structured evidence.
+version: 2.0.1
+command: test
+aliases: []
+namespace: system
+scope: system
+owner: agent-harness
+status: enabled
+execution:
+  mode: workflow
+  workflow_ref: workflow://focused-test
+instructions:
+  entrypoint: instructions.md
+  modules: []
+capability_policy:
+  required:
+  - workspace.read
+  - test.run
+  approval_class: none
+arguments_schema:
+  type: object
+  properties:
+    changed:
+      type: boolean
+    pattern:
+      type: string
+result_schema:
+  type: object
+  required:
+  - status
+  - test_count
+  - evidence_refs
+  properties:
+    status:
+      enum:
+      - passed
+      - failed
+    test_count:
+      type: integer
+    evidence_refs:
+      type: array
+limits:
+  max_cost_usd: 1.0
+  max_seconds: 1800
+  max_tool_calls: 20
+compatibility: {}
+evaluations:
+- eval://test-skill-v2
+provenance:
+  source: builtin

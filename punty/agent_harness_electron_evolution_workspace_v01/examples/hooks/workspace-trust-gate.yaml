@@ -1,0 +1,32 @@
+hook_id: hook_workspace_trust_gate
+name: workspace-trust-gate
+title: Workspace trust gate
+version: 1.0.0
+lifecycle_point: workspace.before_trust
+kind: validator
+scope: system
+status: enabled
+priority: 0
+before: []
+after: []
+conditions: {}
+execution:
+  mode: builtin
+  handler_ref: harness.hooks.workspace_trust
+  synchronous: true
+  timeout_ms: 2000
+failure_policy: fail_closed
+retry_policy:
+  max_attempts: 1
+required_capabilities: []
+secret_refs: []
+input_schema:
+  type: object
+output_schema:
+  type: object
+  required:
+  - decision
+mutation_policy:
+  allowed: false
+provenance:
+  source: builtin

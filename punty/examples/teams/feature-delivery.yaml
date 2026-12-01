@@ -1,0 +1,39 @@
+schema_version: 1
+name: feature-delivery
+description: Root architect coordinates implementation, testing, security review, and integration.
+topology: hierarchical
+root:
+  agent: root-architect
+members:
+  - slot: implementer
+    selector:
+      tags_all: [implementation]
+    min: 1
+    max: 3
+    optional: false
+  - slot: tester
+    agent: test-engineer
+    min: 1
+    max: 1
+    optional: false
+  - slot: security
+    agent: security-reviewer
+    min: 1
+    max: 1
+    optional: false
+  - slot: integration
+    agent: integration-engineer
+    min: 1
+    max: 1
+    optional: false
+coordination:
+  routing: root-assigns-by-task
+  join: evidence-first-integration
+  messages: [delegate, status, challenge, review_request, review_result, handoff]
+  failure_policy: preserve-worktree-and-reassign
+  evaluation: feature-delivery-gate
+limits:
+  max_agents: 8
+  max_parallel: 4
+  max_cost_usd: 40
+  max_wall_seconds: 21600

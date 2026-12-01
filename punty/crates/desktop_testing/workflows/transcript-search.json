@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "name": "transcript-search",
+  "scenario": "full-workbench",
+  "steps": [
+    {
+      "id": "focus-search",
+      "action": "click",
+      "target": "transcript.search"
+    },
+    {
+      "id": "type-query",
+      "action": "type",
+      "target": "transcript.search",
+      "text": "plan",
+      "replace": true
+    },
+    {
+      "id": "wait-query",
+      "action": "wait_for",
+      "target": "transcript.search",
+      "state": "value_equals",
+      "value": "plan"
+    },
+    {
+      "id": "capture-filtered",
+      "action": "screenshot",
+      "name": "filtered"
+    },
+    {
+      "id": "select-query",
+      "action": "key",
+      "keystroke": "ctrl-a"
+    },
+    {
+      "id": "clear-query",
+      "action": "key",
+      "keystroke": "backspace"
+    },
+    {
+      "id": "wait-cleared",
+      "action": "wait_for",
+      "target": "transcript.search",
+      "state": "value_equals",
+      "value": ""
+    },
+    {
+      "id": "capture-cleared",
+      "action": "screenshot",
+      "name": "cleared"
+    }
+  ]
+}

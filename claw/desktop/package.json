@@ -1,0 +1,57 @@
+{
+  "name": "claw-chat",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "dev:electron": "concurrently \"vite\" \"sleep 2 && electron .\"",
+    "build": "tsc && vite build",
+    "build:electron": "tsc && vite build && electron-builder",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "allotment": "^1.20.5",
+    "cmdk": "^1.1.1",
+    "highlight.js": "^11.11.1",
+    "mermaid": "^11.13.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "react-markdown": "^9",
+    "rehype-highlight": "^7",
+    "remark-gfm": "^4",
+    "unicode-emoji-json": "^0.8.0",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1",
+    "@tailwindcss/vite": "^4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^4",
+    "concurrently": "^9",
+    "electron": "^36",
+    "electron-builder": "^26",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vite": "^6"
+  },
+  "build": {
+    "appId": "dev.claw.chat",
+    "productName": "Claw Chat",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility"
+    }
+  }
+}

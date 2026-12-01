@@ -1,0 +1,25 @@
+set shell := ["bash", "-cu"]
+
+help:
+  @just --list
+
+bootstrap:
+  ./scripts/bootstrap-local.sh --dependencies-only
+
+dev-api:
+  PYTHONPATH=src python3 -m uvicorn punty.api.app:create_app --factory --reload --host "${PUNTY_HOST:-127.0.0.1}" --port "${PUNTY_PORT:-8000}"
+
+dev-web:
+  npm --prefix apps/web run dev
+
+test:
+  PYTHONPATH=src python3 -m pytest
+
+check:
+  make check
+
+doctor:
+  PYTHONPATH=src python3 -m punty.cli doctor
+
+seed:
+  PYTHONPATH=src python3 scripts/seed-demo.py --reset

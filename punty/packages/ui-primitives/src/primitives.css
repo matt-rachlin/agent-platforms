@@ -1,0 +1,107 @@
+@import "@punty/design-tokens/tokens.css";
+
+.ah-surface {
+  min-width: 0;
+  min-height: 0;
+  border: var(--punty-border-default) solid var(--punty-color-glass-border);
+  border-radius: var(--punty-radius-panel);
+}
+
+.ah-tone-environment {
+  color: var(--punty-color-neutral);
+  background: var(--punty-material-smoked-glass);
+  box-shadow: var(--punty-elevation-surface);
+  backdrop-filter: blur(var(--punty-blur-sidebar)) saturate(115%);
+}
+
+.ah-tone-reading {
+  color: var(--punty-color-ink);
+  background: var(--punty-material-matte-mist);
+  border-color: var(--punty-color-rule);
+}
+
+.ah-tone-raised {
+  color: var(--punty-color-ink);
+  background: var(--punty-material-raised-neutral);
+  border-color: var(--punty-color-rule);
+  box-shadow: var(--punty-elevation-raised);
+}
+
+.ah-tone-overlay {
+  color: var(--punty-color-neutral);
+  background: var(--punty-material-smoke-overlay);
+  box-shadow: var(--punty-elevation-floating);
+}
+
+.ah-stack {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.ah-stack-row { flex-direction: row; }
+.ah-stack-column { flex-direction: column; }
+.ah-gap-1 { gap: var(--punty-space-1); }
+.ah-gap-2 { gap: var(--punty-space-2); }
+.ah-gap-3 { gap: var(--punty-space-3); }
+.ah-gap-4 { gap: var(--punty-space-4); }
+.ah-gap-5 { gap: var(--punty-space-5); }
+.ah-gap-6 { gap: var(--punty-space-6); }
+.ah-gap-8 { gap: var(--punty-space-8); }
+.ah-gap-10 { gap: var(--punty-space-10); }
+
+.ah-row {
+  border-radius: var(--punty-radius-row);
+  transition: background-color var(--punty-motion-fast) var(--punty-ease-standard);
+}
+
+.ah-row.is-selected {
+  background: var(--punty-color-glass-selected);
+}
+
+.ah-control {
+  min-height: var(--punty-space-8);
+  border: var(--punty-border-default) solid var(--punty-color-glass-border-strong);
+  border-radius: var(--punty-radius-control);
+  font-family: var(--punty-font-structural);
+}
+
+.ah-control:focus-visible {
+  outline: var(--punty-focus-width) solid var(--punty-color-focus);
+  outline-offset: var(--punty-focus-offset);
+  box-shadow: var(--punty-elevation-focus);
+}
+
+.ah-control.is-disabled,
+.ah-control:disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.ah-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ah-tone-environment,
+  .ah-tone-overlay {
+    backdrop-filter: none;
+    background: var(--punty-color-glass);
+  }
+}
+
+@media (forced-colors: active) {
+  .ah-surface,
+  .ah-control {
+    border-color: CanvasText;
+    forced-color-adjust: auto;
+  }
+}

@@ -1,0 +1,56 @@
+# loom — task runner. `just` to list, `just <recipe>` to run.
+
+set positional-arguments := true
+
+default:
+    @just --list --unsorted
+
+# Sync the venv (dev group included).
+sync:
+    uv sync
+
+# Lint (ruff check) + format-check.
+lint:
+    uv run ruff check src tests
+    uv run ruff format --check src tests
+
+# Auto-fix lint + format in place.
+fmt:
+    uv run ruff check --fix src tests
+    uv run ruff format src tests
+
+# Static types (mypy --strict).
+types:
+    uv run mypy src/loom
+
+# Tests.
+test:
+    uv run pytest
+
+# Full gate: lint + types + tests (the code-loop bar).
+check: lint types test
+
+# Create the Postgres events table.
+init-db:
+    uv run loom init-db
+
+# Append 3 fake events to a fresh run and replay them.
+demo:
+    uv run loom demo
+
+# Publish a steering command onto a run (pause|resume|inject|interrupt|approve|deny).
+steer run_id kind *args:
+    uv run loom steer {{run_id}} {{kind}} {{args}}
+
+# Serve the control surface as an MCP server (Slice 3): stdio for a local Claude Code.
+serve-control transport="stdio":
+    uv run loom serve-control --transport {{transport}}
+
+# Build the runtime + a per-pipeline container image (ADR-065; see containers/README.md).
+container-build pipeline="context-package-gen":
+    containers/build.sh {{pipeline}}
+
+# Run a pipeline container headless: reads a JSON job on stdin, writes result on stdout.
+# e.g. `echo '{"question":"...","n_subdomains":2}' | just container-run`
+container-run *args:
+    containers/run.sh {{args}}

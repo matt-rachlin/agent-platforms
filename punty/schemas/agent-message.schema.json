@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://punty.local/schemas/agent-message.schema.json",
+  "title": "Agent Message",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "message_id",
+    "message_type",
+    "sender",
+    "recipients",
+    "workspace_id",
+    "run_id",
+    "correlation_id",
+    "payload",
+    "created_at"
+  ],
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "message_type": {
+      "type": "string",
+      "enum": [
+        "request",
+        "response",
+        "delegate",
+        "inform",
+        "challenge",
+        "review_request",
+        "review_result",
+        "handoff",
+        "status",
+        "cancel",
+        "broadcast",
+        "subscribe",
+        "artifact_reference",
+        "context_reference"
+      ]
+    },
+    "sender": {
+      "type": "string",
+      "minLength": 4
+    },
+    "recipients": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "workspace_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "causation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "urgent"
+      ],
+      "default": "normal"
+    },
+    "ttl_seconds": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "payload": {
+      "type": "object"
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

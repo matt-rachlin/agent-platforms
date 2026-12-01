@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://punty.local/schemas/hook-definition.schema.json",
+  "title": "Punty Hook Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "hook_id",
+    "name",
+    "title",
+    "version",
+    "lifecycle_point",
+    "kind",
+    "scope",
+    "status",
+    "execution",
+    "failure_policy",
+    "input_schema",
+    "output_schema"
+  ],
+  "properties": {
+    "hook_id": {"type": "string", "pattern": "^hook_[A-Za-z0-9_-]+$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 120},
+    "title": {"type": "string", "minLength": 1, "maxLength": 200},
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$"
+    },
+    "lifecycle_point": {
+      "enum": [
+        "workspace.before_trust", "workspace.after_trust", "workspace.before_open",
+        "workspace.after_open", "workspace.before_close", "command.before_validate",
+        "command.after_accept", "run.before_start", "run.after_finish", "run.on_error",
+        "run.on_cancel", "agent.before_instantiate", "agent.after_instantiate",
+        "agent.before_turn", "agent.after_turn", "agent.after_finish", "team.after_compose",
+        "context.before_build", "context.after_build", "memory.before_write",
+        "memory.after_write", "memory.after_retrieve", "model.before_route",
+        "model.before_call", "model.after_call", "model.on_error", "tool.before_authorize",
+        "tool.before_execute", "tool.after_execute", "tool.on_error", "process.before_spawn",
+        "process.after_spawn", "process.on_exit", "artifact.before_promote",
+        "artifact.after_promote", "approval.requested", "approval.decided",
+        "git.before_commit", "git.after_commit", "git.before_integrate",
+        "git.after_integrate", "git.before_push", "git.after_push", "event.after_append"
+      ]
+    },
+    "kind": {"enum": ["observer", "validator", "transformer", "wrapper", "action"]},
+    "scope": {"enum": ["system", "user", "workspace"]},
+    "status": {"enum": ["draft", "enabled", "disabled", "deprecated"]},
+    "priority": {"type": "integer", "default": 100},
+    "before": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^hook_[A-Za-z0-9_-]+$"},
+      "uniqueItems": true
+    },
+    "after": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^hook_[A-Za-z0-9_-]+$"},
+      "uniqueItems": true
+    },
+    "conditions": {"type": "object"},
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "handler_ref"],
+      "properties": {
+        "mode": {"enum": ["builtin", "service", "sandboxed"]},
+        "handler_ref": {"type": "string", "minLength": 1, "maxLength": 300},
+        "handler_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "handler_git_blob": {"type": "string", "pattern": "^[a-f0-9]{40,64}$"},
+        "handler_git_commit": {"type": "string", "pattern": "^[a-f0-9]{40,64}$"},
+        "synchronous": {"type": "boolean", "default": true},
+        "timeout_ms": {"type": "integer", "minimum": 1, "maximum": 300000}
+      }
+    },
+    "failure_policy": {"enum": ["fail_closed", "fail_open", "approval"]},
+    "retry_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_attempts": {"type": "integer", "minimum": 1, "maximum": 10},
+        "backoff_ms": {"type": "integer", "minimum": 0, "maximum": 60000}
+      }
+    },
+    "required_capabilities": {
+      "type": "array",
+      "items": {"type": "string"},
+      "uniqueItems": true
+    },
+    "secret_refs": {
+      "type": "array",
+      "items": {"type": "string"},
+      "uniqueItems": true
+    },
+    "input_schema": {"type": "object"},
+    "output_schema": {"type": "object"},
+    "mutation_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allowed": {"type": "boolean", "default": false},
+        "paths": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^/"},
+          "uniqueItems": true
+        }
+      }
+    },
+    "provenance": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"scope": {"const": "workspace"}}, "required": ["scope"]},
+      "then": {
+        "properties": {
+          "execution": {"properties": {"mode": {"const": "sandboxed"}}}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"lifecycle_point": {"const": "event.after_append"}},
+        "required": ["lifecycle_point"]
+      },
+      "then": {"properties": {"kind": {"const": "observer"}}}
+    }
+  ]
+}

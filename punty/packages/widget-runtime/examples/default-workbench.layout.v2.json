@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "layoutId": "layout.default-workbench",
+  "presetVersion": "2.0.0",
+  "root": {
+    "type": "split",
+    "id": "workbench.root",
+    "direction": "horizontal",
+    "children": [
+      {
+        "type": "stack",
+        "id": "left.operations",
+        "direction": "vertical",
+        "size": 0.18,
+        "children": [
+          { "type": "widget", "id": "left.tasks", "widgetId": "workbench.tasks", "instanceId": "tasks.primary" },
+          { "type": "widget", "id": "left.agents", "widgetId": "workbench.delegated-agents", "instanceId": "agents.delegated" },
+          { "type": "widget", "id": "left.topology", "widgetId": "workbench.topology", "instanceId": "topology.primary" },
+          { "type": "widget", "id": "left.shells", "widgetId": "workbench.running-shells", "instanceId": "shells.primary" },
+          { "type": "widget", "id": "left.telemetry", "widgetId": "workbench.telemetry", "instanceId": "telemetry.primary" }
+        ]
+      },
+      {
+        "type": "stack",
+        "id": "center.workspace",
+        "direction": "vertical",
+        "size": 0.62,
+        "children": [
+          { "type": "widget", "id": "center.transcript", "widgetId": "workbench.transcript", "instanceId": "transcript.primary" },
+          { "type": "widget", "id": "center.inference", "widgetId": "workbench.inference-controls", "instanceId": "inference.primary" },
+          { "type": "widget", "id": "center.composer", "widgetId": "workbench.composer", "instanceId": "composer.primary" },
+          { "type": "widget", "id": "center.terminal", "widgetId": "workbench.terminal", "instanceId": "terminal.primary" }
+        ]
+      },
+      {
+        "type": "stack",
+        "id": "right.resources",
+        "direction": "vertical",
+        "size": 0.2,
+        "children": [
+          { "type": "widget", "id": "right.workspace", "widgetId": "workbench.workspace-browser", "instanceId": "workspace.primary" },
+          { "type": "widget", "id": "right.conversations", "widgetId": "workbench.conversations", "instanceId": "conversations.primary" },
+          {
+            "type": "tabs",
+            "id": "configuration.notebook",
+            "defaultActiveTabId": "tools",
+            "tabs": [
+              { "id": "tools", "title": "Tools", "node": { "type": "widget", "id": "config.tools", "widgetId": "config.tools", "instanceId": "config.tools" } },
+              { "id": "knowledge", "title": "KB", "node": { "type": "widget", "id": "config.knowledge", "widgetId": "config.knowledge", "instanceId": "config.knowledge" } },
+              { "id": "skills", "title": "Skills", "node": { "type": "widget", "id": "config.skills", "widgetId": "config.skills", "instanceId": "config.skills" } },
+              { "id": "agents", "title": "Agents", "node": { "type": "widget", "id": "config.agents", "widgetId": "config.agents", "instanceId": "config.agents" } },
+              { "id": "hooks", "title": "Hooks", "node": { "type": "widget", "id": "config.hooks", "widgetId": "config.hooks", "instanceId": "config.hooks" } },
+              { "id": "cron", "title": "Cron", "node": { "type": "widget", "id": "config.cron", "widgetId": "config.cron", "instanceId": "config.cron" } },
+              { "id": "settings", "title": "Conf", "node": { "type": "widget", "id": "config.settings", "widgetId": "config.settings", "instanceId": "config.settings" } }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+[meta]
+id = "plum-charcoal"
+name = "Plum Charcoal Instrument Panel"
+version = 1
+
+[colors]
+app_background = "#0D0E10"
+frame = "#5B4068"
+frame_highlight = "#745781"
+frame_shadow = "#2A2030"
+panel = "#1C1D20"
+panel_raised = "#24262A"
+panel_control = "#2D3035"
+surface = "#ADA5B4"
+surface_raised = "#C5BECB"
+paper = "#F4F2EF"
+text_light = "#F3F1EC"
+text_dark = "#121316"
+text_muted = "#A6A2AA"
+border = "#0B0C0F"
+border_soft = "#474950"
+yellow = "#F5BF39"
+blue = "#29A4DF"
+red = "#D43828"
+green = "#52D47C"
+orange = "#FF9D3D"
+violet = "#9A69BC"
+cyan = "#45C5C8"
+
+[typography]
+display = "Barlow Condensed"
+body = "Inter"
+mono = "Azeret Mono"
+
+[density]
+panel_gap = 9
+panel_border = 3
+header_height = 34
+control_height = 28
+compact = true

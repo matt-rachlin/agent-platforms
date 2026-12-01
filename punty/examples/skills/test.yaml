@@ -1,0 +1,51 @@
+schema_version: 1
+skill_id: skill_system_test
+name: test
+title: Focused test pass
+description: Run a bounded pytest selection through the governed test.run Tool Broker capability and return structured evidence.
+version: 2.0.1
+command: test
+aliases: []
+namespace: system
+scope: system
+owner: punty
+status: enabled
+tags: [tests, evidence]
+execution:
+  mode: workflow
+  workflow_ref: workflow://focused-test
+instructions:
+  entrypoint: instructions.md
+  modules: []
+capability_policy:
+  required: [workspace.read, test.run]
+  maximum_side_effect: workspace_write
+  allow_network: false
+  readable_paths: ["workspace:**"]
+  writable_paths: ["workspace:**"]
+  approval_class: none
+allowed_models: []
+arguments_schema:
+  type: object
+  properties:
+    changed: {type: boolean}
+    pattern: {type: string, minLength: 1, maxLength: 500}
+  additionalProperties: false
+result_schema:
+  type: object
+  required: [status, test_count, evidence_refs]
+  properties:
+    status: {enum: [passed, failed]}
+    test_count: {type: integer, minimum: 0}
+    evidence_refs: {type: array, items: {type: string}}
+  additionalProperties: false
+limits:
+  max_cost_usd: 0.0
+  max_seconds: 300
+  max_tool_calls: 1
+compatibility: {workflow: "workflow://focused-test"}
+evaluations: [eval://test-skill-v2]
+provenance:
+  source: builtin
+  distribution: punty
+  installation: deployment-catalog

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+dist/
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+.env
+data/
+workspaces/
+.obsidian/
+desktop/node_modules/
+desktop/dist/
+desktop/release/

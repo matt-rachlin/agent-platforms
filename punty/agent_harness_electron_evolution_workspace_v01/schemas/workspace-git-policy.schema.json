@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-harness.local/schemas/workspace-git-policy.schema.json",
+  "title": "Workspace Git Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "initialize_if_missing",
+    "default_branch",
+    "main_worktree_owner",
+    "agent_worktrees",
+    "remote_policy",
+    "promotion"
+  ],
+  "properties": {
+    "initialize_if_missing": {
+      "type": "boolean"
+    },
+    "default_branch": {
+      "type": "string"
+    },
+    "initial_commit": {
+      "enum": [
+        "prompt",
+        "automatic",
+        "never"
+      ]
+    },
+    "main_worktree_owner": {
+      "enum": [
+        "operator",
+        "integrator"
+      ]
+    },
+    "agent_worktrees": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "root",
+        "one_writable_per_agent",
+        "default_ttl_seconds"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "root": {
+          "type": "string"
+        },
+        "one_writable_per_agent": {
+          "type": "boolean"
+        },
+        "default_ttl_seconds": {
+          "type": "integer",
+          "minimum": 60
+        },
+        "preserve_unmerged": {
+          "type": "boolean"
+        }
+      }
+    },
+    "branch_templates": {
+      "type": "object",
+      "properties": {
+        "agent": {
+          "type": "string"
+        },
+        "integration": {
+          "type": "string"
+        },
+        "review": {
+          "type": "string"
+        }
+      }
+    },
+    "remote_policy": {
+      "type": "object",
+      "required": [
+        "automatic_creation",
+        "default_visibility",
+        "credentials_in_sandbox"
+      ],
+      "properties": {
+        "automatic_creation": {
+          "type": "boolean"
+        },
+        "default_visibility": {
+          "enum": [
+            "private",
+            "internal",
+            "public"
+          ]
+        },
+        "credentials_in_sandbox": {
+          "type": "boolean"
+        },
+        "push_requires_approval": {
+          "type": "boolean"
+        }
+      }
+    },
+    "promotion": {
+      "type": "object",
+      "required": [
+        "exact_commit",
+        "agents_may_merge_main",
+        "required_gate"
+      ],
+      "properties": {
+        "exact_commit": {
+          "type": "boolean"
+        },
+        "agents_may_merge_main": {
+          "type": "boolean"
+        },
+        "required_gate": {
+          "type": "string"
+        },
+        "operator_approval": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

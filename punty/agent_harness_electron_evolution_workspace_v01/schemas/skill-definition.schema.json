@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-harness.local/schemas/skill-definition.schema.json",
+  "title": "Agent Harness Skill Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skill_id",
+    "name",
+    "title",
+    "description",
+    "version",
+    "command",
+    "scope",
+    "status",
+    "execution",
+    "instructions",
+    "capability_policy",
+    "arguments_schema",
+    "result_schema"
+  ],
+  "properties": {
+    "skill_id": {
+      "type": "string",
+      "pattern": "^skill_[A-Za-z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,62}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$"
+    },
+    "command": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,31}$"
+    },
+    "aliases": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,31}$"
+      }
+    },
+    "namespace": {
+      "type": "string",
+      "enum": [
+        "system",
+        "user",
+        "workspace",
+        "run"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "system",
+        "user",
+        "workspace",
+        "run"
+      ]
+    },
+    "owner": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "enabled",
+        "disabled",
+        "deprecated"
+      ]
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "inline",
+            "delegate",
+            "workflow"
+          ]
+        },
+        "workflow_ref": {
+          "type": "string"
+        },
+        "agent_profile_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "instructions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entrypoint"
+      ],
+      "properties": {
+        "entrypoint": {
+          "type": "string"
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "capability_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required"
+      ],
+      "properties": {
+        "required": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "approval_class": {
+          "type": "string"
+        }
+      }
+    },
+    "tool_policy_ref": {
+      "type": "string"
+    },
+    "context_policy_ref": {
+      "type": "string"
+    },
+    "memory_policy_ref": {
+      "type": "string"
+    },
+    "hook_bindings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "arguments_schema": {
+      "type": "object"
+    },
+    "result_schema": {
+      "type": "object"
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "max_cost_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_tool_calls": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object"
+    },
+    "evaluations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "provenance": {
+      "type": "object"
+    }
+  }
+}

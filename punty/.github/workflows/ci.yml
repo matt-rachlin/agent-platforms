@@ -1,0 +1,67 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    # Self-hosted: GitHub refuses to start hosted jobs for this account on a
+    # billing condition ("recent account payments have failed or your spending
+    # limit needs to be increased"), so every hosted run failed in ~5s with
+    # steps_run=0 and told us nothing about the code. Self-hosted minutes are
+    # free on private repos. The runner is registered on m-box; it is started
+    # by hand, so a reboot needs it started again.
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      # --all-extras, not --extra dev. `dev` carries only the tooling; `production`
+      # (psycopg, sqlalchemy, alembic, nats, lancedb, boto3) and `agents`
+      # (langchain, langgraph) carry what the code actually imports. With dev alone
+      # `mypy src/punty` reports 39 import-not-found errors across 24 files, and the
+      # test suite silently skips every module behind a `pytest.importorskip` --
+      # so CI would have checked a far smaller surface than `make check` does
+      # locally, while reporting the same green. Verified by reproducing this job
+      # in an isolated 3.12 environment: `--extra dev` fails mypy, `--all-extras`
+      # passes across all 191 modules.
+      - run: uv sync --all-extras
+      - run: uv run python scripts/validate-contracts.py
+      - run: uv run python scripts/check-secrets.py
+      - run: uv run python -m compileall -q src tests scripts
+      - run: uv run pytest -q
+      - run: uv run ./scripts/smoke-test.sh
+      - run: uv run ruff check src tests scripts
+      # `uv run` resolves against the venv `uv sync` just created in this checkout,
+      # the same one `make check`/`make typecheck` prefer locally (Makefile:2-4) --
+      # never a PATH mypy, which on this project has previously produced hundreds
+      # of phantom errors from a mismatched major version. Previously absent from
+      # CI entirely: pyproject.toml configures `mypy --strict` as the project's
+      # type gate, but nothing ran it on every push/PR before this line, so a PR
+      # could carry clear strict-mode violations and still show fully green.
+      - run: uv run mypy src/punty
+      # `ruff format --check` (as opposed to `ruff format`, which rewrites files)
+      # was previously run by no gate anywhere in this repository.
+      - run: uv run ruff format --check src tests scripts
+      # Structural regression barrier for the store/event-loop boundary: fails
+      # if a synchronous `<x>.store.<method>(...)` call appears directly inside
+      # `async def` and is not already in the accepted baseline. See the
+      # script's docstring: ruff and mypy both stay silent on this class of
+      # defect (an auditor proved this by mutation on ControlService.create_run),
+      # which is why it needed a dedicated AST check.
+      - run: uv run python scripts/check_offload_boundary.py
+
+  web:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - run: npm run check
+      - run: npm test
+      - run: npm run build

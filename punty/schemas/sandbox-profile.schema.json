@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://punty.local/schemas/sandbox-profile.schema.json",
+  "title": "Sandbox Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "image",
+    "user",
+    "rootfs",
+    "network",
+    "resources"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "name": {
+      "type": "string"
+    },
+    "image": {
+      "type": "string"
+    },
+    "user": {
+      "type": "object",
+      "required": [
+        "uid",
+        "gid"
+      ],
+      "properties": {
+        "uid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "gid": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "rootfs": {
+      "type": "string",
+      "enum": [
+        "read_only",
+        "writable_overlay"
+      ]
+    },
+    "mounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_selector",
+          "target",
+          "access"
+        ],
+        "properties": {
+          "source_selector": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "network": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "none",
+            "allowlist",
+            "full"
+          ]
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "resources": {
+      "type": "object",
+      "required": [
+        "cpu",
+        "memory_mb",
+        "pids",
+        "disk_mb",
+        "wall_seconds"
+      ],
+      "properties": {
+        "cpu": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "memory_mb": {
+          "type": "integer",
+          "minimum": 64
+        },
+        "pids": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "disk_mb": {
+          "type": "integer",
+          "minimum": 16
+        },
+        "wall_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "gpu": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "secrets_mode": {
+      "type": "string",
+      "enum": [
+        "none",
+        "tmpfs_files",
+        "environment"
+      ],
+      "default": "none"
+    },
+    "seccomp_profile": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cap_drop": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cleanup": {
+      "type": "string",
+      "enum": [
+        "always",
+        "on_success",
+        "retain_for_debug"
+      ]
+    }
+  }
+}

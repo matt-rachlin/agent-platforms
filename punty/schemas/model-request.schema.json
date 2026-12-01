@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://punty.local/schemas/model-request.schema.json",
+  "title": "Model Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "workspace_id",
+    "run_id",
+    "agent_instance_id",
+    "correlation_id",
+    "profile",
+    "messages"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "workspace_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "turn_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "agent_instance_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "causation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "profile": {
+      "type": "string"
+    },
+    "modalities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "response_schema": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "context_manifest_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider_allow": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provider_deny": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "local_only": {
+          "type": "boolean"
+        },
+        "max_cost_usd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "max_latency_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "privacy_class": {
+          "type": "string"
+        },
+        "fallback_allowed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "stream": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

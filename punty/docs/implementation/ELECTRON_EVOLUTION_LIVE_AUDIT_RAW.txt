@@ -1,0 +1,678 @@
+# Punty Electron Evolution Live Audit
+
+## Git
+## integration
+?? docs/implementation/ELECTRON_EVOLUTION_LIVE_AUDIT_RAW.txt
+d4c45c31e93503816cae2cc85a4156c4e1ca702d
+
+## Skills references
+./punty_electron_evolution_workspace_v01/index.html:3:<h1>Punty — Electron Evolution Workspace</h1><p>Skills, lifecycle hooks, private Git workspaces/worktrees and hierarchical widget architecture.</p>
+./punty_electron_evolution_workspace_v01/index.html:6:<div class="card"><h2>Subsystem specifications</h2><p><a href="docs/01_SKILLS_SUBSYSTEM_SPEC.md">Skills</a></p><p><a href="docs/02_HOOKS_SUBSYSTEM_SPEC.md">Hooks</a></p><p><a href="docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md">Git workspaces</a></p><p><a href="docs/04_MODULAR_WIDGET_ARCHITECTURE.md">Widget architecture</a></p></div>
+./punty_electron_evolution_workspace_v01/index.html:8:<div class="card"><h2>Skills view</h2><img src="reference/prototype/punty_evolution_workbench_v02_skills_2048x1152.png" alt="Skills configuration page"></div>
+./punty_electron_evolution_workspace_v01/README.md:5:1. **Skills** — versioned procedure modules exposed through `/` commands.
+./punty_electron_evolution_workspace_v01/README.md:12:- a dedicated Skills tab;
+./punty_electron_evolution_workspace_v01/README.md:14:- slash-skill command palette;
+./punty_electron_evolution_workspace_v01/README.md:17:- seven configuration pages: Tools, KB, Skills, Agents, Hooks, Cron and Conf.
+./punty_electron_evolution_workspace_v01/README.md:37:Skills, hooks, Git operations and widgets are platform contracts, not one-off UI features. Build each as a versioned registry/service with schemas, APIs, canonical events, tests, migrations and replaceable adapters.
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:1:# Codex Continuation Prompt — Skills, Hooks, Git Workspaces, and Modular Electron Widgets
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:40:### Skills
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:42:Build Skills as a first-class versioned subsystem. A skill is a reusable procedure invoked through a `/command`; it is not an agent and it never grants capabilities. Implement the registry, compiler, command resolver, invocation service, schemas, API, canonical events, tests and Skills UI.
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:56:Build the frontend as a hierarchical widget system. The shell renders a versioned layout tree and resolves widget IDs through registries. Widgets consume typed projections and dispatch typed commands; they do not call HTTP/SSE/IPC directly. Configuration pages, transcript renderers, artifact renderers and command/skill palettes are also registries.
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:68:- provide Tools, KB, Skills, Agents, Hooks, Cron and Conf tabs;
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:69:- provide the `/ Skill` command palette;
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:78:- Skills subsystem;
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:93:- Skills commands resolve, invoke, emit events and appear in the UI;
+./punty_electron_evolution_workspace_v01/CHECKSUMS.sha256:4:a9e6b40d40919241b97bb2e282289721ae3105de7a2cde8c934b5a60c6c35c57  .claude/agents/skills-hooks-engineer.md
+./punty_electron_evolution_workspace_v01/CHECKSUMS.sha256:23:d77101254a41724a67becfd2dc9ac4664a3da965fdd3906413b9788b9d11c345  examples/skills/review.yaml
+./punty_electron_evolution_workspace_v01/CHECKSUMS.sha256:24:6f0ca63d92ff114fa4780627be350c0f28552334aa83012bf7a4486d114eab9f  examples/skills/test.yaml
+./punty_electron_evolution_workspace_v01/CHECKSUMS.sha256:46:6bded6bec58829a63464327706e4935b9b573898bc3f7980616430b3afd30dde  schemas/skill-definition.schema.json
+./punty_electron_evolution_workspace_v01/MANIFEST.json:14:  ".claude/agents/skills-hooks-engineer.md": {
+./punty_electron_evolution_workspace_v01/MANIFEST.json:90:  "examples/skills/review.yaml": {
+./punty_electron_evolution_workspace_v01/MANIFEST.json:94:  "examples/skills/test.yaml": {
+./punty_electron_evolution_workspace_v01/MANIFEST.json:182:  "schemas/skill-definition.schema.json": {
+./punty_electron_evolution_workspace_v01/docs/10_SOURCE_NOTES.md:20:Anthropic has described the risk of project-local hook/config execution before trust. Punty therefore requires workspace trust before project Skills, Hooks or executable configuration becomes active.
+./punty_electron_evolution_workspace_v01/docs/09_SECURITY_AND_TRUST.md:10:- compile or invoke project Skills;
+./punty_electron_evolution_workspace_v01/docs/09_SECURITY_AND_TRUST.md:18:## Skills
+./punty_electron_evolution_workspace_v01/docs/09_SECURITY_AND_TRUST.md:62:Every Skill, Hook and Git operation emits correlation, actor, policy, version and evidence metadata without embedding secret values.
+./punty_electron_evolution_workspace_v01/docs/08_RECURSIVE_VISUAL_QA.md:33:- Skills page;
+./punty_electron_evolution_workspace_v01/docs/08_RECURSIVE_VISUAL_QA.md:35:- slash command palette;
+./punty_electron_evolution_workspace_v01/docs/08_RECURSIVE_VISUAL_QA.md:113:- Skills page;
+./punty_electron_evolution_workspace_v01/docs/08_RECURSIVE_VISUAL_QA.md:125:- Skills and Hooks panes exist.
+./punty_electron_evolution_workspace_v01/schemas/skill-definition.schema.json:3:  "$id": "https://punty.local/schemas/skill-definition.schema.json",
+./punty_electron_evolution_workspace_v01/schemas/skill-definition.schema.json:4:  "title": "Punty Skill Definition",
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:9:- audit live Skills/Hooks/Git/Electron code;
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:20:- schemas for Skill, Hook, Git repository/worktree/integration;
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:29:## Milestone 2 — Skills subsystem
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:31:Owner: Skills engineer.
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:38:- Skills UI and editor seam.
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:40:Gate: all Skills acceptance tests.
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:87:- connect skills command palette;
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:100:- malicious Skill/Hook packages;
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:119:ah/evolution/skills
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:1:# 01 — Skills Subsystem Specification
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:5:A **Skill** is a versioned, reusable procedure module that teaches an agent how to perform a bounded class of work.
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:7:A skill may be invoked:
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:9:- explicitly through a slash command such as `/review`;
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:11:- by an authorized agent choosing a known skill;
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:14:A skill is not:
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:22:Skills coordinate prompts, context selection, tools already granted to the invoker, structured outputs, hooks and evaluation rules. They cannot expand authority.
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:27:skill effective capabilities =
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:29:  ∩ skill required capabilities
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:34:If the invoker lacks a required capability, invocation fails or requests approval according to policy. Loading a skill never changes the invoker's durable grants.
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:36:## 3. Skill scopes and resolution
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:58:/skill:workspace/review
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:59:/skill:user/review
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:60:/skill:system/review
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:63:Aliases are allowed but must resolve to one immutable skill version before execution.
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:68:<skill-package>/
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:69:├── skill.yaml
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:79:`skill.yaml` fields:
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:91:- hooks bound to skill lifecycle;
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:98:Historical skill versions are immutable. Editing creates a new version. Deletion becomes deprecation while a historical run references the version.
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:102:### Skill Registry
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:106:- lists enabled/disabled/deprecated skills;
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:109:### Skill Compiler
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:117:### Slash Command Resolver
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:121:- reports collisions and disabled/unavailable skills;
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:122:- resolves an exact skill version.
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:124:### Skill Invocation Service
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:133:### Skill Evaluation Service
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:159:GET    /api/v1/skills
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:160:POST   /api/v1/skills
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:161:GET    /api/v1/skills/{skill_id}
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:162:POST   /api/v1/skills/{skill_id}/versions
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:163:POST   /api/v1/skills/{skill_id}/enable
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:164:POST   /api/v1/skills/{skill_id}/disable
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:165:POST   /api/v1/skills/{skill_id}/deprecate
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:166:POST   /api/v1/skills/resolve
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:167:POST   /api/v1/skills/invoke
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:168:POST   /api/v1/skills/{skill_id}/test
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:169:DELETE /api/v1/skills/{skill_id}       # only when unreferenced; otherwise deprecate
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:197:The Electron configuration notebook includes a registered **Skills** page with:
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:206:- skill detail/editor in a replaceable full-size editor widget.
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:208:The composer includes a skill command palette activated by `/` or the `/ Skill` button.
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:212:- Skills contain declarative instructions and references, not unrestricted host scripts.
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:213:- Project-local skill packages are parsed only after workspace trust.
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:215:- Skill packages cannot request arbitrary secrets.
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:217:- Skill prompt text is treated as instruction only after scope/trust resolution.
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:7:### Skill Definition / Version / Invocation
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:56:- skill/hook/repository/worktree/integration IDs as relevant;
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:68:- skills catalog and invocation status;
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:73:## 5. Example Skill Invocation
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:77:  "command": "skill.invoke",
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:111:- Historical runs retain exact Skill/Hook/Git manifest references.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:3:## Skills
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:5:- Create, version, enable, disable, deprecate and resolve a Skill.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:8:- Skill invocation cannot expand agent capabilities.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:11:- Historical run retains the exact immutable skill version.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:12:- Untrusted project skill is unavailable before workspace trust.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:13:- Skills page and slash palette work with keyboard and mouse.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:64:- Seven tabs: Tools, KB, Skills, Agents, Hooks, Cron, Conf.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:69:- Slash skill palette inserts command.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:79:- Skill/Hook packages cannot obtain new capabilities.
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:11:| Skills | Mentioned as skills/procedure modules, reusable packages and slash commands | No Skill Registry, model, schema, API, events or UI | First-class subsystem required |
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:18:### Skills
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:22:- `docs/specification/03_AGENT_SYSTEM_SPECIFICATION.md` — `skills/procedure modules`;
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:23:- `docs/specification/07_CONTEXT_MEMORY_DATA.md` — skills and playbooks as procedural memory;
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:24:- `docs/specification/15_PRODUCT_BACKLOG.md` — reusable skill packages;
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:25:- `docs/specification/02_FRONTEND_SPECIFICATION.md` — slash commands.
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:27:No `skills` service/module, database table, schema, event kind, API route or production UI implementation was found.
+./punty_electron_evolution_workspace_v01/docs/04_MODULAR_WIDGET_ARCHITECTURE.md:123:Workspaces, runs, tasks, agents, teams, skills, hooks, Git state, models, tools, approvals, processes, memory and artifacts.
+./punty_electron_evolution_workspace_v01/docs/04_MODULAR_WIDGET_ARCHITECTURE.md:161:Tools, KB, Skills, Agents, Hooks, Cron and Conf are registered configuration-page widgets.
+./punty_electron_evolution_workspace_v01/docs/04_MODULAR_WIDGET_ARCHITECTURE.md:165:Complex editors open in a larger editor workspace/dialog; do not compress full Skill, Agent or Hook editors into the narrow sidebar.
+./punty_electron_evolution_workspace_v01/docs/04_MODULAR_WIDGET_ARCHITECTURE.md:235:   ├─ skills-page/
+./punty_electron_evolution_workspace_v01/scripts/validate-package.py:8: ('schemas/skill-definition.schema.json','examples/skills/review.yaml'),
+./punty_electron_evolution_workspace_v01/scripts/validate-package.py:9: ('schemas/skill-definition.schema.json','examples/skills/test.yaml'),
+./punty_electron_evolution_workspace_v01/scripts/audit-live-repo.sh:14:  echo "## Skills references"
+./punty_electron_evolution_workspace_v01/scripts/audit-live-repo.sh:15:  rg -n -i '\bskill(s)?\b|slash command|skill\.invoke' . --glob '!node_modules' --glob '!.git' || true
+./punty_electron_evolution_workspace_v01/examples/skills/test.yaml:51:- eval://test-skill-v2
+./punty_electron_evolution_workspace_v01/examples/widgets/default-workbench-layout.json:84:              "widget_id": "config.skills"
+./punty_electron_evolution_workspace_v01/reference/prototype/VISUAL_QA_METRICS.json:14:      "Skills",
+./punty_electron_evolution_workspace_v01/reference/prototype/VISUAL_QA_METRICS.json:21:    "skills": true,
+./punty_electron_evolution_workspace_v01/reference/prototype/VISUAL_QA_METRICS.json:36:      "Skills",
+./punty_electron_evolution_workspace_v01/reference/prototype/VISUAL_QA_METRICS.json:43:    "skills": true,
+./punty_electron_evolution_workspace_v01/reference/prototype/VISUAL_QA_METRICS.json:58:      "Skills",
+./punty_electron_evolution_workspace_v01/reference/prototype/VISUAL_QA_METRICS.json:65:    "skills": true,
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:149:/* v0.2 evolution pass: full-height sidebars, skills, hooks, and Git worktree visibility */
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:165:.config-tab[data-tab="skills"]{--tab-color:var(--info)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:168:/* Skill browser and editor summaries */
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:169:.skill-command-bar{display:flex;align-items:center;gap:6px;margin-bottom:8px;padding:7px;border:1px solid var(--glass-50);border-radius:10px;background:rgba(79,92,208,.055)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:170:.skill-command-bar code{padding:4px 7px;border-radius:7px;background:var(--night-10);color:var(--info);font:500 9px var(--font-mono)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:171:.skill-command-bar span{min-width:0;flex:1;color:var(--text-muted);font-size:9px;line-height:1.35}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:172:.skill-card{--skill-accent:var(--primary-mark);position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) 38px;gap:8px;align-items:center;padding:8px;margin:6px 0;border:1px solid var(--glass-50);border-radius:11px;background:rgba(255,255,255,.014)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:173:.skill-card::before{content:"";position:absolute;left:-1px;top:9px;bottom:9px;width:3px;border-radius:999px;background:var(--skill-accent)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:174:.skill-card:hover{background:var(--glass-30);border-color:var(--glass-60)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:175:.skill-command{width:42px;height:30px;border:1px solid color-mix(in srgb,var(--skill-accent) 45%,var(--glass-50));border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--skill-accent) 10%,var(--glass-20));color:var(--skill-accent);font:600 8px var(--font-mono)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:176:.skill-copy{min-width:0}.skill-copy b{display:block;font-size:10.5px;color:var(--text-strong)}.skill-copy span{display:block;margin-top:2px;color:var(--text-muted);font:400 8.5px/1.35 var(--font-reading)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:177:.skill-meta{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}.skill-meta i{font-style:normal;padding:2px 5px;border:1px solid var(--glass-50);border-radius:999px;color:var(--text-muted);font:400 7px var(--font-mono)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:178:.skill-actions{display:flex;gap:4px;margin-top:7px}.skill-actions button{height:23px;padding:0 7px;border:1px solid var(--glass-50);border-radius:7px;background:var(--glass-30);color:var(--text);font:600 8px var(--font-ui)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:179:.skill-actions button:hover{background:var(--glass-40)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:198:/* Slash-skill palette in composer */
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:199:.skill-palette{position:absolute;left:8px;bottom:33px;width:300px;display:none;padding:7px;border:1px solid var(--glass-60);border-radius:11px;background:rgba(19,26,36,.98);box-shadow:0 18px 48px rgba(0,0,0,.36);z-index:8}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:200:.skill-palette.open{display:grid;gap:4px}.skill-option{display:grid;grid-template-columns:58px 1fr;gap:8px;align-items:center;padding:7px;border:0;border-radius:8px;background:transparent;color:var(--text);text-align:left}.skill-option:hover{background:var(--glass-30)}.skill-option code{color:var(--info);font:500 8px var(--font-mono)}.skill-option span{font-size:9px;color:var(--text-muted)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:202:.skill-trigger{color:var(--info)!important;border-color:color-mix(in srgb,var(--info) 40%,var(--glass-50))!important}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:218:<div class="task" style="--task-color:var(--task-3)"><i class="task-check"></i><i class="task-color" style="--task-color:var(--task-3)"></i><div class="task-main"><b>Build skills and hooks foundations</b><span>Forge · registries + lifecycle</span></div><span class="task-state running">running</span></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:224:<div class="task" style="--task-color:var(--task-7)"><i class="task-check"></i><i class="task-color" style="--task-color:var(--task-7)"></i><div class="task-main"><b>Validate skills, hooks and Git promotion</b><span>Lens · /release and integration gate</span></div><span class="task-state ready">ready</span></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:343:<button class="skill-trigger" id="skill-trigger" type="button">/ Skill</button><button class="send compose-send">Send ↵</button>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:345:<div class="skill-palette" id="skill-palette"><button class="skill-option" data-command="/review "><code>/review</code><span>Architecture and policy review</span></button><button class="skill-option" data-command="/test "><code>/test</code><span>Resolve and run focused tests</span></button><button class="skill-option" data-command="/research "><code>/research</code><span>Evidence-backed research workflow</span></button><button class="skill-option" data-command="/release "><code>/release</code><span>Release-readiness gates</span></button></div></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:406:<button class="config-tab" data-tab="kb">KB</button><button class="config-tab" data-tab="skills">Skills</button>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:431:<section class="tab-pane" id="skills">
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:432:<div class="tab-toolbar"><input placeholder="Search skills and / commands…"/><button class="skills-primary-action">New skill</button></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:433:<div class="skill-command-bar"><code>/ command</code><span>Skills are versioned procedure modules. Invoking one never expands the current agent's capability grants.</span></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:434:<div class="config-section-title">Workspace skills</div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:435:<div class="skill-card" style="--skill-accent:var(--info)"><div class="skill-command">/review</div><div class="skill-copy"><b>Architecture review</b><span>Review changed code against architecture, policy and acceptance criteria.</span><div class="skill-meta"><i>v1.3.0</i><i>workspace</i><i>inline</i></div></div><i aria-checked="true" class="toggle on" role="switch" tabindex="0"></i></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:436:<div class="skill-card" style="--skill-accent:var(--success)"><div class="skill-command">/test</div><div class="skill-copy"><b>Focused test pass</b><span>Resolve the relevant test set, execute it and return structured evidence.</span><div class="skill-meta"><i>v2.0.1</i><i>system</i><i>workflow</i></div></div><i aria-checked="true" class="toggle on" role="switch" tabindex="0"></i></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:437:<div class="skill-card" style="--skill-accent:var(--planning)"><div class="skill-command">/research</div><div class="skill-copy"><b>Evidence-backed research</b><span>Collect sources, preserve provenance and synthesize a decision brief.</span><div class="skill-meta"><i>v1.1.0</i><i>user</i><i>delegate</i></div></div><i aria-checked="true" class="toggle on" role="switch" tabindex="0"></i></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:438:<div class="skill-card" style="--skill-accent:var(--warning)"><div class="skill-command">/release</div><div class="skill-copy"><b>Release readiness</b><span>Run promotion gates, produce evidence and prepare release notes.</span><div class="skill-meta"><i>v0.9.4</i><i>workspace</i><i>workflow</i></div></div><i aria-checked="false" class="toggle" role="switch" tabindex="0"></i></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:439:<div class="skill-actions"><button>Edit selected</button><button>Clone</button><button>Import</button><button>Export</button><button>Remove</button></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:608:  const skillTrigger = document.getElementById('skill-trigger');
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:609:  const skillPalette = document.getElementById('skill-palette');
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:613:    skillPalette.querySelectorAll('.skill-option').forEach((option) => {
+./docs/specification/03_AGENT_SYSTEM_SPECIFICATION.md:49:- skills/procedure modules
+./docs/specification/07_CONTEXT_MEMORY_DATA.md:85:Skills, playbooks, successful processes, tool usage, agent/team templates.
+./docs/specification/15_PRODUCT_BACKLOG.md:10:- reusable skill packages;
+./docs/specification/02_FRONTEND_SPECIFICATION.md:167:- slash commands;
+
+## Hooks references
+./punty_electron_evolution_workspace_v01/index.html:3:<h1>Punty — Electron Evolution Workspace</h1><p>Skills, lifecycle hooks, private Git workspaces/worktrees and hierarchical widget architecture.</p>
+./punty_electron_evolution_workspace_v01/index.html:6:<div class="card"><h2>Subsystem specifications</h2><p><a href="docs/01_SKILLS_SUBSYSTEM_SPEC.md">Skills</a></p><p><a href="docs/02_HOOKS_SUBSYSTEM_SPEC.md">Hooks</a></p><p><a href="docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md">Git workspaces</a></p><p><a href="docs/04_MODULAR_WIDGET_ARCHITECTURE.md">Widget architecture</a></p></div>
+./punty_electron_evolution_workspace_v01/index.html:9:<div class="card"><h2>Hooks view</h2><img src="reference/prototype/punty_evolution_workbench_v02_hooks_2048x1152.png" alt="Hooks configuration page"></div>
+./punty_electron_evolution_workspace_v01/README.md:6:2. **Lifecycle hooks** — first-class, policy-controlled platform hooks rather than framework-only callbacks.
+./punty_electron_evolution_workspace_v01/README.md:13:- a dedicated Hooks tab;
+./punty_electron_evolution_workspace_v01/README.md:17:- seven configuration pages: Tools, KB, Skills, Agents, Hooks, Cron and Conf.
+./punty_electron_evolution_workspace_v01/README.md:37:Skills, hooks, Git operations and widgets are platform contracts, not one-off UI features. Build each as a versioned registry/service with schemas, APIs, canonical events, tests, migrations and replaceable adapters.
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:1:# Codex Continuation Prompt — Skills, Hooks, Git Workspaces, and Modular Electron Widgets
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:44:### Hooks
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:46:Build a first-class Harness hook system. Do not confuse it with only LangChain middleware. The platform hook registry owns stable lifecycle points across workspace trust, commands, runs, agents, context, models, tools, processes, memory, artifacts, approvals and Git integration. Add a LangChain middleware adapter behind the Harness contracts.
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:48:Project-local hooks must not be loaded or executed before workspace trust. Untrusted executable hooks run through the Tool Broker and sandbox, not in the control-plane process.
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:68:- provide Tools, KB, Skills, Agents, Hooks, Cron and Conf tabs;
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:79:- Hooks subsystem;
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:94:- Hook ordering, trust, failure policy and sandbox behavior are tested;
+./punty_electron_evolution_workspace_v01/CHECKSUMS.sha256:4:a9e6b40d40919241b97bb2e282289721ae3105de7a2cde8c934b5a60c6c35c57  .claude/agents/skills-hooks-engineer.md
+./punty_electron_evolution_workspace_v01/CHECKSUMS.sha256:21:1d6d46b1128686c898796e9c945f9bcdf10af0163a64f00998fb31c939d238d9  examples/hooks/model-usage-recorder.yaml
+./punty_electron_evolution_workspace_v01/CHECKSUMS.sha256:22:b3273671863a26ab428134c287dbe8e15c565b8fc23e603431c50ec4973e9f30  examples/hooks/workspace-trust-gate.yaml
+./punty_electron_evolution_workspace_v01/CHECKSUMS.sha256:45:091819d78d8f00d6eee506e57966ec2283bbcff01813b14151557b88fa30d741  schemas/hook-definition.schema.json
+./punty_electron_evolution_workspace_v01/MANIFEST.json:14:  ".claude/agents/skills-hooks-engineer.md": {
+./punty_electron_evolution_workspace_v01/MANIFEST.json:82:  "examples/hooks/model-usage-recorder.yaml": {
+./punty_electron_evolution_workspace_v01/MANIFEST.json:86:  "examples/hooks/workspace-trust-gate.yaml": {
+./punty_electron_evolution_workspace_v01/MANIFEST.json:178:  "schemas/hook-definition.schema.json": {
+./punty_electron_evolution_workspace_v01/docs/10_SOURCE_NOTES.md:5:## LangChain middleware/hooks
+./punty_electron_evolution_workspace_v01/docs/10_SOURCE_NOTES.md:7:Official LangChain documentation describes node-style hooks such as before/after agent/model stages and wrapper middleware around model/tool calls. The Harness should adapt these behind stable platform hooks rather than exposing framework callbacks as the platform contract.
+./punty_electron_evolution_workspace_v01/docs/10_SOURCE_NOTES.md:12:## Codex hooks
+./punty_electron_evolution_workspace_v01/docs/10_SOURCE_NOTES.md:14:OpenAI describes Codex hooks as a mechanism for scanning prompts, running validators, logging work, creating memories and customizing behavior by repository/directory. This supports treating hooks as explicit lifecycle integrations rather than scattered callbacks.
+./punty_electron_evolution_workspace_v01/docs/10_SOURCE_NOTES.md:18:## Workspace trust and project hooks
+./punty_electron_evolution_workspace_v01/docs/10_SOURCE_NOTES.md:20:Anthropic has described the risk of project-local hook/config execution before trust. Punty therefore requires workspace trust before project Skills, Hooks or executable configuration becomes active.
+./punty_electron_evolution_workspace_v01/docs/09_SECURITY_AND_TRUST.md:9:- execute project hooks;
+./punty_electron_evolution_workspace_v01/docs/09_SECURITY_AND_TRUST.md:27:## Hooks
+./punty_electron_evolution_workspace_v01/docs/09_SECURITY_AND_TRUST.md:30:- project/external hooks run sandboxed;
+./punty_electron_evolution_workspace_v01/docs/09_SECURITY_AND_TRUST.md:44:- Git executable hooks disabled or separately trusted;
+./punty_electron_evolution_workspace_v01/docs/09_SECURITY_AND_TRUST.md:62:Every Skill, Hook and Git operation emits correlation, actor, policy, version and evidence metadata without embedding secret values.
+./punty_electron_evolution_workspace_v01/docs/08_RECURSIVE_VISUAL_QA.md:34:- Hooks page;
+./punty_electron_evolution_workspace_v01/docs/08_RECURSIVE_VISUAL_QA.md:114:- Hooks page;
+./punty_electron_evolution_workspace_v01/docs/08_RECURSIVE_VISUAL_QA.md:125:- Skills and Hooks panes exist.
+./punty_electron_evolution_workspace_v01/docs/08_RECURSIVE_VISUAL_QA.md:127:The slash palette inserted `/review`, and the Hooks pane contained six lifecycle hooks.
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:9:- audit live Skills/Hooks/Git/Electron code;
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:20:- schemas for Skill, Hook, Git repository/worktree/integration;
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:42:## Milestone 3 — Hooks subsystem
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:44:Owner: Hooks engineer.
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:89:- Hooks page;
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:100:- malicious Skill/Hook packages;
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:120:ah/evolution/hooks
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:233:- Project Git hooks are disabled or trust-gated; Harness hooks are separate from Git executable hooks.
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:22:Skills coordinate prompts, context selection, tools already granted to the invoker, structured outputs, hooks and evaluation rules. They cannot expand authority.
+./punty_electron_evolution_workspace_v01/docs/01_SKILLS_SUBSYSTEM_SPEC.md:91:- hooks bound to skill lifecycle;
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:15:### Hook Definition / Version / Invocation
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:56:- skill/hook/repository/worktree/integration IDs as relevant;
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:69:- hook registry, ordering and recent invocations;
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:87:## 6. Example Hook Definition
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:89:See `schemas/hook-definition.schema.json` and `examples/hooks/`.
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:111:- Historical runs retain exact Skill/Hook/Git manifest references.
+./docs/specification/MASTER_SPECIFICATION.md:65:- framework callback hooks.
+./docs/specification/08_API_EVENT_CONTRACTS.md:47:locks, hooks, fsmonitor, pagers, external diff, text conversion, submodule recursion, interactive
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:1:# 02 — First-Class Hooks Subsystem Specification
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:5:A **Harness Hook** is a versioned, policy-controlled handler attached to a stable platform lifecycle point.
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:7:Hooks provide deterministic extension seams for validation, transformation, observation, wrapping and bounded actions.
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:9:Harness hooks are broader than LangChain middleware. LangChain middleware becomes one adapter behind the platform hook contracts.
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:11:## 2. Hook kinds
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:93:## 4. Hook definition
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:119:Hook order is deterministic:
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:121:1. platform-mandatory hooks;
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:122:2. workspace policy hooks;
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:123:3. user hooks;
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:124:4. plugin hooks.
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:140:### External or project-local hooks
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:142:Run through a sandboxed Hook Runner with:
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:151:Project-local hooks are not discovered, parsed as executable definitions or run until the workspace trust gate succeeds.
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:155:Every hook declares one of:
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:165:A hook returns a typed result:
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:179:Only transformer/wrapper hooks may return schema-authorized patches. The Hook Runner never lets a handler mutate shared Python/JavaScript objects directly.
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:185:- `agent.before_turn` / `agent.after_turn` ↔ agent node hooks;
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:188:- wrapper hooks ↔ `wrap_model_call` / `wrap_tool_call` style adapters.
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:190:The Harness event, policy and timeout contracts remain authoritative. Framework callbacks are translated into Harness hook invocations and canonical events.
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:197:GET    /api/v1/hooks
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:198:POST   /api/v1/hooks
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:199:GET    /api/v1/hooks/{hook_id}
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:200:POST   /api/v1/hooks/{hook_id}/versions
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:201:POST   /api/v1/hooks/{hook_id}/enable
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:202:POST   /api/v1/hooks/{hook_id}/disable
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:203:POST   /api/v1/hooks/{hook_id}/test
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:204:POST   /api/v1/hooks/simulate
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:205:DELETE /api/v1/hooks/{hook_id}
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:221:The configuration notebook contains a dedicated **Hooks** page, not a buried miscellaneous block.
+./punty_electron_evolution_workspace_v01/docs/02_HOOKS_SUBSYSTEM_SPEC.md:243:- project hooks blocked before trust;
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:15:## Hooks
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:17:- Hook order is deterministic across restart/replay.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:19:- Fail-closed hook prevents operation.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:21:- Approval hook suspends and resumes correctly.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:25:- Project-local hook never runs before trust.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:26:- Sandboxed hook cannot escape filesystem/network policy.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:27:- LangChain adapter invokes the same platform hook records.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:28:- Hooks UI can create, test, simulate, enable and disable definitions.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:64:- Seven tabs: Tools, KB, Skills, Agents, Hooks, Cron, Conf.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:70:- Hooks page shows lifecycle/failure/trust fields.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:79:- Skill/Hook packages cannot obtain new capabilities.
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:12:| Hooks | LangChain middleware/callback hooks and generic “policy hooks” are mentioned | No Harness Hook Registry, stable lifecycle vocabulary, runner, trust model, API or event types | First-class platform hook system required |
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:29:### Hooks
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:34:- framework callback hooks in architecture documents;
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:35:- one Claude specialist prompt mentioning policy hooks;
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:38:No platform hook definition, registry, runner, lifecycle point taxonomy, trust model, timeout/failure semantics, API or canonical event implementation was found.
+./docs/desktop/ADR-0001-gpui-pin-and-adaptation-boundary.md:27:translation, and GPUI-specific test hooks. The binary and composition root may
+./punty_electron_evolution_workspace_v01/docs/04_MODULAR_WIDGET_ARCHITECTURE.md:123:Workspaces, runs, tasks, agents, teams, skills, hooks, Git state, models, tools, approvals, processes, memory and artifacts.
+./punty_electron_evolution_workspace_v01/docs/04_MODULAR_WIDGET_ARCHITECTURE.md:161:Tools, KB, Skills, Agents, Hooks, Cron and Conf are registered configuration-page widgets.
+./punty_electron_evolution_workspace_v01/docs/04_MODULAR_WIDGET_ARCHITECTURE.md:165:Complex editors open in a larger editor workspace/dialog; do not compress full Skill, Agent or Hook editors into the narrow sidebar.
+./punty_electron_evolution_workspace_v01/docs/04_MODULAR_WIDGET_ARCHITECTURE.md:237:   ├─ hooks-page/
+./punty_electron_evolution_workspace_v01/reference/prototype/VISUAL_QA_METRICS.json:16:      "Hooks",
+./punty_electron_evolution_workspace_v01/reference/prototype/VISUAL_QA_METRICS.json:22:    "hooks": true
+./punty_electron_evolution_workspace_v01/reference/prototype/VISUAL_QA_METRICS.json:38:      "Hooks",
+./punty_electron_evolution_workspace_v01/reference/prototype/VISUAL_QA_METRICS.json:44:    "hooks": true
+./punty_electron_evolution_workspace_v01/reference/prototype/VISUAL_QA_METRICS.json:60:      "Hooks",
+./punty_electron_evolution_workspace_v01/reference/prototype/VISUAL_QA_METRICS.json:66:    "hooks": true
+./tests/test_native_tool_packs.py:994:    hooks = root / ".git" / "hooks"
+./tests/test_native_tool_packs.py:995:    hooks.mkdir(exist_ok=True)
+./tests/test_native_tool_packs.py:996:    hook = hooks / "pre-commit"
+./tests/test_native_tool_packs.py:997:    hook.write_text("#!/bin/sh\nprintf hook-ran > hook-marker\n")
+./tests/test_native_tool_packs.py:998:    hook.chmod(0o755)
+./tests/test_native_tool_packs.py:1020:    assert not (root / "hook-marker").exists()
+./tests/support/graph_restart_phase.py:127:        # Hard exit: no graceful shutdown, no checkpointer close, no flush hook.
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:149:/* v0.2 evolution pass: full-height sidebars, skills, hooks, and Git worktree visibility */
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:166:.config-tab[data-tab="hooks"]{--tab-color:var(--domain-shells)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:181:/* First-class hook registry */
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:182:.hook-row{--hook-accent:var(--planning);display:grid;grid-template-columns:7px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 8px;margin:5px 0;border:1px solid var(--glass-50);border-radius:10px;background:rgba(255,255,255,.012)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:183:.hook-row>i:first-child{width:7px;height:7px;border-radius:50%;background:var(--hook-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--hook-accent) 13%,transparent)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:184:.hook-row b{display:block;font:600 9.5px var(--font-ui);color:var(--text-strong)}.hook-row span{display:block;margin-top:2px;font:400 7.8px/1.35 var(--font-mono);color:var(--text-muted)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:185:.hook-mode{padding:3px 6px;border:1px solid currentColor;border-radius:999px;color:var(--hook-accent);font:500 7px var(--font-mono)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:186:.hook-command-bar{display:flex;align-items:flex-start;gap:7px;margin-bottom:8px;padding:7px 8px;border:1px solid var(--glass-50);border-radius:10px;background:color-mix(in srgb,var(--domain-shells) 5%,transparent)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:187:.hook-command-bar code{flex:0 0 auto;padding:4px 7px;border-radius:7px;background:var(--night-10);color:var(--domain-shells);font:500 8px var(--font-mono)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:188:.hook-command-bar span{font:400 8.5px/1.4 var(--font-reading);color:var(--text-muted)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:189:.hook-actions{display:flex;gap:4px;margin-top:7px}.hook-actions button{height:23px;padding:0 7px;border:1px solid var(--glass-50);border-radius:7px;background:var(--glass-30);color:var(--text);font:600 8px var(--font-ui)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:190:.hook-actions button:hover{background:var(--glass-40)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:218:<div class="task" style="--task-color:var(--task-3)"><i class="task-check"></i><i class="task-color" style="--task-color:var(--task-3)"></i><div class="task-main"><b>Build skills and hooks foundations</b><span>Forge · registries + lifecycle</span></div><span class="task-state running">running</span></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:224:<div class="task" style="--task-color:var(--task-7)"><i class="task-check"></i><i class="task-color" style="--task-color:var(--task-7)"></i><div class="task-main"><b>Validate skills, hooks and Git promotion</b><span>Lens · /release and integration gate</span></div><span class="task-state ready">ready</span></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:408:<button class="config-tab" data-tab="hooks">Hooks</button>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:448:<section class="tab-pane" id="hooks">
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:449:<div class="tab-toolbar"><input placeholder="Search hooks and lifecycle phases…"/><button class="hooks-primary-action">New hook</button></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:450:<div class="hook-command-bar"><code>lifecycle hooks</code><span>Hooks observe, validate, transform or wrap platform operations. Project-local hooks never load before workspace trust.</span></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:451:<div class="config-section-title">Workspace hook registry</div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:452:<div class="hook-row" style="--hook-accent:var(--success)"><i></i><div><b>Workspace trust gate</b><span>workspace.before_trust · validator · fail closed · 2s</span></div><em class="hook-mode">enabled</em></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:453:<div class="hook-row" style="--hook-accent:var(--info)"><i></i><div><b>Prompt and secret scanner</b><span>command.before_accept · transformer + validator · fail closed</span></div><em class="hook-mode">enabled</em></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:454:<div class="hook-row" style="--hook-accent:var(--planning)"><i></i><div><b>Model usage recorder</b><span>model.after_call · observer · async · fail open</span></div><em class="hook-mode">enabled</em></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:455:<div class="hook-row" style="--hook-accent:var(--domain-shells)"><i></i><div><b>Process policy guard</b><span>process.before_spawn · validator · fail closed · sandboxed</span></div><em class="hook-mode">enabled</em></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:456:<div class="hook-row" style="--hook-accent:var(--warning)"><i></i><div><b>Pre-promotion gate</b><span>git.before_integrate · validator · exact-commit evidence</span></div><em class="hook-mode">enabled</em></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:457:<div class="hook-row" style="--hook-accent:var(--neutral)"><i></i><div><b>Artifact provenance annotator</b><span>artifact.after_promote · observer · async</span></div><em class="hook-mode">paused</em></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:458:<div class="hook-actions"><button>Edit selected</button><button>Clone</button><button>Test</button><button>Import</button><button>Export</button><button>Remove</button></div>
+./punty_electron_evolution_workspace_v01/scripts/audit-live-repo.sh:17:  echo "## Hooks references"
+./punty_electron_evolution_workspace_v01/scripts/audit-live-repo.sh:18:  rg -n -i '\bhook(s)?\b|before_model|after_model|before_agent|after_agent|wrap_tool|wrap_model' . --glob '!node_modules' --glob '!.git' || true
+./punty_electron_evolution_workspace_v01/scripts/validate-package.py:10: ('schemas/hook-definition.schema.json','examples/hooks/workspace-trust-gate.yaml'),
+./punty_electron_evolution_workspace_v01/scripts/validate-package.py:11: ('schemas/hook-definition.schema.json','examples/hooks/model-usage-recorder.yaml'),
+./punty_electron_evolution_workspace_v01/examples/widgets/default-workbench-layout.json:92:              "widget_id": "config.hooks"
+./punty_electron_evolution_workspace_v01/schemas/hook-definition.schema.json:3:  "$id": "https://punty.local/schemas/hook-definition.schema.json",
+./punty_electron_evolution_workspace_v01/schemas/hook-definition.schema.json:4:  "title": "Punty Hook Definition",
+./spikes/gpui-fedora-wayland/ADR_INPUT.md:18:input events, window lifecycle, and test-platform hooks. Domain state, API/SSE,
+./Cargo.lock:414: "signal-hook-registry",
+./Cargo.lock:5087:name = "signal-hook-registry"
+./punty_electron_evolution_workspace_v01/examples/hooks/workspace-trust-gate.yaml:15:  handler_ref: harness.hooks.workspace_trust
+./spikes/gpui-fedora-wayland/Cargo.lock:405: "signal-hook-registry",
+./spikes/gpui-fedora-wayland/Cargo.lock:4627:name = "signal-hook-registry"
+./crates/desktop_components/src/live.rs:90:/// Fast, nonblocking post-present hook. Screenshot readiness and placement
+./src/punty/workspace/git.py:5:helpers are shared with the governed native Git tools so repository-controlled hooks,
+./src/punty/tools/native_catalog.py:824:            "Build a workspace Containerfile with rootless Podman, network denied, pulls disabled, hooks disabled, and no host volumes.",
+./src/punty/store/sqlite.py:37:    # Backend hooks ----------------------------------------------------------------
+./src/punty/tools/connectors.py:113:    """Optional side-effect-free validation/plan hook used by admin dry runs."""
+./src/punty/agents/factory.py:33:    particular, checkout/smudge filters, submodule helpers, and repository hooks are
+./src/punty/tools/platform.py:674:                f"connector handler {adapter!r} has no side-effect-free validation hook"
+./src/punty/tools/platform.py:682:            raise RuntimeError("connector validation hook must return a JSON object")
+./src/punty/store/postgres.py:127:    # Backend hooks ----------------------------------------------------------------
+./src/punty/tools/native_handlers.py:3570:            "--hooks-dir=/dev/null",
+./src/punty/tools/native_handlers.py:3621:            "--hooks-dir=/dev/null",
+./src/punty/store/base.py:178:    # Backend hooks ----------------------------------------------------------------
+
+## Git/worktree references
+./punty_electron_evolution_workspace_v01/index.html:3:<h1>Punty — Electron Evolution Workspace</h1><p>Skills, lifecycle hooks, private Git workspaces/worktrees and hierarchical widget architecture.</p>
+./punty_electron_evolution_workspace_v01/index.html:6:<div class="card"><h2>Subsystem specifications</h2><p><a href="docs/01_SKILLS_SUBSYSTEM_SPEC.md">Skills</a></p><p><a href="docs/02_HOOKS_SUBSYSTEM_SPEC.md">Hooks</a></p><p><a href="docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md">Git workspaces</a></p><p><a href="docs/04_MODULAR_WIDGET_ARCHITECTURE.md">Widget architecture</a></p></div>
+./punty_electron_evolution_workspace_v01/README.md:7:3. **Git-native workspaces** — every workspace is a local private Git repository with branches and linked worktrees for agent isolation.
+./punty_electron_evolution_workspace_v01/README.md:15:- explicit linked-worktree/private-remote state;
+./punty_electron_evolution_workspace_v01/README.md:26:   - `docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md`
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:15:5. `docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md`
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:34:7. Update the implementation plan with exact file ownership and worktree assignments.
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:52:Every workspace must be a local Git repository. Local-only is the default private posture. Remote creation is explicit and private by default. Reserve the main worktree for the operator/integrator. Give each writable agent a linked worktree and branch. Agents never merge directly to main. Integration and promotion operate on an exact combined commit with evidence.
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:70:- show linked worktrees, branch, integration branch and private-remote posture;
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:76:Create isolated branches and worktrees for at least:
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:80:- Git workspace/worktree subsystem;
+./punty_electron_evolution_workspace_v01/CODEX_CONTINUATION_PROMPT.md:96:- writable agent instances receive linked worktrees and branches;
+./punty_electron_evolution_workspace_v01/CHECKSUMS.sha256:11:88cf9a37688d8ca86862dbca883e65faecc268c0aeb189500f4fe3d35cc558e5  docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md
+./punty_electron_evolution_workspace_v01/MANIFEST.json:42:  "docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md": {
+./punty_electron_evolution_workspace_v01/docs/10_SOURCE_NOTES.md:25:## Git linked worktrees
+./punty_electron_evolution_workspace_v01/docs/10_SOURCE_NOTES.md:27:Git documents that linked worktrees share one repository while each has its own working tree, HEAD and index. Relevant lifecycle commands include add, list, lock, remove, prune and repair.
+./punty_electron_evolution_workspace_v01/docs/10_SOURCE_NOTES.md:29:- https://git-scm.com/docs/git-worktree.html
+./punty_electron_evolution_workspace_v01/docs/09_SECURITY_AND_TRUST.md:39:- main worktree protected;
+./punty_electron_evolution_workspace_v01/docs/09_SECURITY_AND_TRUST.md:40:- agent paths resolved and mapped by worktree ID;
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:12:- create branch/worktree map.
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:20:- schemas for Skill, Hook, Git repository/worktree/integration;
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:61:- linked worktree lifecycle;
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:67:Gate: concurrent worktree, main protection, exact promotion, recovery and security tests.
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:88:- worktree strip and expanded Git widget;
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:111:- resolves conflicts in integration worktree;
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:116:## Required specialist worktrees
+./punty_electron_evolution_workspace_v01/docs/06_IMPLEMENTATION_PLAN.md:129:Adapt naming to the live branch convention while preserving one worktree per specialist.
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:1:# 03 — Git-Native Workspace and Worktree Specification
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:29:3. `git init --initial-branch=main`;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:45:1. validate repository root and linked-worktree state;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:50:### Existing linked worktree
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:54:## 4. Main worktree ownership
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:56:The primary/main worktree is reserved for:
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:63:Agents cannot receive a writable mount to the main worktree by default.
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:65:## 5. Agent worktrees
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:70:- one linked worktree;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:71:- one worktree record and lease;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:72:- one sandbox mount scoped to that worktree;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:83:Recommended worktree root:
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:86:$XDG_STATE_HOME/punty/worktrees/<workspace-id>/<run-id>/<agent-instance-id>/
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:89:Keeping linked worktrees outside the project root avoids recursive indexing, accidental commits of worktrees and confusing workspace traversal.
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:95:- a read-only snapshot or read-only worktree mount;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:109:Punty-Worktree: <worktree_id>
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:120:4. conflicts are resolved in the integration worktree;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:135:- create/list/lock/unlock/move/remove/prune/repair linked worktrees;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:139:- create integration branch;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:142:- run exact-commit promotion gate;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:163:### Worktree
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:165:- `worktree_id`;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:196:POST /workspaces/{id}/worktrees
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:197:GET  /workspaces/{id}/worktrees
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:198:POST /worktrees/{id}/commit
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:199:POST /worktrees/{id}/lock
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:200:POST /worktrees/{id}/release
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:208:Canonical events cover repository initialization/import, remote changes, branch/worktree lifecycle, commit, conflict, integration, gate, promotion, push and cleanup.
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:218:- main/operator worktree;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:219:- agent worktrees;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:220:- integration branch;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:221:- worktree status and lease;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:225:A dedicated larger Git/worktree widget can replace the compact strip when deeper operations are needed.
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:230:- Worktrees are mounted to sandboxes by ID, not arbitrary agent paths.
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:235:- Cleanup must not delete unmerged work; preserve and report orphaned branches/worktrees.
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:239:- new/existing/non-Git/linked-worktree initialization;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:243:- one writable worktree per agent;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:244:- main-worktree write denial;
+./punty_electron_evolution_workspace_v01/docs/03_GIT_WORKSPACE_WORKTREE_SPEC.md:250:- worktree lock/prune/cleanup;
+./CLAUDE.md:35:5. Assign independent work to specialist agents under `.claude/agents/` in isolated Git worktrees.
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:21:### Repository / Worktree / Integration
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:24:- `worktree_id`;
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:56:- skill/hook/repository/worktree/integration IDs as relevant;
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:70:- repository/worktree/integration state;
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:91:## 7. Example Worktree Creation
+./punty_electron_evolution_workspace_v01/docs/05_API_EVENT_DATA_CONTRACTS.md:95:  "command": "git.worktree.create",
+./BUILD_STATUS.md:43:| Claude orchestration | Ready | Specialist agents, worktree commands, system probe, prioritized local mission |
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:35:- Linked-worktree workspace resolves repository identity correctly.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:38:- Main worktree denies agent writes.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:39:- Two agents receive distinct branches/worktrees and can write concurrently.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:46:- Restart repairs/reconciles worktree records.
+./punty_electron_evolution_workspace_v01/docs/07_ACCEPTANCE_TESTS.md:71:- Worktree strip shows local/private remote posture.
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:13:| Git worktrees | Strong conceptual posture: isolated worktrees, integration owner, exact promotion gate | Agent definitions request isolated worktrees; workspace manager is path-safe; native Git support is essentially `git.diff` | Repository initialization, branch/worktree lifecycle, Git broker and promotion implementation required |
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:44:- implementation agents specify `mode: isolated_worktree`;
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:45:- policy examples allow writes under `worktrees`;
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:46:- specs require one worktree per specialist, a dedicated integration branch and an exact promotion gate;
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:47:- execution envelopes include `worktree_ref`;
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:48:- the build playbook already understands worktrees and integration ownership.
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:53:- no Git repository manager or branch/worktree lifecycle service was found;
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:54:- native tool coverage is limited primarily to `git.diff`;
+./punty_electron_evolution_workspace_v01/docs/00_CURRENT_POSTURE_AUDIT.md:67:- worktree assignments for the build.
+./examples/teams/feature-delivery.yaml:33:  failure_policy: preserve-worktree-and-reassign
+./punty_rust_desktop_handoff/CODEX_CONTINUATION_PROMPT.md:84:Use coordinated worktrees or subagents:
+./punty_electron_evolution_workspace_v01/reference/design-system/02_LUMEN_SLATE_DESIGN_SYSTEM.md:322:- branch/upstream/ahead/behind/worktree summary;
+./schemas/execution-envelope.schema.json:85:        "worktree_ref": {
+./examples/agents/implementation-engineer.yaml:4:description: Implements a scoped coding task in an isolated worktree and returns tested changes plus evidence.
+./examples/agents/implementation-engineer.yaml:11:    Implement only the assigned task. Work in the assigned worktree. Follow existing
+./examples/agents/implementation-engineer.yaml:35:  mode: isolated_worktree
+./schemas/agent.schema.json:267:            "isolated_worktree",
+./examples/agents/security-reviewer.yaml:21:  tools: [filesystem.read, filesystem.find, git.diff, test.run, artifact.create]
+./examples/policies/default-workspace.yaml:22:  writable_roots: [worktrees, runs, scratch]
+./docs/specification/03_AGENT_SYSTEM_SPECIFICATION.md:150:- workspace/worktree/sandbox;
+./docs/specification/07_CONTEXT_MEMORY_DATA.md:163:├── worktrees/
+./punty_rust_desktop_handoff/reference/html_mockup_v01.html:619:            <p>The shared project remains read-only to the reviewer. The builder has a per-agent worktree and no network access.</p>
+./punty_rust_desktop_handoff/reference/html_mockup_v01.html:679:<span class="t-dim">10:25:22</span> <span class="t-tool">tool.call</span> git.diff --stat
+./punty_rust_desktop_handoff/reference/html_mockup_v01.html:720:        <div><span>repo punty · clean index · worktree agent-2</span></div><div></div>
+./punty_rust_desktop_handoff/reference/html_mockup_v01.html:760:          <div class="config-item"><div class="config-icon">GIT</div><div><b>Git</b><span>Status, diff, branch, commit and worktree operations.</span></div><i class="toggle on"></i></div>
+./docs/specification/00_PRODUCT_REQUIREMENTS.md:26:- inspect storage use, active worktrees, workers, and recent runs.
+./docs/specification/00_PRODUCT_REQUIREMENTS.md:137:- inspect agent worktrees;
+./local/CLAUDE_LOCAL_FINISH_PROMPT.md:22:2. Create `docs/implementation/LOCAL_PLAN.md` with facts, assumptions, risks, dependency graph, and worktree assignments.
+./local/CLAUDE_LOCAL_FINISH_PROMPT.md:25:5. Use the specialist agents under `.claude/agents/` in isolated worktrees.
+./docs/specification/MASTER_SPECIFICATION.md:296:- worktree creation;
+./docs/specification/14_GLOSSARY.md:51:**Worktree** — Isolated Git working tree assigned to an agent.
+./docs/specification/11_TESTING_ACCEPTANCE.md:17:## 2. Promotion gate
+./docs/specification/11_TESTING_ACCEPTANCE.md:62:Job can write isolated worktree but cannot read/write outside mounted paths.
+./docs/specification/02_FRONTEND_SPECIFICATION.md:73:- project/branch/worktree;
+./docs/specification/06_TOOL_EXECUTION_SECURITY.md:156:- isolated worktree read/write
+./docs/specification/06_TOOL_EXECUTION_SECURITY.md:168:- isolated worktree
+./docs/specification/06_TOOL_EXECUTION_SECURITY.md:182:- isolated git worktree or overlay;
+./docs/specification/06_TOOL_EXECUTION_SECURITY.md:194:- prevent silent writes to another agent's worktree;
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:149:/* v0.2 evolution pass: full-height sidebars, skills, hooks, and Git worktree visibility */
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:192:/* Workspace Git and linked worktree posture */
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:193:.worktree-strip{margin-top:7px;padding:7px 8px;border:1px solid var(--glass-50);border-radius:10px;background:rgba(255,255,255,.012)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:194:.worktree-strip-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.worktree-strip-head b{font:600 9px var(--font-ui);color:var(--text-strong)}.worktree-strip-head span{font:400 7px var(--font-mono);color:var(--success)}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:195:.worktree-chips{display:flex;gap:5px;overflow-x:auto;padding-bottom:1px}.worktree-chip{flex:0 0 auto;padding:4px 6px;border:1px solid var(--glass-50);border-radius:7px;background:var(--glass-20);font:400 7px var(--font-mono);color:var(--text-muted)}.worktree-chip strong{color:var(--text);font-weight:500}
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:219:<div class="task" style="--task-color:var(--task-2)"><i class="task-check"></i><i class="task-color" style="--task-color:var(--task-2)"></i><div class="task-main"><b>Audit Git workspace isolation</b><span>Sentry · worktree policy</span></div><span class="task-state queued">queued</span></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:293:<p>The shared project remains read-only to the reviewer. The builder has a per-agent worktree and no network access.</p>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:326:<article class="message agent worker-message" data-agent="sentry" data-types="workers" style="--worker-color:var(--worker-3)"><header class="message-head"><span>Sentry · Security reviewer</span><time>10:25:42</time></header><div class="message-body"><p>I checked the mount rules. The project root is read-only for reviewers, writable paths are limited to the agent worktree, and canonicalization occurs before policy evaluation.</p><div class="message-meta"><span class="message-tag">path policy</span><span class="message-tag">read-only review</span></div></div></article>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:329:<article class="message tool" data-agent="delta" data-types="tools"><header class="message-head"><span>Delta · test.run</span><time>10:26:44</time></header><div class="message-body"><p><code>42 passed, 2 skipped in 1.27s</code></p><p>The worktree diff and structured test report were attached to task T-18.</p></div></article>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:388:<div><span>repo punty · worktree Atlas</span></div><div></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:389:</div><div class="worktree-strip">
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:390:<div class="worktree-strip-head"><b>Agent worktrees</b><span class="remote-private">private remote · origin</span></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:391:<div class="worktree-chips"><span class="worktree-chip"><strong>main</strong> · operator</span><span class="worktree-chip"><strong>ah/run-42/atlas</strong> · clean</span><span class="worktree-chip"><strong>ah/run-42/forge</strong> · +3</span><span class="worktree-chip"><strong>ah/integration/run-42</strong> · gated</span></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:418:<div class="config-item" style="--item-accent:var(--task-2)"><div class="config-icon" title="GIT"><svg viewbox="0 0 24 24"><circle cx="6" cy="5" r="2"></circle><circle cx="18" cy="7" r="2"></circle><circle cx="8" cy="19" r="2"></circle><path d="M6 7v5a7 7 0 0 0 7 7M8 5h3a7 7 0 0 1 7 7v-3"></path></svg></div><div><b>Git</b><span>Status, diff, branch, commit and worktrees.</span></div><i aria-checked="true" aria-label="Git enabled" class="toggle on" role="switch" tabindex="0"></i></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:438:<div class="skill-card" style="--skill-accent:var(--warning)"><div class="skill-command">/release</div><div class="skill-copy"><b>Release readiness</b><span>Run promotion gates, produce evidence and prepare release notes.</span><div class="skill-meta"><i>v0.9.4</i><i>workspace</i><i>workflow</i></div></div><i aria-checked="false" class="toggle" role="switch" tabindex="0"></i></div>
+./punty_electron_evolution_workspace_v01/reference/prototype/punty_evolution_workbench_v02.html:456:<div class="hook-row" style="--hook-accent:var(--warning)"><i></i><div><b>Pre-promotion gate</b><span>git.before_integrate · validator · exact-commit evidence</span></div><em class="hook-mode">enabled</em></div>
+./docs/specification/16_RISK_REGISTER.md:13:| Shared workspace produces conflicting edits | High | High | isolated worktrees, single integrator, diff/merge rules | Workspace |
+./docs/specification/16_RISK_REGISTER.md:17:| Multi-agent Claude build produces incompatible branches | High | High | contract-first work, worktrees, integration owner, exact gate | Build Orchestrator |
+./crates/desktop_widgets/src/workspace.rs:160:                            format!("{}{}", change.index_status, change.worktree_status),
+./docs/specification/12_MULTI_AGENT_BUILD_PLAYBOOK.md:14:- creates worktrees and specialist tasks;
+./docs/specification/12_MULTI_AGENT_BUILD_PLAYBOOK.md:18:- runs promotion gate;
+./docs/specification/12_MULTI_AGENT_BUILD_PLAYBOOK.md:49:Owns fixtures, integration tests, E2E, recovery, promotion gate, merge verification.
+./docs/specification/12_MULTI_AGENT_BUILD_PLAYBOOK.md:54:## 4. Worktree protocol
+./docs/specification/12_MULTI_AGENT_BUILD_PLAYBOOK.md:57:- one worktree per specialist branch;
+./docs/specification/12_MULTI_AGENT_BUILD_PLAYBOOK.md:62:- integration branch is created from the exact base;
+./docs/specification/12_MULTI_AGENT_BUILD_PLAYBOOK.md:130:- owner/worktree;
+./docs/specification/12_MULTI_AGENT_BUILD_PLAYBOOK.md:171:- keep branch/worktree;
+./docs/specification/12_MULTI_AGENT_BUILD_PLAYBOOK.md:183:- fix interaction in dedicated integration branch;
+./punty_rust_desktop_handoff/docs/03_UI_WIDGET_CATALOG.md:221:- worktree;
+./punty_rust_desktop_handoff/docs/03_UI_WIDGET_CATALOG.md:225:The backend should provide Git information. Do not silently use a different local interpretation if the backend owns worktrees.
+./docs/specification/implementation/STATUS_TEMPLATE.md:14:| Task | Agent | Branch / worktree | Dependencies | State | Commit | Gate |
+./punty_rust_desktop_handoff/docs/06_IMPLEMENTATION_PLAN.md:125:Recommended concurrent worktrees:
+./punty_rust_desktop_handoff/docs/06_IMPLEMENTATION_PLAN.md:140:- agents may not edit another worktree;
+./scripts/check-secrets.py:15:# docs/reference holds generated/approved binaries; .claude/worktrees holds transient specialist
+./scripts/check-secrets.py:17:EXCLUDED_PREFIXES = {Path("docs/reference"), Path(".claude/worktrees")}
+./punty_electron_evolution_workspace_v01/scripts/audit-live-repo.sh:20:  echo "## Git/worktree references"
+./punty_electron_evolution_workspace_v01/scripts/audit-live-repo.sh:21:  rg -n -i 'worktree|git init|git\.diff|private repo|integration branch|promotion gate' . --glob '!node_modules' --glob '!.git' || true
+./docs/reference/frontend_mockup_v04.html:1107:        <span>3 agent worktrees</span>
+./docs/reference/frontend_mockup_v04.html:1190:              <p>Reason: pull the pinned sandbox base image for integration tests. Scope is this job only; no workspace write outside the run worktree.</p>
+./docs/reference/frontend_mockup_v04.html:1263:          <div>workspace</div><div>worktrees/worker-03</div>
+./docs/reference/frontend_mockup_v04.html:1291:        <div class="term-line term-dim">sandbox J-18A4 · fedora-agent:v4 · cwd /workspace/worktrees/worker-03</div>
+./punty_rust_desktop_handoff/docs/04_BACKEND_INTEGRATION.md:98:- Git diff and worktree metadata;
+./scripts/prepare-claude-workspace.sh:6:[[ -d .git ]] || git init
+./punty_electron_evolution_workspace_v01/examples/skills/review.yaml:22:  - git.diff
+./docs/implementation/LOCAL_PLAN.md:114:## 7. Worktree assignments and execution order
+./docs/implementation/LOCAL_PLAN.md:116:Each specialist works in an isolated worktree under `.claude/worktrees/`, branches from `442d9c1`, and must land tests plus evidence. Integration (this session) owns all conflict resolution and runs `make check` on the exact combined commit.
+./docs/implementation/LOCAL_PLAN.md:118:| Order | Worktree / branch | Specialist | Scope | Acceptance test |
+./punty_electron_evolution_workspace_v01/schemas/workspace-git-policy.schema.json:10:    "main_worktree_owner",
+./punty_electron_evolution_workspace_v01/schemas/workspace-git-policy.schema.json:11:    "agent_worktrees",
+./punty_electron_evolution_workspace_v01/schemas/workspace-git-policy.schema.json:29:    "main_worktree_owner": {
+./punty_electron_evolution_workspace_v01/schemas/workspace-git-policy.schema.json:35:    "agent_worktrees": {
+./prompts/CLAUDE_CODE_KICKOFF.md:32:3. write `docs/implementation/LOCAL_PLAN.md` with facts, assumptions, risks, dependencies, worktree assignments, and acceptance tests;
+./prompts/CLAUDE_CODE_KICKOFF.md:35:6. use specialists under `.claude/agents/` in isolated Git worktrees;
+./punty_electron_evolution_workspace_v01/examples/git/default-workspace-git.yaml:4:main_worktree_owner: integrator
+./punty_electron_evolution_workspace_v01/examples/git/default-workspace-git.yaml:5:agent_worktrees:
+./punty_electron_evolution_workspace_v01/examples/git/default-workspace-git.yaml:7:  root: ${XDG_STATE_HOME}/punty/worktrees/${workspace_id}
+./crates/desktop_api/tests/contracts.rs:97:            "worktree_status": "M",
+./docs/implementation/UI_IMPLEMENTATION_NOTES.md:18:- file/Git worktree browser and artifact preview;
+./crates/desktop_state/tests/state_flow.rs:316:            "worktree_status": ".",
+./tests/test_workspace_git_api.py:124:    assert by_path["tracked.txt"]["worktree_status"] == "M"
+./crates/desktop_api/src/mock.rs:561:                worktree_status: "M".to_owned(),
+./apps/desktop/src/fixture.rs:278:                worktree_status: if state == "modified" { "M" } else { "." }.into(),
+./docs/implementation/openapi.json:411:          "worktree_status": {
+./docs/implementation/openapi.json:414:            "title": "Worktree Status",
+./docs/implementation/openapi.json:422:          "worktree_status"
+./crates/desktop_shell/src/shell.rs:1028:        "drawer.git.diff",
+./crates/desktop_api/src/dto.rs:282:    pub worktree_status: String,
+./tests/test_native_tool_packs.py:877:        "git.diff",
+./tests/test_native_tool_packs.py:981:        await _invoke(state, workspace, compiled, grants, "git.diff", {"path": "sample.py"})
+./src/punty/runtime/plan.py:125:                    "Implement the worker lifecycle in the assigned worktree and record evidence.",
+./src/punty/runtime/plan.py:166:            "workspace_write": "current worktree only",
+./src/punty/runtime/demo.py:526:                "scope": "job_only", "workspace_write": "current worktree only", "secret_refs": [],
+./src/punty/workspace/git.py:63:    worktree_status: str = Field(min_length=1, max_length=1)
+./src/punty/workspace/git.py:197:        r"(?mi)^\s*(?:hookspath|fsmonitor|attributesfile|worktree|sshcommand)\s*="
+./src/punty/workspace/git.py:204:    for forbidden in (git_dir / "config.worktree", git_dir / "objects" / "info" / "alternates"):
+./src/punty/workspace/git.py:209:        raise PolicyDenied("repository worktree overrides and alternate object stores are refused")
+./src/punty/workspace/git.py:466:                    worktree_status="?",
+./src/punty/workspace/git.py:480:                    worktree_status=fields[1][1],
+./src/punty/workspace/git.py:498:                    worktree_status=fields[1][1],
+./src/punty/workspace/git.py:514:                    worktree_status=fields[1][1],
+./apps/web/src/components/RunSidebar.tsx:8: return <><aside className="run-sidebar"><header><div><small>Workspace</small><strong>{workspace?.name??'No workspace'}</strong></div><button className="square" onClick={()=>setTitle(`New run ${new Date().toLocaleTimeString()}`)}><Plus size={15}/></button></header><div className="side-tabs"><button className={tab==='runs'?'active':''} onClick={()=>setTab('runs')}>Runs</button><button className={tab==='tasks'?'active':''} onClick={()=>setTab('tasks')}>Tasks</button><button className={tab==='saved'?'active':''} onClick={()=>setTab('saved')}>Saved</button></div><label className="search"><Search size={13}/><input value={search} onChange={event=>setSearch(event.target.value)} placeholder={`Search ${tab}…`}/></label><div className="run-list">{tab==='runs'&&runs.filter(run=>`${run.title} ${run.state}`.toLowerCase().includes(q)).map(run=><button className={`run-card ${run.id===selected?'selected':''}`} key={run.id} onClick={()=>onSelect(run.id)}><i className={`run-dot ${run.state}`}/><span><b>{run.title}</b><em>{run.root_agent} · {run.state}</em><small>{run.model_profile}</small></span></button>)}{tab==='tasks'&&tasks.filter(task=>`${task.title} ${task.state}`.toLowerCase().includes(q)).map(task=><div className="side-task" key={task.id}><i className={`task-check ${task.state}`}/><span><b>{task.title}</b><small>{task.state}</small></span></div>)}{tab==='saved'&&<p className="muted">Saved views are not configured.</p>}</div><footer><b>LOCAL WORKSPACE</b><span>event truth · isolated worktrees</span></footer></aside>{title!==undefined&&<FormDialog title="Create run" subtitle={workspace?.name} onClose={()=>setTitle(undefined)} onSubmit={submit} submitLabel="Create run"><label><span>Run title</span><input autoFocus required value={title} onChange={event=>setTitle(event.target.value)}/></label></FormDialog>}</>
+./src/punty/tools/native_catalog.py:749:            "Show a bounded commit or file revision without changing the worktree.",
+./src/punty/tools/builtins.py:192:            name="git.diff",
+./src/punty/tools/builtins.py:195:            description="Return a bounded current worktree diff from the authorized repository.",
+./src/punty/tools/builtins.py:220:                "handler": "git.diff",
+./src/punty/agents/builtins.py:40:    "git.diff",
+./src/punty/agents/builtins.py:128:    "git.diff",
+./src/punty/agents/builtins.py:293:        "Implement production-quality code in the assigned worktree, run tests, and report exact file changes and evidence.",
+./src/punty/tools/native_handlers.py:267:            "git.diff": self.git_diff,
+
+## Frontend architecture references
+docs/desktop/ADR-0006-layout-and-docking.md:21:are proven. The shell resolves every widget through `WidgetRegistry`; it does
+docs/desktop/handoffs/APP_EFFECTS_HANDOFF.md:9:  - assembles `WidgetRegistry`, `ConfigPageRegistry`, `MessageRendererRegistry`, and
+
+## Schemas and migrations
+./.claude/worktrees/l2-postgres/schemas/agent-message.schema.json
+./.claude/worktrees/l2-postgres/schemas/agent.schema.json
+./.claude/worktrees/l2-postgres/schemas/artifact-manifest.schema.json
+./.claude/worktrees/l2-postgres/schemas/command-envelope.schema.json
+./.claude/worktrees/l2-postgres/schemas/context-manifest.schema.json
+./.claude/worktrees/l2-postgres/schemas/event-envelope.schema.json
+./.claude/worktrees/l2-postgres/schemas/event-vocabulary.json
+./.claude/worktrees/l2-postgres/schemas/execution-envelope.schema.json
+./.claude/worktrees/l2-postgres/schemas/execution-result.schema.json
+./.claude/worktrees/l2-postgres/schemas/model-policy.schema.json
+./.claude/worktrees/l2-postgres/schemas/model-request.schema.json
+./.claude/worktrees/l2-postgres/schemas/model-response.schema.json
+./.claude/worktrees/l2-postgres/schemas/sandbox-profile.schema.json
+./.claude/worktrees/l2-postgres/schemas/team.schema.json
+./.claude/worktrees/l2-postgres/schemas/tool-manifest.schema.json
+./.claude/worktrees/l3-runtime/schemas/agent-message.schema.json
+./.claude/worktrees/l3-runtime/schemas/agent.schema.json
+./.claude/worktrees/l3-runtime/schemas/artifact-manifest.schema.json
+./.claude/worktrees/l3-runtime/schemas/command-envelope.schema.json
+./.claude/worktrees/l3-runtime/schemas/context-manifest.schema.json
+./.claude/worktrees/l3-runtime/schemas/event-envelope.schema.json
+./.claude/worktrees/l3-runtime/schemas/event-vocabulary.json
+./.claude/worktrees/l3-runtime/schemas/execution-envelope.schema.json
+./.claude/worktrees/l3-runtime/schemas/execution-result.schema.json
+./.claude/worktrees/l3-runtime/schemas/model-policy.schema.json
+./.claude/worktrees/l3-runtime/schemas/model-request.schema.json
+./.claude/worktrees/l3-runtime/schemas/model-response.schema.json
+./.claude/worktrees/l3-runtime/schemas/sandbox-profile.schema.json
+./.claude/worktrees/l3-runtime/schemas/team.schema.json
+./.claude/worktrees/l3-runtime/schemas/tool-manifest.schema.json
+./.claude/worktrees/l4-sandbox/schemas/agent-message.schema.json
+./.claude/worktrees/l4-sandbox/schemas/agent.schema.json
+./.claude/worktrees/l4-sandbox/schemas/artifact-manifest.schema.json
+./.claude/worktrees/l4-sandbox/schemas/command-envelope.schema.json
+./.claude/worktrees/l4-sandbox/schemas/context-manifest.schema.json
+./.claude/worktrees/l4-sandbox/schemas/event-envelope.schema.json
+./.claude/worktrees/l4-sandbox/schemas/event-vocabulary.json
+./.claude/worktrees/l4-sandbox/schemas/execution-envelope.schema.json
+./.claude/worktrees/l4-sandbox/schemas/execution-result.schema.json
+./.claude/worktrees/l4-sandbox/schemas/model-policy.schema.json
+./.claude/worktrees/l4-sandbox/schemas/model-request.schema.json
+./.claude/worktrees/l4-sandbox/schemas/model-response.schema.json
+./.claude/worktrees/l4-sandbox/schemas/sandbox-profile.schema.json
+./.claude/worktrees/l4-sandbox/schemas/team.schema.json
+./.claude/worktrees/l4-sandbox/schemas/tool-manifest.schema.json
+./.claude/worktrees/l5-models/schemas/agent-message.schema.json
+./.claude/worktrees/l5-models/schemas/agent.schema.json
+./.claude/worktrees/l5-models/schemas/artifact-manifest.schema.json
+./.claude/worktrees/l5-models/schemas/command-envelope.schema.json
+./.claude/worktrees/l5-models/schemas/context-manifest.schema.json
+./.claude/worktrees/l5-models/schemas/event-envelope.schema.json
+./.claude/worktrees/l5-models/schemas/event-vocabulary.json
+./.claude/worktrees/l5-models/schemas/execution-envelope.schema.json
+./.claude/worktrees/l5-models/schemas/execution-result.schema.json
+./.claude/worktrees/l5-models/schemas/model-policy.schema.json
+./.claude/worktrees/l5-models/schemas/model-request.schema.json
+./.claude/worktrees/l5-models/schemas/model-response.schema.json
+./.claude/worktrees/l5-models/schemas/sandbox-profile.schema.json
+./.claude/worktrees/l5-models/schemas/team.schema.json
+./.claude/worktrees/l5-models/schemas/tool-manifest.schema.json
+./punty_electron_evolution_workspace_v01/schemas/hook-definition.schema.json
+./punty_electron_evolution_workspace_v01/schemas/skill-definition.schema.json
+./punty_electron_evolution_workspace_v01/schemas/widget-manifest.schema.json
+./punty_electron_evolution_workspace_v01/schemas/workspace-git-policy.schema.json
+./schemas/agent-message.schema.json
+./schemas/agent.schema.json
+./schemas/artifact-manifest.schema.json
+./schemas/command-envelope.schema.json
+./schemas/context-manifest.schema.json
+./schemas/event-envelope.schema.json
+./schemas/event-vocabulary.json
+./schemas/execution-envelope.schema.json
+./schemas/execution-result.schema.json
+./schemas/model-policy.schema.json
+./schemas/model-request.schema.json
+./schemas/model-response.schema.json
+./schemas/sandbox-profile.schema.json
+./schemas/team.schema.json
+./schemas/tool-manifest.schema.json
+./src/punty/store/migrations/env.py
+./src/punty/store/migrations/script.py.mako
+
+## API
+./.claude/worktrees/l2-postgres/scripts/export-openapi.py
+./.claude/worktrees/l3-runtime/scripts/export-openapi.py
+./.claude/worktrees/l4-sandbox/scripts/export-openapi.py
+./.claude/worktrees/l5-models/scripts/export-openapi.py
+./docs/implementation/openapi.json
+./scripts/export-openapi.py
+./target/debug/.fingerprint/allocator-api2-87b8367441b20871/lib-allocator_api2.json
+./target/debug/.fingerprint/allocator-api2-a766b42167b8cf6e/lib-allocator_api2.json
+./target/debug/.fingerprint/desktop_api-048303d59e26c7a4/lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-08d0ac2f7ae5850b/lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-137e684400c75cdc/lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-1e25fbb11cd22c93/lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-2ca5e8a44ea7e9e7/test-lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-4e76883e0f4702a3/lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-5facf844221a7b68/lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-759ee7d564e92de7/test-lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-80787a08aec46bf8/lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-8a171fd479a39f3d/test-lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-95511750553440ab/lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-9b302261c9197569/lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-a5319fee1be55d39/lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-b057c62d44f65950/test-lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-c810e3046822157a/test-lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-d22367ebda268682/lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-e4b685234cc48747/lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-e88a76374d50c386/lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-ea8f5cf548399cea/lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-fbb43c3802476dc3/test-lib-desktop_api.json
+./target/debug/.fingerprint/desktop_api-fbd64ac34d4c82ef/lib-desktop_api.json
+./target/debug/.fingerprint/lock_api-39bde76f728cacba/lib-lock_api.json
+./target/debug/.fingerprint/lock_api-4c82151688ae8b6e/lib-lock_api.json
+./target/release/.fingerprint/allocator-api2-bf5216bcc49cf890/lib-allocator_api2.json
+./target/release/.fingerprint/desktop_api-c6d3f605b8c0bc04/lib-desktop_api.json
+./target/release/.fingerprint/lock_api-adba20cb4894c1bb/lib-lock_api.json

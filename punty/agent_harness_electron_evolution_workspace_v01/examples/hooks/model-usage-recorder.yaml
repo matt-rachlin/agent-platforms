@@ -1,0 +1,30 @@
+hook_id: hook_model_usage_recorder
+name: model-usage-recorder
+title: Model usage recorder
+version: 1.0.0
+lifecycle_point: model.after_call
+kind: observer
+scope: system
+status: enabled
+priority: 500
+before: []
+after: []
+conditions: {}
+execution:
+  mode: service
+  handler_ref: telemetry.record_model_usage
+  synchronous: false
+  timeout_ms: 1000
+failure_policy: fail_open
+retry_policy:
+  max_attempts: 3
+required_capabilities: []
+secret_refs: []
+input_schema:
+  type: object
+output_schema:
+  type: object
+mutation_policy:
+  allowed: false
+provenance:
+  source: builtin

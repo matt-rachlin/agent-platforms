@@ -1,0 +1,16 @@
+# Reviewed false positives: synthetic values in tests and a type annotation, not credentials.
+title = "agent-platforms reviewed false positives"
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "loom: the private-key field declaration; it names a type and holds no key."
+targetRules = ["generic-api-key"]
+paths = ['''^loom/src/loom/signing\.py$''']
+regexes = ['''Ed25519PrivateKey''']
+regexTarget = "line"
+
+[[allowlists]]
+description = "punty: synthetic credentials assembled from fragments in the redaction tests."
+targetRules = ["generic-api-key"]
+paths = ['''^punty/tests/test_model_redaction\.py$''']

@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" font-family="Inter, -apple-system, system-ui, sans-serif" font-size="13">
+  <defs>
+    <style>
+      .box { rx: 8; ry: 8; stroke-width: 1.5; }
+      .label { font-weight: 600; font-size: 13px; }
+      .sublabel { font-size: 11px; fill: #6b7280; }
+      .section-label { font-size: 15px; font-weight: 700; fill: #374151; }
+      .arrow { stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+      .arrow-delegate { stroke-width: 1.5; fill: none; stroke-dasharray: 6,3; marker-end: url(#arrowhead-gray); }
+      .connector { stroke: #9ca3af; stroke-width: 1; fill: none; }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#6b7280"/>
+    </marker>
+    <marker id="arrowhead-gray" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#9ca3af"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="720" fill="#fafafa" rx="12"/>
+
+  <!-- Title -->
+  <text x="450" y="32" text-anchor="middle" font-size="20" font-weight="800" fill="#111827">Claw Architecture</text>
+  <text x="450" y="50" text-anchor="middle" font-size="12" fill="#9ca3af">Local-first multi-agent AI system</text>
+
+  <!-- ═══════ INTERFACES SECTION ═══════ -->
+  <text x="40" y="82" class="section-label">Interfaces</text>
+
+  <!-- CLI -->
+  <rect x="40" y="92" width="160" height="54" class="box" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="120" y="114" text-anchor="middle" class="label" fill="#1e40af">CLI Client</text>
+  <text x="120" y="130" text-anchor="middle" class="sublabel">typer + rich</text>
+
+  <!-- HTTP API -->
+  <rect x="220" y="92" width="160" height="54" class="box" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="300" y="114" text-anchor="middle" class="label" fill="#1e40af">HTTP API</text>
+  <text x="300" y="130" text-anchor="middle" class="sublabel">FastAPI :8100</text>
+
+  <!-- Telegram -->
+  <rect x="400" y="92" width="160" height="54" class="box" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="480" y="114" text-anchor="middle" class="label" fill="#1e40af">Telegram Bot</text>
+  <text x="480" y="130" text-anchor="middle" class="sublabel">python-telegram-bot</text>
+
+  <!-- Endpoints note -->
+  <rect x="600" y="92" width="260" height="54" class="box" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="610" y="110" font-size="10" fill="#6b7280" font-family="monospace">/chat/chat/sync  POST</text>
+  <text x="610" y="124" font-size="10" fill="#6b7280" font-family="monospace">/chat/{id}/stream GET (SSE)</text>
+  <text x="610" y="138" font-size="10" fill="#6b7280" font-family="monospace">/health  /agents  GET</text>
+
+  <!-- Arrows from interfaces down -->
+  <path d="M120,146 L120,170 L300,170 L300,190" class="arrow" stroke="#6b7280"/>
+  <path d="M300,146 L300,190" class="arrow" stroke="#6b7280"/>
+  <path d="M480,146 L480,170 L300,170" class="connector" stroke="#6b7280"/>
+
+  <!-- ═══════ ROUTING SECTION ═══════ -->
+  <text x="40" y="208" class="section-label">Routing</text>
+
+  <rect x="190" y="190" width="220" height="50" class="box" fill="#fef3c7" stroke="#fbbf24"/>
+  <text x="300" y="212" text-anchor="middle" class="label" fill="#92400e">RouterAgent</text>
+  <text x="300" y="228" text-anchor="middle" class="sublabel">resolves agent_id → runner</text>
+
+  <!-- Arrow down -->
+  <path d="M300,240 L300,280" class="arrow" stroke="#6b7280"/>
+
+  <!-- ═══════ AGENT FRAMEWORK ═══════ -->
+  <text x="40" y="298" class="section-label">Agent Framework</text>
+
+  <!-- Agent Runner -->
+  <rect x="160" y="280" width="280" height="80" class="box" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="300" y="304" text-anchor="middle" class="label" fill="#065f46">AgentRunner</text>
+  <text x="300" y="320" text-anchor="middle" class="sublabel">1. Load history from PostgreSQL</text>
+  <text x="300" y="334" text-anchor="middle" class="sublabel">2. Tool loop (max 10 iterations)</text>
+  <text x="300" y="348" text-anchor="middle" class="sublabel">3. Stream final LLM response</text>
+
+  <!-- Agent Definitions -->
+  <rect x="490" y="280" width="200" height="80" class="box" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="590" y="304" text-anchor="middle" class="label" fill="#065f46">Agent Definitions</text>
+  <text x="590" y="322" text-anchor="middle" class="sublabel">DB: model, allowed_tools</text>
+  <text x="590" y="338" text-anchor="middle" class="sublabel">Markdown: AGENT.md</text>
+  <text x="590" y="354" text-anchor="middle" class="sublabel">+ _shared/SYSTEM.md</text>
+
+  <!-- Connector -->
+  <path d="M440,320 L490,320" class="arrow" stroke="#6b7280"/>
+
+  <!-- Arrow down from runner to tools -->
+  <path d="M240,360 L240,400" class="arrow" stroke="#6b7280"/>
+  <!-- Arrow down from runner to LLM -->
+  <path d="M360,360 L360,400" class="arrow" stroke="#6b7280"/>
+
+  <!-- ═══════ TOOL FRAMEWORK ═══════ -->
+  <text x="40" y="418" class="section-label">Tools</text>
+
+  <!-- Tool Registry -->
+  <rect x="40" y="400" width="340" height="120" class="box" fill="#fdf2f8" stroke="#f9a8d4"/>
+  <text x="210" y="424" text-anchor="middle" class="label" fill="#9d174d">ToolRegistry</text>
+
+  <!-- Individual tools -->
+  <rect x="55" y="436" width="90" height="32" rx="4" fill="#fce7f3" stroke="#f472b6" stroke-width="1"/>
+  <text x="100" y="456" text-anchor="middle" font-size="11" fill="#9d174d" font-weight="500">shell</text>
+
+  <rect x="155" y="436" width="90" height="32" rx="4" fill="#fce7f3" stroke="#f472b6" stroke-width="1"/>
+  <text x="200" y="456" text-anchor="middle" font-size="11" fill="#9d174d" font-weight="500">read_file</text>
+
+  <rect x="255" y="436" width="90" height="32" rx="4" fill="#fce7f3" stroke="#f472b6" stroke-width="1"/>
+  <text x="300" y="456" text-anchor="middle" font-size="11" fill="#9d174d" font-weight="500">write_file</text>
+
+  <rect x="55" y="476" width="90" height="32" rx="4" fill="#fce7f3" stroke="#f472b6" stroke-width="1"/>
+  <text x="100" y="496" text-anchor="middle" font-size="11" fill="#9d174d" font-weight="500">list_dir</text>
+
+  <rect x="155" y="476" width="90" height="32" rx="4" fill="#fef9c3" stroke="#facc15" stroke-width="1"/>
+  <text x="200" y="496" text-anchor="middle" font-size="11" fill="#854d0e" font-weight="600">delegate</text>
+
+  <!-- Delegate arrow back to RouterAgent -->
+  <path d="M200,476 L200,470 L20,470 L20,215 L190,215" class="arrow-delegate" stroke="#9ca3af"/>
+  <text x="28" y="350" font-size="10" fill="#9ca3af" transform="rotate(-90, 28, 350)">spawns sub-agent</text>
+
+  <!-- ═══════ LLM GATEWAY ═══════ -->
+  <text x="420" y="418" class="section-label">LLM Gateway</text>
+
+  <rect x="420" y="400" width="220" height="72" class="box" fill="#faf5ff" stroke="#c4b5fd"/>
+  <text x="530" y="424" text-anchor="middle" class="label" fill="#5b21b6">OllamaClient</text>
+  <text x="530" y="442" text-anchor="middle" class="sublabel">async httpx streaming</text>
+  <text x="530" y="458" text-anchor="middle" class="sublabel">tool calling + /no_think</text>
+
+  <!-- Ollama external -->
+  <rect x="680" y="400" width="180" height="72" class="box" fill="#f5f3ff" stroke="#a78bfa" stroke-dasharray="4,2"/>
+  <text x="770" y="428" text-anchor="middle" class="label" fill="#7c3aed">Ollama</text>
+  <text x="770" y="446" text-anchor="middle" class="sublabel">localhost:11434</text>
+  <text x="770" y="460" text-anchor="middle" class="sublabel">qwen3-coder:30b</text>
+
+  <path d="M640,436 L680,436" class="arrow" stroke="#6b7280"/>
+
+  <!-- ═══════ PERSISTENCE ═══════ -->
+  <text x="40" y="558" class="section-label">Persistence</text>
+
+  <!-- PostgreSQL -->
+  <rect x="40" y="568" width="340" height="130" class="box" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="210" y="592" text-anchor="middle" class="label" fill="#9a3412">PostgreSQL</text>
+  <text x="210" y="608" text-anchor="middle" class="sublabel">m database / claw schema</text>
+
+  <rect x="55" y="618" width="145" height="28" rx="4" fill="#ffedd5" stroke="#fb923c" stroke-width="1"/>
+  <text x="127" y="636" text-anchor="middle" font-size="11" fill="#9a3412">agents</text>
+
+  <rect x="210" y="618" width="145" height="28" rx="4" fill="#ffedd5" stroke="#fb923c" stroke-width="1"/>
+  <text x="282" y="636" text-anchor="middle" font-size="11" fill="#9a3412">conversations</text>
+
+  <rect x="55" y="654" width="145" height="28" rx="4" fill="#ffedd5" stroke="#fb923c" stroke-width="1"/>
+  <text x="127" y="672" text-anchor="middle" font-size="11" fill="#9a3412">messages</text>
+
+  <rect x="210" y="654" width="145" height="28" rx="4" fill="#ffedd5" stroke="#fb923c" stroke-width="1"/>
+  <text x="282" y="672" text-anchor="middle" font-size="11" fill="#9a3412">tasks</text>
+
+  <!-- Redis -->
+  <rect x="420" y="568" width="220" height="76" class="box" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="530" y="596" text-anchor="middle" class="label" fill="#991b1b">Redis / Valkey</text>
+  <text x="530" y="614" text-anchor="middle" class="sublabel">pub/sub streaming</text>
+  <text x="530" y="630" text-anchor="middle" class="sublabel">claw:conv:{id} channels</text>
+
+  <!-- Sandbox -->
+  <rect x="680" y="568" width="180" height="76" class="box" fill="#f0f9ff" stroke="#7dd3fc" stroke-dasharray="4,2"/>
+  <text x="770" y="596" text-anchor="middle" class="label" fill="#0369a1">Sandbox</text>
+  <text x="770" y="614" text-anchor="middle" class="sublabel">data/ directory</text>
+  <text x="770" y="630" text-anchor="middle" class="sublabel">path traversal blocked</text>
+
+  <!-- Arrows from runner/tools down to persistence -->
+  <path d="M300,360 L300,375 L210,375 L210,568" class="arrow" stroke="#6b7280"/>
+  <path d="M340,520 L340,545 L530,545 L530,568" class="arrow" stroke="#6b7280"/>
+  <path d="M100,520 L100,545 L770,545 L770,568" class="arrow" stroke="#6b7280"/>
+
+</svg>

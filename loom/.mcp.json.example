@@ -1,0 +1,9 @@
+{
+  "//": "Loom Slice-3 control seam. Copy to .mcp.json (or `claude mcp add`) so Claude Code attaches as an MCP client and can observe + steer live runs. Loopback stdio; the server binds 127.0.0.1 only this slice.",
+  "mcpServers": {
+    "loom-control": {
+      "command": "uv",
+      "args": ["run", "--directory", "/home/user/code/experimental/loom", "loom", "serve-control"]
+    }
+  }
+}

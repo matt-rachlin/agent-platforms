@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-harness.local/schemas/hook-definition.schema.json",
+  "title": "Agent Harness Hook Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "hook_id",
+    "name",
+    "title",
+    "version",
+    "lifecycle_point",
+    "kind",
+    "scope",
+    "status",
+    "execution",
+    "failure_policy",
+    "input_schema",
+    "output_schema"
+  ],
+  "properties": {
+    "hook_id": {
+      "type": "string",
+      "pattern": "^hook_[A-Za-z0-9_-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$"
+    },
+    "lifecycle_point": {
+      "type": "string",
+      "pattern": "^[a-z]+(?:[._][a-z]+)+$"
+    },
+    "kind": {
+      "enum": [
+        "observer",
+        "validator",
+        "transformer",
+        "wrapper",
+        "action"
+      ]
+    },
+    "scope": {
+      "enum": [
+        "system",
+        "user",
+        "workspace"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "enabled",
+        "disabled",
+        "deprecated"
+      ]
+    },
+    "priority": {
+      "type": "integer",
+      "default": 100
+    },
+    "before": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "after": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conditions": {
+      "type": "object"
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "builtin",
+            "service",
+            "sandboxed"
+          ]
+        },
+        "handler_ref": {
+          "type": "string"
+        },
+        "synchronous": {
+          "type": "boolean",
+          "default": true
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "failure_policy": {
+      "enum": [
+        "fail_closed",
+        "fail_open",
+        "approval"
+      ]
+    },
+    "retry_policy": {
+      "type": "object"
+    },
+    "required_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "secret_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "mutation_policy": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object"
+    }
+  }
+}

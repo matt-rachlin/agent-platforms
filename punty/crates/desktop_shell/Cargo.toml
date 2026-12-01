@@ -1,0 +1,19 @@
+[package]
+name = "desktop_shell"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+desktop_components = { path = "../desktop_components" }
+desktop_state = { path = "../desktop_state" }
+desktop_theme = { path = "../desktop_theme" }
+ron.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile = "=3.25.0"

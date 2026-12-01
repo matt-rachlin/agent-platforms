@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://punty.local/schemas/execution-envelope.schema.json",
+  "title": "Execution Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "job_id",
+    "tool",
+    "arguments",
+    "actor",
+    "workspace",
+    "sandbox",
+    "resources",
+    "deadline",
+    "correlation_id",
+    "policy_decision_id",
+    "nonce"
+  ],
+  "properties": {
+    "job_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "arguments": {
+      "type": "object"
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "workspace_id",
+        "run_id",
+        "agent_instance_id"
+      ],
+      "properties": {
+        "workspace_id": {
+          "type": "string",
+          "minLength": 4
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 4
+        },
+        "task_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "agent_instance_id": {
+          "type": "string",
+          "minLength": 4
+        }
+      },
+      "additionalProperties": false
+    },
+    "workspace": {
+      "type": "object",
+      "required": [
+        "mounts"
+      ],
+      "properties": {
+        "mounts": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "worktree_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "sandbox": {
+      "type": "object",
+      "required": [
+        "profile"
+      ],
+      "properties": {
+        "profile": {
+          "type": "string"
+        },
+        "image_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "network": {
+          "type": "object"
+        },
+        "filesystem": {
+          "type": "object"
+        },
+        "secret_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "resources": {
+      "type": "object"
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ttl_seconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "idempotency_key": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "causation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "policy_decision_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "artifact_rules": {
+      "type": "object"
+    },
+    "nonce": {
+      "type": "string",
+      "minLength": 16
+    },
+    "signature": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

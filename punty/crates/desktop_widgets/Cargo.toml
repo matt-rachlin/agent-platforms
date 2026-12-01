@@ -1,0 +1,18 @@
+[package]
+name = "desktop_widgets"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+desktop_api = { path = "../desktop_api" }
+desktop_artifacts = { path = "../desktop_artifacts" }
+desktop_components = { path = "../desktop_components" }
+desktop_shell = { path = "../desktop_shell" }
+desktop_state = { path = "../desktop_state" }
+desktop_terminal = { path = "../desktop_terminal" }
+desktop_theme = { path = "../desktop_theme" }
+serde_json.workspace = true
+

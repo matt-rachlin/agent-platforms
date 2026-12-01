@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://punty.local/schemas/tool-manifest.schema.json",
+  "title": "Tool Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "version",
+    "title",
+    "description",
+    "source",
+    "input_schema",
+    "output_schema",
+    "execution_backend",
+    "side_effect",
+    "idempotency",
+    "retry_safe",
+    "timeout_seconds"
+  ],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1, "default": 1},
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
+    },
+    "title": {"type": "string"},
+    "description": {"type": "string"},
+    "source": {"type": "string"},
+    "input_schema": {"type": "object"},
+    "output_schema": {"type": "object"},
+    "execution_backend": {
+      "type": "string",
+      "enum": ["in_process", "sandbox", "connector", "http", "mcp"]
+    },
+    "side_effect": {
+      "type": "string",
+      "enum": [
+        "read_only",
+        "workspace_write",
+        "external_read",
+        "external_write",
+        "host_control",
+        "credentialed_action",
+        "destructive"
+      ]
+    },
+    "idempotency": {"type": "string"},
+    "retry_safe": {"type": "boolean"},
+    "timeout_seconds": {"type": "integer", "minimum": 1, "maximum": 3600},
+    "resource_profile": {"type": "object", "default": {}},
+    "filesystem_scope": {
+      "type": "object",
+      "additionalProperties": {"type": "array", "items": {"type": "string"}},
+      "default": {}
+    },
+    "network_scope": {"type": "object", "default": {}},
+    "secret_dependencies": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{0,127}$"},
+      "uniqueItems": true,
+      "default": []
+    },
+    "trust": {"type": "string", "enum": ["trusted", "untrusted"], "default": "untrusted"},
+    "enabled": {"type": "boolean", "default": true},
+    "metadata": {"type": "object", "default": {}},
+    "package_id": {"type": ["string", "null"], "default": null},
+    "adapter": {"type": ["string", "null"], "default": null},
+    "connection_id": {"type": ["string", "null"], "default": null},
+    "required_authority": {
+      "type": ["string", "null"],
+      "enum": ["read", "write", "delete", null],
+      "default": null
+    },
+    "consent_projection": {
+      "anyOf": [
+        {"$ref": "#/$defs/consentProjection"},
+        {"type": "null"}
+      ],
+      "default": null
+    },
+    "transport_config": {"type": "object", "default": {}}
+  },
+  "$defs": {
+    "selectorPath": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?:\\.(?:[A-Za-z_][A-Za-z0-9_]*|[0-9]+))*$"
+    },
+    "consentProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_type", "target_label", "review_summary"],
+      "properties": {
+        "target_type": {
+          "enum": [
+            "workspace_path",
+            "workspace",
+            "run",
+            "agent",
+            "task",
+            "schedule",
+            "process",
+            "command",
+            "external_destination",
+            "external_account",
+            "external_entity",
+            "ref"
+          ]
+        },
+        "selector_paths": {
+          "type": "array",
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/selectorPath"}
+        },
+        "context": {
+          "type": ["string", "null"],
+          "enum": ["workspace", "run", "agent", null]
+        },
+        "operation_path": {
+          "anyOf": [
+            {"$ref": "#/$defs/selectorPath"},
+            {"type": "null"}
+          ]
+        },
+        "fingerprint_paths": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/selectorPath"}
+        },
+        "target_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+        },
+        "review_summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+        }
+      },
+      "oneOf": [
+        {
+          "required": ["selector_paths"],
+          "properties": {
+            "selector_paths": {"minItems": 1},
+            "context": {"type": "null"}
+          }
+        },
+        {
+          "required": ["context"],
+          "properties": {
+            "context": {"enum": ["workspace", "run", "agent"]},
+            "selector_paths": {"maxItems": 0}
+          }
+        }
+      ]
+    }
+  }
+}

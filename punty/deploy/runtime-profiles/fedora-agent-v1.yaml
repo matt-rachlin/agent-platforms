@@ -1,0 +1,27 @@
+id: fedora-agent-v1
+image: localhost/punty-worker:dev
+user: "10001:10001"
+root_filesystem: read_only
+capabilities: []
+no_new_privileges: true
+network:
+  default: deny
+mounts:
+  workspace: {target: /workspace, access: read_write, selinux: Z}
+tmpfs:
+  - {target: /tmp, options: "rw,nosuid,nodev,noexec,size=256m"}
+  - {target: /run, options: "rw,nosuid,nodev,noexec,size=32m"}
+limits:
+  cpu: 2
+  memory_mb: 2048
+  pids: 128
+  disk_mb: 4096
+  timeout_seconds: 300
+validation_required:
+  - rootless user namespace mapping
+  - SELinux enforcing and correct volume labels
+  - cgroup v2 resource enforcement
+  - default-deny egress
+  - cancellation and TTL cleanup
+  - no host socket or privileged mount
+  - sandbox escape adversarial suite

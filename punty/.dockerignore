@@ -1,0 +1,14 @@
+.git
+.agents
+.claude
+.codex
+.env
+.local
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.venv
+apps/web/dist
+apps/web/node_modules
+**/__pycache__
+*.pyc

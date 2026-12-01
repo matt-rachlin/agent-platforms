@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json.schemastore.org/design-tokens.json",
+  "name": "Lumen Slate",
+  "version": "1.0.0",
+  "description": "Research-backed visual system for the Agent Harness Electron workbench.",
+  "color": {
+    "environment": {
+      "night": "#0b1018",
+      "nightRaised": "#101722",
+      "glass": "#131a24",
+      "glassRaised": "#182130",
+      "glassSelected": "#202b3c",
+      "glassBorder": "#2b3748",
+      "glassBorderStrong": "#42516a"
+    },
+    "reading": {
+      "mist": "#fbfaf7",
+      "mistWarm": "#f5f1e9",
+      "mistRaised": "#ffffff",
+      "mistInset": "#eee9df",
+      "ink": "#171a20",
+      "inkSecondary": "#59616d",
+      "rule": "#d7d2c9"
+    },
+    "interaction": {
+      "primary": "#4f5cd0",
+      "primaryMarker": "#6f7cff",
+      "primaryHover": "#5b68db",
+      "primaryPressed": "#424db8",
+      "focus": "#6f7cff",
+      "focusHalo": "rgba(111,124,255,0.24)"
+    },
+    "semantic": {
+      "info": "#4fa7f7",
+      "success": "#35c6b0",
+      "warning": "#e8b84b",
+      "danger": "#ee6d61",
+      "neutral": "#9ba6b4",
+      "planning": "#aa7cf4"
+    },
+    "workers": [
+      {
+        "id": "worker-1",
+        "name": "Indigo",
+        "value": "#6f7cff"
+      },
+      {
+        "id": "worker-2",
+        "name": "Aqua",
+        "value": "#35c6b0"
+      },
+      {
+        "id": "worker-3",
+        "name": "Amber",
+        "value": "#e8b84b"
+      },
+      {
+        "id": "worker-4",
+        "name": "Coral",
+        "value": "#ee6d61"
+      },
+      {
+        "id": "worker-5",
+        "name": "Violet",
+        "value": "#aa7cf4"
+      },
+      {
+        "id": "worker-6",
+        "name": "Sky",
+        "value": "#4fa7f7"
+      },
+      {
+        "id": "worker-7",
+        "name": "Leaf",
+        "value": "#78c86e"
+      },
+      {
+        "id": "worker-8",
+        "name": "Rose",
+        "value": "#d86aa6"
+      }
+    ],
+    "content": {
+      "codeBlue": "#7cb7ff",
+      "codeGreen": "#69d7b4",
+      "codeAmber": "#f0c66b",
+      "codeRose": "#ef85a6",
+      "diffAdd": "#2f9f78",
+      "diffRemove": "#d45e59"
+    }
+  },
+  "typography": {
+    "families": {
+      "structural": "Inter Display, Inter, system-ui, sans-serif",
+      "reading": "Noto Sans, system-ui, sans-serif",
+      "machine": "PT Mono, ui-monospace, monospace"
+    },
+    "roles": {
+      "appTitle": {
+        "family": "structural",
+        "sizePx": 15,
+        "weight": 650,
+        "lineHeight": 1.2
+      },
+      "panelTitle": {
+        "family": "structural",
+        "sizePx": 13,
+        "weight": 650,
+        "lineHeight": 1.25
+      },
+      "body": {
+        "family": "reading",
+        "sizePx": 14,
+        "weight": 400,
+        "lineHeight": 1.55
+      },
+      "transcript": {
+        "family": "reading",
+        "sizePx": 15.5,
+        "weight": 400,
+        "lineHeight": 1.58
+      },
+      "bodyCompact": {
+        "family": "reading",
+        "sizePx": 12.5,
+        "weight": 400,
+        "lineHeight": 1.45
+      },
+      "control": {
+        "family": "structural",
+        "sizePx": 11.5,
+        "weight": 600,
+        "lineHeight": 1.2
+      },
+      "metadata": {
+        "family": "machine",
+        "sizePx": 9.5,
+        "weight": 400,
+        "lineHeight": 1.4
+      },
+      "terminal": {
+        "family": "machine",
+        "sizePx": 11.5,
+        "weight": 400,
+        "lineHeight": 1.5
+      }
+    }
+  },
+  "space": {
+    "unitPx": 4,
+    "scale": {
+      "1": 4,
+      "2": 8,
+      "3": 12,
+      "4": 16,
+      "5": 20,
+      "6": 24,
+      "8": 32,
+      "10": 40
+    }
+  },
+  "radius": {
+    "application": 22,
+    "panel": 16,
+    "module": 12,
+    "row": 10,
+    "control": 9,
+    "pill": 999
+  },
+  "border": {
+    "defaultPx": 1,
+    "strongPx": 1.5,
+    "focusPx": 2,
+    "focusOffsetPx": 2
+  },
+  "elevation": {
+    "environment": "none",
+    "surface": "0 18px 50px rgba(4,8,14,.28), inset 0 1px rgba(255,255,255,.04)",
+    "raised": "0 9px 24px rgba(8,12,18,.16), 0 1px 3px rgba(8,12,18,.14)",
+    "floating": "0 22px 60px rgba(4,8,14,.34), 0 5px 14px rgba(4,8,14,.20)",
+    "focus": "0 0 0 4px rgba(111,124,255,.24)"
+  },
+  "material": {
+    "smokedGlass": {
+      "background": "rgba(19,26,36,.92)",
+      "backdropBlurPx": 26,
+      "saturationPercent": 115,
+      "use": "Persistent operational sidebars and chrome."
+    },
+    "matteMist": {
+      "background": "#fbfaf7",
+      "backdropBlurPx": 0,
+      "use": "Long-form transcript and composer."
+    },
+    "raisedNeutral": {
+      "background": "#ffffff",
+      "use": "Artifacts, tool results, selected objects and popovers."
+    },
+    "smokeOverlay": {
+      "background": "rgba(8,12,18,.62)",
+      "backdropBlurPx": 8,
+      "use": "Blocking modal state only."
+    }
+  },
+  "motion": {
+    "durationMs": {
+      "instant": 80,
+      "fast": 140,
+      "normal": 200,
+      "slow": 280
+    },
+    "easing": {
+      "standard": "cubic-bezier(.2,.8,.2,1)",
+      "enter": "cubic-bezier(.16,1,.3,1)",
+      "exit": "cubic-bezier(.4,0,1,1)"
+    },
+    "reducedMotion": "Remove translation, scale, blur and looping indicators; preserve opacity/state changes."
+  },
+  "layout": {
+    "target": {
+      "width": 2048,
+      "height": 1152
+    },
+    "minimum": {
+      "width": 1380,
+      "height": 800
+    },
+    "leftSidebarPx": {
+      "min": 275,
+      "target": 332
+    },
+    "rightSidebarPx": {
+      "min": 310,
+      "target": 360
+    },
+    "centerMinPx": 720
+  },
+  "composition": {
+    "neutralBudgetPercent": "80\u201388",
+    "tintedMaterialBudgetPercent": "8\u201315",
+    "highChromaBudgetPercent": "2\u20135",
+    "lightSource": "Above and slightly left",
+    "primaryAttentionPlane": "Warm matte transcript",
+    "operationalPlanes": "Cool smoked-glass sidebars"
+  }
+}

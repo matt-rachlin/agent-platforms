@@ -1,0 +1,72 @@
+{
+  "2048x1152": {
+    "innerW": 2048,
+    "innerH": 1152,
+    "bodyW": 2048,
+    "bodyH": 1152,
+    "appW": 2028,
+    "appH": 1132,
+    "leftH": 1132,
+    "rightH": 1132,
+    "tabs": [
+      "Tools",
+      "KB",
+      "Skills",
+      "Agents",
+      "Hooks",
+      "Cron",
+      "Conf"
+    ],
+    "agents": 8,
+    "skills": true,
+    "hooks": true
+  },
+  "1600x900": {
+    "innerW": 1600,
+    "innerH": 900,
+    "bodyW": 1600,
+    "bodyH": 900,
+    "appW": 1580,
+    "appH": 880,
+    "leftH": 880,
+    "rightH": 880,
+    "tabs": [
+      "Tools",
+      "KB",
+      "Skills",
+      "Agents",
+      "Hooks",
+      "Cron",
+      "Conf"
+    ],
+    "agents": 8,
+    "skills": true,
+    "hooks": true
+  },
+  "1380x800": {
+    "innerW": 1380,
+    "innerH": 800,
+    "bodyW": 1380,
+    "bodyH": 800,
+    "appW": 1360,
+    "appH": 780,
+    "leftH": 780,
+    "rightH": 780,
+    "tabs": [
+      "Tools",
+      "KB",
+      "Skills",
+      "Agents",
+      "Hooks",
+      "Cron",
+      "Conf"
+    ],
+    "agents": 8,
+    "skills": true,
+    "hooks": true
+  },
+  "interaction": {
+    "slashValue": "/review Ask Sentry to review the workspace mount rules and report any path-escape risks.",
+    "hookRows": 6
+  }
+}

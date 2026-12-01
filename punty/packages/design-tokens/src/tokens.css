@@ -1,0 +1,107 @@
+:root,
+[data-ah-theme="lumen-slate"] {
+  color-scheme: dark light;
+  --punty-color-night: #0b1018;
+  --punty-color-night-raised: #101722;
+  --punty-color-glass: #131a24;
+  --punty-color-glass-raised: #182130;
+  --punty-color-glass-selected: #202b3c;
+  --punty-color-glass-border: #2b3748;
+  --punty-color-glass-border-strong: #42516a;
+  --punty-color-mist: #fbfaf7;
+  --punty-color-mist-warm: #f5f1e9;
+  --punty-color-mist-raised: #ffffff;
+  --punty-color-mist-inset: #eee9df;
+  --punty-color-ink: #171a20;
+  --punty-color-ink-secondary: #59616d;
+  --punty-color-rule: #d7d2c9;
+  --punty-color-primary: #4f5cd0;
+  --punty-color-primary-marker: #6f7cff;
+  --punty-color-primary-hover: #5b68db;
+  --punty-color-primary-pressed: #424db8;
+  --punty-color-focus: #6f7cff;
+  --punty-color-focus-halo: rgba(111, 124, 255, 0.24);
+  --punty-color-info: #4fa7f7;
+  --punty-color-success: #35c6b0;
+  --punty-color-warning: #e8b84b;
+  --punty-color-danger: #ee6d61;
+  --punty-color-neutral: #9ba6b4;
+  --punty-color-planning: #aa7cf4;
+  --punty-worker-1: #6f7cff;
+  --punty-worker-2: #35c6b0;
+  --punty-worker-3: #e8b84b;
+  --punty-worker-4: #ee6d61;
+  --punty-worker-5: #aa7cf4;
+  --punty-worker-6: #4fa7f7;
+  --punty-worker-7: #78c86e;
+  --punty-worker-8: #d86aa6;
+  --punty-code-blue: #7cb7ff;
+  --punty-code-green: #69d7b4;
+  --punty-code-amber: #f0c66b;
+  --punty-code-rose: #ef85a6;
+  --punty-diff-add: #2f9f78;
+  --punty-diff-remove: #d45e59;
+  --punty-font-structural: "Inter Display", Inter, system-ui, sans-serif;
+  --punty-font-reading: "Noto Sans", system-ui, sans-serif;
+  --punty-font-machine: "PT Mono", ui-monospace, monospace;
+  --punty-space-1: 4px;
+  --punty-space-2: 8px;
+  --punty-space-3: 12px;
+  --punty-space-4: 16px;
+  --punty-space-5: 20px;
+  --punty-space-6: 24px;
+  --punty-space-8: 32px;
+  --punty-space-10: 40px;
+  --punty-radius-application: 22px;
+  --punty-radius-panel: 16px;
+  --punty-radius-module: 12px;
+  --punty-radius-row: 10px;
+  --punty-radius-control: 9px;
+  --punty-radius-pill: 999px;
+  --punty-border-default: 1px;
+  --punty-border-strong: 1.5px;
+  --punty-focus-width: 2px;
+  --punty-focus-offset: 2px;
+  --punty-elevation-surface: 0 18px 50px rgba(4, 8, 14, 0.28), inset 0 1px rgba(255, 255, 255, 0.04);
+  --punty-elevation-raised: 0 9px 24px rgba(8, 12, 18, 0.16), 0 1px 3px rgba(8, 12, 18, 0.14);
+  --punty-elevation-floating: 0 22px 60px rgba(4, 8, 14, 0.34), 0 5px 14px rgba(4, 8, 14, 0.2);
+  --punty-elevation-focus: 0 0 0 4px rgba(111, 124, 255, 0.24);
+  --punty-material-smoked-glass: rgba(19, 26, 36, 0.92);
+  --punty-material-matte-mist: #fbfaf7;
+  --punty-material-raised-neutral: #ffffff;
+  --punty-material-smoke-overlay: rgba(8, 12, 18, 0.62);
+  --punty-blur-sidebar: 26px;
+  --punty-motion-instant: 80ms;
+  --punty-motion-fast: 140ms;
+  --punty-motion-normal: 200ms;
+  --punty-motion-slow: 280ms;
+  --punty-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --punty-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --punty-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --punty-layout-min-width: 1380px;
+  --punty-layout-min-height: 800px;
+  --punty-layout-left-min: 275px;
+  --punty-layout-left-target: 332px;
+  --punty-layout-right-min: 310px;
+  --punty-layout-right-target: 360px;
+  --punty-layout-center-min: 720px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-ah-theme="lumen-slate"] {
+    --punty-motion-instant: 0ms;
+    --punty-motion-fast: 0ms;
+    --punty-motion-normal: 0ms;
+    --punty-motion-slow: 0ms;
+  }
+}
+
+@media (forced-colors: active) {
+  :root,
+  [data-ah-theme="lumen-slate"] {
+    --punty-color-focus: Highlight;
+    --punty-color-glass-border: CanvasText;
+    --punty-color-rule: CanvasText;
+  }
+}

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Agent Harness — Lumen Slate Evolution Workbench v0.2</title><style>
+:root{
+  --night-00:#080d14;
+  --night-10:#0b1018;
+  --glass-10:#101722;
+  --glass-20:#131a24;
+  --glass-30:#182130;
+  --glass-40:#202b3c;
+  --glass-50:#2b3748;
+  --glass-60:#42516a;
+  --text-strong:#edf1f6;
+  --text:#c7d0db;
+  --text-muted:#9ba6b4;
+  --mist:#fbfaf7;
+  --mist-warm:#f5f1e9;
+  --mist-inset:#eee9df;
+  --paper:#ffffff;
+  --ink:#171a20;
+  --ink-2:#59616d;
+  --rule:#d7d2c9;
+  --primary:#4f5cd0;
+  --primary-mark:#6f7cff;
+  --primary-hover:#5b68db;
+  --focus:#6f7cff;
+  --info:#4fa7f7;
+  --success:#35c6b0;
+  --warning:#e8b84b;
+  --danger:#ee6d61;
+  --planning:#aa7cf4;
+  --neutral:#9ba6b4;
+  --worker-1:#6f7cff;
+  --worker-2:#35c6b0;
+  --worker-3:#e8b84b;
+  --worker-4:#ee6d61;
+  --worker-5:#aa7cf4;
+  --worker-6:#4fa7f7;
+  --worker-7:#78c86e;
+  --worker-8:#d86aa6;
+  --task-1:var(--worker-1);
+  --task-2:var(--worker-2);
+  --task-3:var(--worker-3);
+  --task-4:var(--worker-4);
+  --task-5:var(--worker-5);
+  --task-6:var(--worker-6);
+  --task-7:var(--worker-7);
+  --task-8:var(--worker-8);
+  --root:var(--primary-mark);
+  --violet:var(--planning);
+  --domain-shells:var(--warning);
+  --domain-workspace:var(--info);
+  --domain-topology:var(--success);
+  --domain-kb:var(--planning);
+  --domain-conversations:var(--worker-8);
+  --domain-agents:var(--planning);
+  --domain-telemetry:var(--success);
+  --font-ui:"Inter Display","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-reading:"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"PT Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --radius-app:22px;
+  --radius-panel:16px;
+  --radius-row:10px;
+  --shadow-app:0 22px 66px rgba(2,6,12,.42),inset 0 1px rgba(255,255,255,.045);
+  --shadow-raised:0 10px 28px rgba(8,12,18,.16),0 1px 3px rgba(8,12,18,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--night-00);color:var(--text);font-family:var(--font-reading);font-size:14px;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(circle at 13% 8%,rgba(111,124,255,.15),transparent 31%),
+  radial-gradient(circle at 85% 17%,rgba(53,198,176,.08),transparent 28%),
+  radial-gradient(circle at 48% 100%,rgba(170,124,244,.08),transparent 32%),
+  linear-gradient(140deg,#070b11,#0d1420 46%,#0a0f17);}
+button,input,select,textarea{font:inherit}
+button,select{cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 5px rgba(111,124,255,.22)}
+svg{display:block}
+.app{position:relative;width:calc(100vw - 20px);height:calc(100vh - 20px);min-width:1360px;min-height:780px;margin:10px;display:grid;grid-template-columns:332px minmax(720px,1fr) 360px;gap:12px;padding:0;background:transparent}
+.column{min-width:0;min-height:0}
+.side-column{border:1px solid var(--glass-50);border-radius:var(--radius-app);overflow:hidden;background:rgba(19,26,36,.92);backdrop-filter:blur(26px) saturate(115%);box-shadow:var(--shadow-app);display:flex;flex-direction:column}
+.left-col,.right-col{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--glass-60) transparent}
+.center-col{border:1px solid var(--glass-60);border-radius:var(--radius-app);overflow:hidden;background:var(--glass-20);box-shadow:var(--shadow-app);display:grid;grid-template-rows:minmax(0,1fr) 42px 112px 210px}
+.panel{min-width:0;min-height:0;border:0;border-bottom:1px solid var(--glass-50);background:transparent;overflow:hidden}
+.panel:last-child{border-bottom:0}
+.panel-title{height:35px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;font-family:var(--font-ui);font-size:13px;font-weight:650;color:var(--text-strong);background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0));position:relative}
+.panel-title::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--section-accent,var(--neutral));box-shadow:0 0 0 4px color-mix(in srgb,var(--section-accent,var(--neutral)) 15%,transparent)}
+.panel-title>span:first-child{margin-right:auto}
+.panel-title .sub{font:400 9.5px var(--font-mono);color:var(--text-muted)}
+.mini-button,.icon-button,.shell-footer button,.schedule-actions button,.input-tools button,.file-toolbar button{border:1px solid var(--glass-50);border-radius:8px;background:var(--glass-30);color:var(--text);transition:background .14s ease,border-color .14s ease,transform .14s ease}
+.mini-button:hover,.icon-button:hover,.shell-footer button:hover,.schedule-actions button:hover,.input-tools button:hover,.file-toolbar button:hover{background:var(--glass-40);border-color:var(--glass-60)}
+.mini-button{height:24px;padding:0 9px;font-family:var(--font-ui);font-size:10.5px;font-weight:650}
+.icon-button{width:25px;height:25px;display:grid;place-items:center;padding:0}.icon-button svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.panel-actions{display:flex;gap:5px}
+
+/* Brand */
+.app-brand{height:57px;flex:0 0 57px;display:grid;grid-template-columns:34px 1fr 28px;gap:9px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--glass-50);background:linear-gradient(180deg,rgba(111,124,255,.07),transparent)}
+.brand-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,var(--primary-mark),#5260e3);color:white;font-family:var(--font-ui);font-size:11px;font-weight:750;box-shadow:0 8px 22px rgba(79,92,208,.28),inset 0 1px rgba(255,255,255,.3)}
+.brand-copy b{display:block;font-family:var(--font-ui);font-size:14px;color:var(--text-strong)}.brand-copy span{display:block;margin-top:2px;font-size:10.5px;color:var(--text-muted)}
+.brand-menu{width:28px;height:28px;border:1px solid var(--glass-50);border-radius:9px;background:var(--glass-30);color:var(--text-muted);font-size:15px}
+
+/* Left panels */
+.task-panel{--section-accent:var(--info);flex:0 0 186px}.task-list{height:calc(100% - 35px);padding:5px 9px 9px;overflow:auto}
+.task{position:relative;display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:33px;padding:6px 8px 6px 10px;margin:3px 0;border:1px solid transparent;border-radius:9px;background:rgba(255,255,255,.012)}
+.task::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:999px;background:var(--task-color)}
+.task:hover{background:rgba(255,255,255,.035);border-color:var(--glass-50)}
+.task-check{width:13px;height:13px;border:1.5px solid var(--glass-60);border-radius:4px;background:transparent}.task-check.done{background:var(--success);border-color:var(--success);position:relative}.task-check.done::after{content:"✓";position:absolute;left:2px;top:-3px;color:#07120f;font:bold 10px var(--font-ui)}
+.task-color{display:none}.task-main{min-width:0}.task-main b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--font-reading);font-size:12.5px;font-weight:550;color:var(--text-strong)}.task-main span{display:block;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 8.8px var(--font-mono);color:var(--text-muted)}
+.task-state,.state-badge{padding:3px 6px;border:1px solid currentColor;border-radius:999px;font:500 8px var(--font-mono);text-transform:lowercase;background:rgba(255,255,255,.02)}
+.task-state.done,.state-badge.complete{color:var(--success)}.task-state.running,.state-badge.running{color:var(--info)}.task-state.queued,.task-state.review,.state-badge.waiting{color:var(--warning)}.task-state.blocked,.state-badge.blocked{color:var(--danger)}.task-state.ready,.state-badge.planning{color:var(--planning)}
+
+.agent-roster{--section-accent:var(--planning);flex:0 0 200px}.agent-chips{height:calc(100% - 35px);padding:6px 9px 9px;display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:auto}
+.agent-chip{position:relative;min-width:0;min-height:35px;display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:7px;align-items:center;padding:5px 7px;border:1px solid var(--glass-50);border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.008));transition:border-color .14s ease,background .14s ease,transform .14s ease}
+.agent-chip::before{content:"";position:absolute;left:-1px;top:7px;bottom:7px;width:3px;border-radius:999px;background:var(--task-color)}
+.agent-chip:hover{background:var(--glass-30);border-color:var(--glass-60);transform:translateY(-1px)}.agent-chip.selected{border-color:var(--task-color);background:color-mix(in srgb,var(--task-color) 9%,var(--glass-30));box-shadow:0 0 0 2px color-mix(in srgb,var(--task-color) 18%,transparent)}
+.agent-avatar{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--task-color) 75%,white);background:color-mix(in srgb,var(--task-color) 22%,var(--glass-20));color:var(--text-strong);font:600 8.5px var(--font-ui)}
+.agent-task-mark{display:none}.agent-chip-copy{min-width:0}.agent-chip-copy b{display:block;font-family:var(--font-ui);font-size:11.5px;color:var(--text-strong);overflow:hidden;text-overflow:ellipsis}.agent-chip-copy span{display:block;margin-top:2px;font-size:9px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.state-badge{align-self:start;margin-top:1px;padding:2px 5px}
+
+.topology-panel{--section-accent:var(--success);flex:0 0 112px}.agent-graph{height:calc(100% - 35px);margin:0 9px 8px;border:1px solid var(--glass-50);border-radius:11px;background:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px),rgba(8,13,20,.45);background-size:18px 18px;overflow:hidden}.agent-graph svg{width:100%;height:100%}.graph-line{stroke:#536174;stroke-width:3;stroke-linecap:round}.graph-line.active{stroke:var(--warning)}.graph-line.message{stroke:var(--success)}.graph-node{stroke:#0b1018;stroke-width:2}.graph-node-ring{fill:none;stroke:rgba(111,124,255,.48);stroke-width:2}.graph-label{font:500 7px var(--font-mono);fill:var(--text-muted);text-anchor:middle}.root-label{fill:var(--text)}
+
+.shell-panel{--section-accent:var(--warning);flex:0 0 190px;display:grid;grid-template-rows:35px 31px minmax(0,1fr) 31px}.shell-toolbar{display:grid;grid-template-columns:1fr 83px;gap:5px;padding:4px 9px}.shell-toolbar input,.shell-toolbar select,.tab-toolbar input,.tab-toolbar select,.form-grid input,.form-grid select,.file-toolbar input,.workspace-title-controls select{min-width:0;border:1px solid var(--glass-50);border-radius:8px;background:var(--glass-10);color:var(--text);padding:0 8px;font:400 9px var(--font-mono)}
+.shell-list{min-height:0;padding:3px 9px 6px;overflow:auto}.shell-row{position:relative;display:grid;grid-template-columns:4px minmax(0,1fr) 68px;gap:8px;align-items:center;padding:6px 7px;margin:3px 0;border:1px solid transparent;border-radius:9px;background:rgba(255,255,255,.012)}.shell-row:hover{border-color:var(--glass-50);background:rgba(255,255,255,.03)}.shell-row.selected{border-color:var(--task-color);background:color-mix(in srgb,var(--task-color) 8%,var(--glass-20))}.shell-color{height:27px;border-radius:999px;background:var(--task-color)}.shell-main{min-width:0}.shell-main b{display:block;font:500 9.5px var(--font-mono);color:var(--text-strong)}.shell-main span{display:block;margin-top:2px;font:400 7.8px var(--font-mono);color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shell-metrics{text-align:right}.shell-metrics strong{display:block;color:var(--success);font:500 8px var(--font-mono)}.shell-metrics strong.wait{color:var(--warning)}.shell-metrics strong.exit{color:var(--neutral)}.shell-metrics span{display:block;margin-top:2px;color:var(--text-muted);font:400 7.5px var(--font-mono)}
+.shell-footer{display:flex;align-items:center;gap:4px;padding:3px 8px;border-top:1px solid var(--glass-50)}.shell-footer .enforced{margin-right:auto;font:400 7.5px var(--font-mono);color:var(--text-muted)}.shell-footer button{height:23px;padding:0 7px;font:600 8px var(--font-ui)}.shell-footer .stop{color:var(--warning)}.shell-footer .kill{color:var(--danger)}
+
+.telemetry-panel{--section-accent:var(--success);flex:0 0 136px;display:grid;grid-template-rows:minmax(0,1fr) 35px}.meter-panel{padding:7px 10px;display:grid;gap:6px}.meter-row{display:grid;grid-template-columns:92px 1fr 34px;gap:7px;align-items:center}.meter-row b{font-family:var(--font-reading);font-size:10.5px;font-weight:450;color:var(--text)}.meter-track{height:7px;border-radius:999px;background:var(--night-10);overflow:hidden}.meter-fill{height:100%;border-radius:999px;background:var(--info);box-shadow:0 0 12px color-mix(in srgb,var(--info) 45%,transparent)}.meter-fill.yellow{background:var(--warning)}.meter-fill.green{background:var(--success)}.meter-row span{text-align:right;font:400 8px var(--font-mono);color:var(--text-muted)}.activity{display:flex;align-items:center;justify-content:space-between;padding:0 11px;border-top:1px solid var(--glass-50);font-family:var(--font-ui);font-size:11.5px;color:var(--text-strong)}.activity-dot{width:8px;height:8px;border-radius:50%;background:var(--primary-mark);box-shadow:0 0 0 4px rgba(111,124,255,.14);animation:breathe 1.7s ease-in-out infinite}@keyframes breathe{50%{opacity:.48;transform:scale(.82)}}
+
+/* Center */
+.chat-header{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:0 12px;background:var(--glass-20);border-bottom:1px solid var(--glass-50)}.breadcrumbs{font:400 9px var(--font-mono);color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.breadcrumbs b{color:var(--text);font-weight:500}.primary-control{display:flex;align-items:center;gap:7px}.primary-control label{font:500 9px var(--font-ui);color:var(--text-muted)}.primary-control select{height:29px;border:1px solid var(--glass-50);border-radius:999px;background:var(--glass-30);color:var(--text-strong);padding:0 27px 0 10px;font:550 10px var(--font-ui)}.live-dot{display:flex;align-items:center;gap:5px;font:400 8px var(--font-mono);color:var(--success)}.live-dot i{width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 0 3px rgba(53,198,176,.13)}
+.filter-bar{display:flex;align-items:center;gap:6px;padding:6px 11px;background:var(--mist);border-bottom:1px solid var(--rule);overflow-x:auto}.scope-chip,.filter-chip{height:28px;border:1px solid var(--rule);border-radius:999px;background:white;color:var(--ink-2);padding:0 9px;font:550 10px var(--font-ui);white-space:nowrap}.scope-chip{margin-right:auto;color:var(--ink);box-shadow:0 2px 7px rgba(8,12,18,.07)}.scope-chip.worker{border-color:var(--scope-color,var(--primary-mark));background:color-mix(in srgb,var(--scope-color,var(--primary-mark)) 8%,white)}.filter-chip{display:flex;align-items:center;gap:5px}.filter-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--chip-color,var(--neutral))}.filter-chip.active{border-color:var(--chip-color,var(--primary-mark));box-shadow:0 0 0 2px color-mix(in srgb,var(--chip-color,var(--primary-mark)) 13%,transparent);color:var(--ink)}.filter-chip[data-filter="all"]{--chip-color:var(--primary-mark)}.filter-chip[data-filter="user"]{--chip-color:var(--info)}.filter-chip[data-filter="primary"]{--chip-color:var(--primary-mark)}.filter-chip[data-filter="workers"]{--chip-color:var(--planning)}.filter-chip[data-filter="tools"]{--chip-color:var(--success)}.filter-chip[data-filter="system"]{--chip-color:var(--neutral)}.filter-chip[data-filter="approvals"]{--chip-color:var(--warning)}.filter-chip[data-filter="artifacts"]{--chip-color:#d86aa6}
+.chat-panel{border:0;background:var(--mist);display:grid;grid-template-rows:50px 42px minmax(0,1fr);overflow:hidden}.chat-window{height:100%;overflow:auto;padding:0 46px 36px;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.9),transparent 42%),linear-gradient(180deg,var(--mist),var(--mist-warm));color:var(--ink)}
+.message{position:relative;max-width:1040px;margin:0 auto;padding:18px 26px 17px 30px;border-bottom:1px solid var(--rule);background:transparent}.message:last-child{border-bottom:0}.message::before{content:"";position:absolute;left:5px;top:25px;width:9px;height:9px;border-radius:50%;background:var(--message-accent,var(--neutral));box-shadow:0 0 0 4px color-mix(in srgb,var(--message-accent,var(--neutral)) 12%,transparent)}.message.user{--message-accent:var(--info)}.message.agent.primary-message{--message-accent:var(--primary-mark)}.message.agent.worker-message{--message-accent:var(--worker-color,var(--planning))}.message.system{--message-accent:var(--neutral)}.message.tool{--message-accent:var(--success)}.message.approval{--message-accent:var(--warning)}.message.artifact-message{--message-accent:#d86aa6}.message[hidden]{display:none}
+.message-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:7px}.message-head>span{padding:3px 7px;border:1px solid color-mix(in srgb,var(--message-accent) 35%,var(--rule));border-radius:999px;background:color-mix(in srgb,var(--message-accent) 8%,white);color:color-mix(in srgb,var(--message-accent) 70%,var(--ink));font:600 9.5px var(--font-ui)}.message-head time{font:400 8px var(--font-mono);color:#8a9098}.message-body{font-family:var(--font-reading);font-size:15.5px;line-height:1.58;color:var(--ink)}.message-body p{margin:0 0 8px}.message-body p:last-child{margin-bottom:0}.message-body code{font-family:var(--font-mono);font-size:.82em;background:#eceff2;border-radius:5px;padding:2px 4px}.message-meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}.message-tag{padding:3px 6px;border:1px solid var(--rule);border-radius:999px;background:#f4f2ed;font:400 8px var(--font-mono);color:var(--ink-2)}
+.rich-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:10px;margin-top:12px}.media-card,.artifact-card{border:1px solid var(--rule);border-radius:13px;background:white;box-shadow:var(--shadow-raised);overflow:hidden}.media-card{padding:8px}.media-card h4,.artifact-title{margin:0;padding:6px 8px;font:600 9px var(--font-ui);color:var(--ink)}.media-visual{height:118px;border-radius:9px;background:radial-gradient(circle at 22% 28%,rgba(255,255,255,.4),transparent 17%),linear-gradient(128deg,#1a2740,#5269d7 45%,#42c4d4)}.artifact-card{padding:6px}.artifact-title{display:flex;justify-content:space-between}.artifact-card iframe{width:100%;height:120px;border:1px solid var(--rule);border-radius:8px;background:white}
+.empty-state{display:none;max-width:560px;margin:90px auto;padding:24px;border:1px dashed var(--rule);border-radius:14px;text-align:center;color:var(--ink-2)}.empty-state.show{display:block}
+
+.model-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:5px;background:var(--glass-20);border-top:1px solid var(--glass-50);border-bottom:1px solid var(--glass-50)}.control-select{display:grid;grid-template-columns:auto 1fr;min-width:0;border:1px solid var(--glass-50);border-radius:9px;overflow:hidden;background:var(--glass-30)}.control-select label{display:flex;align-items:center;padding:0 8px;font:600 9px var(--font-ui);color:var(--control-color,var(--text-muted));background:color-mix(in srgb,var(--control-color,var(--neutral)) 8%,var(--glass-20))}.control-select select{min-width:0;border:0;background:transparent;color:var(--text);padding:0 24px 0 7px;font:400 9px var(--font-mono)}.control-provider{--control-color:var(--info)}.control-model{--control-color:var(--planning)}.control-mode{--control-color:var(--danger)}.control-thinking{--control-color:var(--warning)}
+.input-panel{margin:8px 10px;border:1px solid var(--rule);border-radius:14px;background:white;box-shadow:0 8px 22px rgba(8,12,18,.1);display:grid;grid-template-rows:minmax(0,1fr) 34px;overflow:hidden}.input-panel textarea{min-height:0;resize:none;border:0;outline:0;padding:13px 15px;background:white;color:var(--ink);font:400 14px/1.5 var(--font-reading)}.input-tools{display:flex;align-items:center;gap:5px;padding:4px 6px;border-top:1px solid var(--rule);background:#f7f5f0}.input-tools button{height:25px;padding:0 8px;border-color:var(--rule);background:white;color:var(--ink-2);font:600 9px var(--font-ui)}.input-tools .send{margin-left:auto;border-color:var(--primary);background:var(--primary);color:white;box-shadow:0 5px 14px rgba(79,92,208,.25)}
+.terminal{border-top:1px solid var(--glass-60);background:var(--night-10);display:grid;grid-template-rows:34px minmax(0,1fr)}.terminal-head{display:flex;align-items:center;justify-content:space-between;padding:0 10px;border-bottom:1px solid var(--glass-50);background:var(--glass-10)}.term-tabs{height:100%;display:flex}.term-tab{display:flex;align-items:center;padding:0 10px;border-bottom:2px solid transparent;color:var(--text-muted);font:500 9px var(--font-ui)}.term-tab.active{border-color:var(--warning);color:var(--text-strong)}.terminal-context{font:400 8px var(--font-mono);color:var(--text-muted)}.terminal-body{overflow:auto;padding:10px 13px;color:var(--text);font:400 11.5px/1.5 var(--font-mono);white-space:pre-wrap}.t-dim{color:#7f8b99}.t-tool{color:#7cb7ff}.t-ok{color:#69d7b4}.t-prompt{color:#f0c66b}.t-warn{color:var(--warning)}
+
+/* Right */
+.workspace-panel{--section-accent:var(--info);flex:0 0 325px;display:grid;grid-template-rows:35px minmax(0,1fr) 67px}.workspace-title-controls{display:flex;gap:5px;align-items:center}.workspace-title-controls select{height:25px;max-width:142px}.workspace-title-controls button{height:25px;border:1px solid var(--glass-50);border-radius:8px;background:var(--glass-30);color:var(--text);font:600 9px var(--font-ui)}.workspace-title-controls .add{width:27px;background:var(--primary);color:white}.file-explorer{min-height:0;display:grid;grid-template-rows:34px minmax(0,1fr)}.file-toolbar{display:flex;gap:5px;padding:5px 9px}.file-toolbar input{flex:1}.file-toolbar button{width:25px;height:25px}.file-tree{min-height:0;overflow:auto;padding:3px 8px 8px;font:400 9px/1.45 var(--font-mono)}.tree-row{height:24px;display:flex;align-items:center;gap:6px;padding:0 6px;border:1px solid transparent;border-radius:7px;color:var(--text)}.tree-row:hover{background:rgba(255,255,255,.035)}.tree-row.selected{background:rgba(79,167,247,.12);border-color:rgba(79,167,247,.55)}.tree-row.folder{color:#d5bc79}.tree-row svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.7}.twisty{width:9px;color:var(--text-muted)}.depth-1{padding-left:18px}.depth-2{padding-left:31px}.depth-3{padding-left:44px}.git{margin-left:auto;padding:1px 4px;border:1px solid currentColor;border-radius:999px;font-size:7px}.git.m{color:var(--warning)}.git.a{color:var(--success)}.git.u{color:var(--danger)}.git-status{display:grid;grid-template-columns:1fr auto;gap:4px;padding:7px 10px;border-top:1px solid var(--glass-50);background:var(--glass-10);font:400 8px/1.4 var(--font-mono)}.git-status b{display:block;color:var(--text-strong)}.git-status span{display:block;color:var(--text-muted)}.git-counts{display:flex;gap:4px}.git-counts i{font-style:normal;padding:2px 5px;border:1px solid var(--glass-50);border-radius:999px}.git-counts .dirty{color:var(--warning)}
+.conversation-panel{--section-accent:#d86aa6;flex:0 0 235px;display:grid;grid-template-rows:35px minmax(0,1fr)}.conversation-list{overflow:auto;padding:5px 9px 9px}.convo{position:relative;padding:9px 10px;margin:5px 0;border:1px solid var(--glass-50);border-radius:10px;background:rgba(255,255,255,.012)}.convo::before{content:"";position:absolute;left:-1px;top:9px;bottom:9px;width:3px;border-radius:999px;background:var(--convo-accent,var(--neutral))}.convo:hover{background:var(--glass-30)}.convo.active{border-color:var(--convo-accent);background:color-mix(in srgb,var(--convo-accent) 8%,var(--glass-20))}.convo-head{display:flex;justify-content:space-between;gap:8px}.convo b{font-family:var(--font-reading);font-size:11px;color:var(--text-strong)}.convo time{font:400 7.5px var(--font-mono);color:var(--text-muted)}.convo p{margin:4px 0 0;font-size:9.5px;line-height:1.35;color:var(--text-muted)}.convo-meta{display:flex;gap:4px;margin-top:6px}.convo-meta span{padding:2px 5px;border:1px solid var(--glass-50);border-radius:999px;font:400 7px var(--font-mono);color:var(--text-muted)}
+.config-panel{--section-accent:var(--planning);flex:1 0 320px;display:grid;grid-template-rows:35px 34px minmax(0,1fr)}.config-tabs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--glass-50)}.config-tab{border:0;border-right:1px solid var(--glass-50);background:transparent;color:var(--text-muted);font:600 9px var(--font-ui);position:relative}.config-tab:last-child{border-right:0}.config-tab::after{content:"";position:absolute;left:11px;right:11px;bottom:0;height:2px;border-radius:999px;background:var(--tab-color,var(--neutral));opacity:.25}.config-tab[data-tab="tools"]{--tab-color:var(--warning)}.config-tab[data-tab="kb"]{--tab-color:var(--planning)}.config-tab[data-tab="agents"]{--tab-color:var(--primary-mark)}.config-tab[data-tab="cron"]{--tab-color:var(--success)}.config-tab[data-tab="conf"]{--tab-color:var(--neutral)}.config-tab.active{color:var(--text-strong);background:rgba(255,255,255,.025)}.config-tab.active::after{opacity:1}.config-content{min-height:0;overflow:hidden}.tab-pane{display:none;height:100%;overflow:auto;padding:8px}.tab-pane.active{display:block}.tab-toolbar{display:flex;gap:5px;margin-bottom:8px}.tab-toolbar input,.tab-toolbar select{height:28px;flex:1}.tab-toolbar button{height:28px;padding:0 8px;border:1px solid var(--glass-50);border-radius:8px;background:var(--glass-30);color:var(--text);font:600 9px var(--font-ui)}.config-section-title{margin:9px 2px 5px;font-family:var(--font-ui);font-size:10.5px;font-weight:650;color:var(--text)}.config-item{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) 38px;gap:8px;align-items:center;padding:7px;margin:5px 0;border:1px solid var(--glass-50);border-radius:10px;background:rgba(255,255,255,.012)}.config-item::before{content:"";position:absolute;left:-1px;top:8px;bottom:8px;width:3px;border-radius:999px;background:var(--item-accent,var(--neutral))}.config-item:hover{background:var(--glass-30)}.config-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--item-accent,var(--neutral)) 12%,var(--glass-20));color:var(--item-accent,var(--text));border:1px solid color-mix(in srgb,var(--item-accent,var(--neutral)) 40%,var(--glass-50))}.config-icon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7}.config-item b{display:block;font-family:var(--font-reading);font-size:10.5px;color:var(--text-strong)}.config-item span{display:block;margin-top:2px;font-size:8.5px;line-height:1.35;color:var(--text-muted)}.toggle{width:36px;height:20px;border:1px solid var(--glass-60);border-radius:999px;background:var(--glass-10);position:relative}.toggle::after{content:"";position:absolute;width:14px;height:14px;left:2px;top:2px;border-radius:50%;background:#c1c9d2;transition:transform .16s ease,background .16s ease}.toggle.on{background:var(--primary);border-color:var(--primary)}.toggle.on::after{transform:translateX(16px);background:white}.form-grid{display:grid;grid-template-columns:96px 1fr;gap:7px;align-items:center}.form-grid label{font:500 9px var(--font-ui);color:var(--text)}.form-grid input,.form-grid select{height:28px}.schedule-card{position:relative;padding:9px;margin:6px 0;border:1px solid var(--glass-50);border-radius:10px;background:rgba(255,255,255,.012)}.schedule-card::before{content:"";position:absolute;left:-1px;top:8px;bottom:8px;width:3px;border-radius:999px;background:var(--schedule-accent,var(--warning))}.schedule-card b{font-family:var(--font-reading);font-size:10.5px;color:var(--text-strong)}.schedule-card p{margin:4px 0 0;font:400 8px/1.4 var(--font-mono);color:var(--text-muted)}.schedule-actions{display:flex;gap:4px;margin-top:7px}.schedule-actions button{height:23px;padding:0 7px;font:600 8px var(--font-ui)}.action-run{color:var(--success)}.action-pause{color:var(--warning)}.action-remove{color:var(--danger)}
+
+@media(max-width:1650px){.app{grid-template-columns:308px minmax(690px,1fr) 330px;gap:9px}.chat-window{padding-left:30px;padding-right:30px}.agent-roster{flex-basis:188px}.conversation-panel{flex-basis:205px}.message-body{font-size:14.5px}}
+@media(max-height:940px){.task-panel{flex-basis:164px}.agent-roster{flex-basis:180px}.topology-panel{flex-basis:98px}.shell-panel{flex-basis:168px}.telemetry-panel{flex-basis:118px}.center-col{grid-template-rows:minmax(0,1fr) 38px 98px 190px}.chat-panel{grid-template-rows:45px 38px minmax(0,1fr)}.panel-title{height:33px}.workspace-panel{flex-basis:290px}.conversation-panel{flex-basis:190px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* v0.2 evolution pass: full-height sidebars, skills, hooks, and Git worktree visibility */
+.side-column{display:grid!important;overflow:hidden!important}
+.left-col{
+  grid-template-rows:57px minmax(136px,1.05fr) minmax(166px,1.18fr) minmax(88px,.72fr) minmax(140px,1.06fr) minmax(104px,.78fr);
+}
+.right-col{
+  grid-template-rows:minmax(250px,1.04fr) minmax(180px,.78fr) minmax(280px,1.18fr);
+}
+.left-col>.panel,.right-col>.panel,.app-brand{min-height:0;flex:none!important}
+.left-col>.panel,.right-col>.panel{height:auto}
+.task-list,.agent-chips,.agent-graph,.shell-list,.config-content,.conversation-list,.file-tree{min-height:0}
+.telemetry-panel{display:grid!important;grid-template-rows:minmax(0,1fr) 35px!important}
+.meter-panel{align-content:center}
+.config-panel{display:grid!important;grid-template-rows:35px minmax(0,1fr)!important}
+.config-tabs{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+.config-tab{font-size:8.5px!important;white-space:nowrap;padding:0 3px}
+.config-tab[data-tab="skills"]{--tab-color:var(--info)}
+.config-tab[data-tab="hooks"]{--tab-color:var(--domain-shells)}
+
+/* Skill browser and editor summaries */
+.skill-command-bar{display:flex;align-items:center;gap:6px;margin-bottom:8px;padding:7px;border:1px solid var(--glass-50);border-radius:10px;background:rgba(79,92,208,.055)}
+.skill-command-bar code{padding:4px 7px;border-radius:7px;background:var(--night-10);color:var(--info);font:500 9px var(--font-mono)}
+.skill-command-bar span{min-width:0;flex:1;color:var(--text-muted);font-size:9px;line-height:1.35}
+.skill-card{--skill-accent:var(--primary-mark);position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) 38px;gap:8px;align-items:center;padding:8px;margin:6px 0;border:1px solid var(--glass-50);border-radius:11px;background:rgba(255,255,255,.014)}
+.skill-card::before{content:"";position:absolute;left:-1px;top:9px;bottom:9px;width:3px;border-radius:999px;background:var(--skill-accent)}
+.skill-card:hover{background:var(--glass-30);border-color:var(--glass-60)}
+.skill-command{width:42px;height:30px;border:1px solid color-mix(in srgb,var(--skill-accent) 45%,var(--glass-50));border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--skill-accent) 10%,var(--glass-20));color:var(--skill-accent);font:600 8px var(--font-mono)}
+.skill-copy{min-width:0}.skill-copy b{display:block;font-size:10.5px;color:var(--text-strong)}.skill-copy span{display:block;margin-top:2px;color:var(--text-muted);font:400 8.5px/1.35 var(--font-reading)}
+.skill-meta{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}.skill-meta i{font-style:normal;padding:2px 5px;border:1px solid var(--glass-50);border-radius:999px;color:var(--text-muted);font:400 7px var(--font-mono)}
+.skill-actions{display:flex;gap:4px;margin-top:7px}.skill-actions button{height:23px;padding:0 7px;border:1px solid var(--glass-50);border-radius:7px;background:var(--glass-30);color:var(--text);font:600 8px var(--font-ui)}
+.skill-actions button:hover{background:var(--glass-40)}
+
+/* First-class hook registry */
+.hook-row{--hook-accent:var(--planning);display:grid;grid-template-columns:7px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 8px;margin:5px 0;border:1px solid var(--glass-50);border-radius:10px;background:rgba(255,255,255,.012)}
+.hook-row>i:first-child{width:7px;height:7px;border-radius:50%;background:var(--hook-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--hook-accent) 13%,transparent)}
+.hook-row b{display:block;font:600 9.5px var(--font-ui);color:var(--text-strong)}.hook-row span{display:block;margin-top:2px;font:400 7.8px/1.35 var(--font-mono);color:var(--text-muted)}
+.hook-mode{padding:3px 6px;border:1px solid currentColor;border-radius:999px;color:var(--hook-accent);font:500 7px var(--font-mono)}
+.hook-command-bar{display:flex;align-items:flex-start;gap:7px;margin-bottom:8px;padding:7px 8px;border:1px solid var(--glass-50);border-radius:10px;background:color-mix(in srgb,var(--domain-shells) 5%,transparent)}
+.hook-command-bar code{flex:0 0 auto;padding:4px 7px;border-radius:7px;background:var(--night-10);color:var(--domain-shells);font:500 8px var(--font-mono)}
+.hook-command-bar span{font:400 8.5px/1.4 var(--font-reading);color:var(--text-muted)}
+.hook-actions{display:flex;gap:4px;margin-top:7px}.hook-actions button{height:23px;padding:0 7px;border:1px solid var(--glass-50);border-radius:7px;background:var(--glass-30);color:var(--text);font:600 8px var(--font-ui)}
+.hook-actions button:hover{background:var(--glass-40)}
+
+/* Workspace Git and linked worktree posture */
+.worktree-strip{margin-top:7px;padding:7px 8px;border:1px solid var(--glass-50);border-radius:10px;background:rgba(255,255,255,.012)}
+.worktree-strip-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.worktree-strip-head b{font:600 9px var(--font-ui);color:var(--text-strong)}.worktree-strip-head span{font:400 7px var(--font-mono);color:var(--success)}
+.worktree-chips{display:flex;gap:5px;overflow-x:auto;padding-bottom:1px}.worktree-chip{flex:0 0 auto;padding:4px 6px;border:1px solid var(--glass-50);border-radius:7px;background:var(--glass-20);font:400 7px var(--font-mono);color:var(--text-muted)}.worktree-chip strong{color:var(--text);font-weight:500}
+.remote-private{display:inline-flex;align-items:center;gap:4px;color:var(--success)!important}.remote-private::before{content:"●";font-size:7px}
+
+/* Slash-skill palette in composer */
+.skill-palette{position:absolute;left:8px;bottom:33px;width:300px;display:none;padding:7px;border:1px solid var(--glass-60);border-radius:11px;background:rgba(19,26,36,.98);box-shadow:0 18px 48px rgba(0,0,0,.36);z-index:8}
+.skill-palette.open{display:grid;gap:4px}.skill-option{display:grid;grid-template-columns:58px 1fr;gap:8px;align-items:center;padding:7px;border:0;border-radius:8px;background:transparent;color:var(--text);text-align:left}.skill-option:hover{background:var(--glass-30)}.skill-option code{color:var(--info);font:500 8px var(--font-mono)}.skill-option span{font-size:9px;color:var(--text-muted)}
+.input-panel{position:relative}
+.skill-trigger{color:var(--info)!important;border-color:color-mix(in srgb,var(--info) 40%,var(--glass-50))!important}
+
+/* At reduced height, preserve complete vertical use rather than fixed panel stack. */
+@media(max-height:940px){
+  .left-col{grid-template-rows:57px minmax(126px,1.02fr) minmax(156px,1.12fr) minmax(82px,.68fr) minmax(132px,1.02fr) minmax(98px,.74fr)}
+  .right-col{grid-template-rows:minmax(228px,1.02fr) minmax(166px,.76fr) minmax(260px,1.22fr)}
+  .task-panel,.agent-roster,.topology-panel,.shell-panel,.telemetry-panel,.workspace-panel,.conversation-panel,.config-panel{flex-basis:auto!important}
+}
+</style></head><body>
+<main class="app">
+<!-- LEFT -->
+<section class="column left-col side-column"><header class="app-brand"><div class="brand-mark">AH</div><div class="brand-copy"><b>Agent Harness</b><span>Extensible workspace operator</span></div><button aria-label="Application menu" class="brand-menu">≡</button></header>
+<div class="panel task-panel">
+<div class="panel-title"><span>Tasks</span><button class="mini-button task-action">New</button></div>
+<div class="task-list">
+<div class="task" style="--task-color:var(--task-1)"><i class="task-check done"></i><i class="task-color" style="--task-color:var(--task-1)"></i><div class="task-main"><b>Map workspace architecture</b><span>Atlas · completed 10:14</span></div><span class="task-state done">done</span></div>
+<div class="task" style="--task-color:var(--task-3)"><i class="task-check"></i><i class="task-color" style="--task-color:var(--task-3)"></i><div class="task-main"><b>Build skills and hooks foundations</b><span>Forge · registries + lifecycle</span></div><span class="task-state running">running</span></div>
+<div class="task" style="--task-color:var(--task-2)"><i class="task-check"></i><i class="task-color" style="--task-color:var(--task-2)"></i><div class="task-main"><b>Audit Git workspace isolation</b><span>Sentry · worktree policy</span></div><span class="task-state queued">queued</span></div>
+<div class="task" style="--task-color:var(--task-5)"><i class="task-check"></i><i class="task-color" style="--task-color:var(--task-5)"></i><div class="task-main"><b>Validate widget replacement seams</b><span>Delta · blocked by contracts</span></div><span class="task-state blocked">blocked</span></div>
+<div class="task" style="--task-color:var(--task-4)"><i class="task-check"></i><i class="task-color" style="--task-color:var(--task-4)"></i><div class="task-main"><b>Package Electron shell</b><span>Quill · pending integration</span></div><span class="task-state ready">ready</span></div>
+<div class="task" style="--task-color:var(--task-6)"><i class="task-check"></i><i class="task-color" style="--task-color:var(--task-6)"></i><div class="task-main"><b>Wire event reconnect</b><span>Relay · SSE cursor recovery</span></div><span class="task-state running">running</span></div>
+<div class="task" style="--task-color:var(--task-8)"><i class="task-check"></i><i class="task-color" style="--task-color:var(--task-8)"></i><div class="task-main"><b>Harden artifact sandbox</b><span>Mosaic · CSP and postMessage</span></div><span class="task-state review">review</span></div>
+<div class="task" style="--task-color:var(--task-7)"><i class="task-check"></i><i class="task-color" style="--task-color:var(--task-7)"></i><div class="task-main"><b>Validate skills, hooks and Git promotion</b><span>Lens · /release and integration gate</span></div><span class="task-state ready">ready</span></div>
+</div>
+</div>
+<div class="panel agent-roster">
+<div class="panel-title"><span>Delegated agents</span><span class="sub">8 visible · scrolls beyond</span></div>
+<div class="agent-chips"><button class="agent-chip" data-agent="atlas" data-state="running" style="--task-color:var(--worker-1)" type="button"><span class="agent-avatar">AT</span><span class="agent-chip-copy"><b>Atlas</b><span>Workspace map</span></span><small class="state-badge running">Run</small></button><button class="agent-chip" data-agent="forge" data-state="running" style="--task-color:var(--worker-2)" type="button"><span class="agent-avatar">FG</span><span class="agent-chip-copy"><b>Forge</b><span>Registry build</span></span><small class="state-badge running">Run</small></button><button class="agent-chip" data-agent="sentry" data-state="waiting" style="--task-color:var(--worker-3)" type="button"><span class="agent-avatar">SE</span><span class="agent-chip-copy"><b>Sentry</b><span>Sandbox review</span></span><small class="state-badge waiting">Wait</small></button><button class="agent-chip" data-agent="quill" data-state="running" style="--task-color:var(--worker-4)" type="button"><span class="agent-avatar">QL</span><span class="agent-chip-copy"><b>Quill</b><span>Docs + notes</span></span><small class="state-badge running">Run</small></button><button class="agent-chip" data-agent="lens" data-state="running" style="--task-color:var(--worker-5)" type="button"><span class="agent-avatar">LN</span><span class="agent-chip-copy"><b>Lens</b><span>Event trace</span></span><small class="state-badge running">Run</small></button><button class="agent-chip" data-agent="delta" data-state="blocked" style="--task-color:var(--worker-6)" type="button"><span class="agent-avatar">DL</span><span class="agent-chip-copy"><b>Delta</b><span>Integration test</span></span><small class="state-badge blocked">Block</small></button><button class="agent-chip" data-agent="relay" data-state="running" style="--task-color:var(--worker-7)" type="button"><span class="agent-avatar">RY</span><span class="agent-chip-copy"><b>Relay</b><span>Reconnect logic</span></span><small class="state-badge running">Run</small></button><button class="agent-chip" data-agent="mosaic" data-state="waiting" style="--task-color:var(--worker-8)" type="button"><span class="agent-avatar">MS</span><span class="agent-chip-copy"><b>Mosaic</b><span>Artifact security</span></span><small class="state-badge waiting">Wait</small></button></div>
+</div>
+<div class="panel topology-panel">
+<div class="panel-title"><span>Topology</span><span class="sub">primary + 8</span><div class="panel-actions"><button class="icon-button"><svg viewbox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"></path><circle cx="12" cy="12" r="3"></circle></svg></button><button class="icon-button"><svg viewbox="0 0 24 24"><path d="M6 12h12"></path></svg></button><button class="icon-button"><svg viewbox="0 0 24 24"><path d="M6 12h12M12 6v12"></path></svg></button></div></div>
+<div class="agent-graph">
+<svg aria-label="Live multi-agent topology" preserveaspectratio="xMidYMid meet" viewbox="0 0 270 220">
+<line class="graph-line active" x1="135" x2="86" y1="18" y2="55"></line>
+<line class="graph-line" x1="135" x2="171" y1="18" y2="55"></line>
+<line class="graph-line message" x1="86" x2="49" y1="55" y2="108"></line>
+<line class="graph-line active" x1="171" x2="126" y1="55" y2="108"></line>
+<line class="graph-line" x1="171" x2="205" y1="55" y2="108"></line>
+<line class="graph-line" x1="205" x2="239" y1="108" y2="132"></line>
+<circle class="graph-node-ring" cx="135" cy="18" r="12"></circle>
+<circle class="graph-node root-node" cx="135" cy="18" fill="var(--root)" r="8"></circle>
+<circle class="graph-node" cx="86" cy="55" fill="var(--warning)" r="8"></circle>
+<circle class="graph-node" cx="171" cy="55" fill="var(--success)" r="8"></circle>
+<circle class="graph-node" cx="49" cy="108" fill="var(--success)" r="8"></circle>
+<circle class="graph-node" cx="126" cy="108" fill="var(--danger)" r="8"></circle>
+<circle class="graph-node" cx="205" cy="108" fill="var(--danger)" r="8"></circle>
+<circle class="graph-node" cx="239" cy="132" fill="var(--violet)" r="7"></circle>
+<text class="graph-label root-label" x="135" y="39">PRIMARY</text>
+<text class="graph-label" x="86" y="75">SENTRY</text>
+<text class="graph-label" x="171" y="75">ATLAS</text>
+<text class="graph-label" x="49" y="128">FORGE</text>
+<text class="graph-label" x="126" y="128">DELTA</text>
+<text class="graph-label" x="205" y="128">QUILL</text>
+</svg>
+</div>
+</div><div class="panel shell-panel">
+<div class="panel-title"><span>Running shells</span><span class="sub">4 · 3 active</span></div>
+<div class="shell-toolbar"><input placeholder="Filter agent, command, PID…"/><select><option>All states</option><option>Running</option><option>Waiting</option><option>Exited</option></select></div>
+<div class="shell-list">
+<div class="shell-row selected" data-shell="dev" style="--task-color:var(--task-2)"><i class="shell-color" style=""></i><div class="shell-main"><b>Atlas · sh-4a1</b><span>npm run dev · pid 48122 · sbox-91</span></div><div class="shell-metrics"><strong>running</strong><span>01:48 · 1.8% · 164M</span></div></div>
+<div class="shell-row" data-shell="test" style="--task-color:var(--task-5)"><i class="shell-color" style=""></i><div class="shell-main"><b>Delta · sh-b92</b><span>cargo test --workspace · pid 48377</span></div><div class="shell-metrics"><strong>running</strong><span>00:31 · 78% · 1.2G</span></div></div>
+<div class="shell-row" data-shell="server" style="--task-color:var(--task-4)"><i class="shell-color" style=""></i><div class="shell-main"><b>Sentry · sh-c18</b><span>python -m http.server · pid 47802</span></div><div class="shell-metrics"><strong class="wait">waiting</strong><span>08:42 · 0.1% · 32M</span></div></div>
+<div class="shell-row" data-shell="lint" style="--task-color:var(--task-6)"><i class="shell-color" style=""></i><div class="shell-main"><b>Quill · sh-21e</b><span>npm run lint · exit 0</span></div><div class="shell-metrics"><strong class="exit">exited</strong><span>00:19 · 10:24:55</span></div></div>
+</div>
+<div class="shell-footer"><span class="enforced">LOCKED · all spawns brokered · process tree tracked</span><button>Focus</button><button class="stop">Stop</button><button class="kill">Kill</button></div>
+</div>
+<div class="panel telemetry-panel">
+<div class="meter-panel">
+<div class="meter-row"><b>5-hour window</b><div class="meter-track"><div class="meter-fill" style="width:68%"></div></div><span>68%</span></div>
+<div class="meter-row"><b>Weekly window</b><div class="meter-track"><div class="meter-fill yellow" style="width:83%"></div></div><span>83%</span></div>
+<div class="meter-row"><b>Context</b><div class="meter-track"><div class="meter-fill green" style="width:42%"></div></div><span>54k</span></div>
+</div>
+<div class="activity"><span>Primary agent is planning</span><i class="activity-dot"></i></div>
+</div>
+</section>
+<!-- CENTER -->
+<section class="column center-col">
+<div class="panel chat-panel lumen-chat">
+<header class="chat-header"><div class="breadcrumbs">workspace <b>agent-harness</b>  /  run <b>R-0421</b>  /  workspace browser implementation</div><div class="primary-control"><label for="primary-agent">Primary agent</label><select id="primary-agent"><option selected="">Architect</option><option>Analyst</option><option>Curator</option><option>Operator</option></select><span class="live-dot"><i></i>live</span></div></header><nav aria-label="Transcript filters" class="filter-bar"><button class="scope-chip" id="scope-chip" type="button">Primary conversation</button><button class="filter-chip active" data-filter="all" type="button">All</button><button class="filter-chip active" data-filter="user" type="button">User</button><button class="filter-chip active" data-filter="primary" type="button">Primary</button><button class="filter-chip active" data-filter="workers" type="button">Workers</button><button class="filter-chip active" data-filter="tools" type="button">Tools</button><button class="filter-chip active" data-filter="system" type="button">System</button><button class="filter-chip active" data-filter="approvals" type="button">Approvals</button><button class="filter-chip active" data-filter="artifacts" type="button">Artifacts</button></nav>
+<div class="chat-window">
+<article class="message user user-message" data-agent="" data-types="user">
+<header class="message-head"><span>USER</span><time>10:22:31 · 08/10/2026</time></header>
+<div class="message-body">
+<p>Build the workspace browser first, then have a second agent review the Git and path-safety behavior. Keep the implementation isolated from the control-plane state.</p>
+<div class="message-meta"><span class="message-tag">@primary</span><span class="message-tag">mode: execute</span><span class="message-tag">2 attachments</span></div>
+</div>
+</article>
+<article class="message agent primary-message" data-agent="" data-types="primary">
+<header class="message-head"><span>Primary agent · Architect</span><time>10:22:39 · 08/10/2026</time></header>
+<div class="message-body">
+<p>I split the work into implementation and review. <b>Atlas</b> owns the file-tree component and workspace API; <b>Sentry</b> owns the path and Git safety review.</p>
+<p>The shared project remains read-only to the reviewer. The builder has a per-agent worktree and no network access.</p>
+</div>
+</article>
+<article class="message system" data-agent="" data-types="system">
+<header class="message-head"><span>SYSTEM EVENT</span><time>10:22:42 · team created</time></header>
+<div class="message-body">
+<p><b>Dynamic team instantiated:</b> primary → Atlas (implementation), Sentry (security review), Quill (integration).</p>
+<div class="message-meta"><span class="message-tag">team-18</span><span class="message-tag">3 children</span><span class="message-tag">budget $4.00</span></div>
+</div>
+</article>
+<article class="message agent worker-message artifact-message" data-agent="atlas" data-types="workers artifacts" style="--worker-color:var(--worker-1)">
+<header class="message-head"><span>Atlas · Interface engineer</span><time>10:25:18 · 08/10/2026</time></header>
+<div class="message-body">
+<p>The embedded explorer now supports nested folders, selected-file state, Git decorations, branch metadata, and a workspace-scoped search box.</p>
+<div class="rich-grid">
+<div class="media-card">
+<h4>Rich media attachment</h4>
+<div class="media-visual"></div>
+</div>
+<div class="artifact-card">
+<div class="artifact-title"><span>HTML ARTIFACT</span><span>rendered</span></div>
+<iframe srcdoc='&lt;!doctype html&gt;&lt;html&gt;&lt;style&gt;body{margin:0;font-family:Arial;background:#f7f5f1;color:#222;padding:10px}h3{font-size:12px;margin:0 0 8px}.row{display:flex;align-items:center;gap:6px;margin:5px 0}.bar{height:8px;background:#ddd;flex:1}.bar i{display:block;height:100%;background:#d43828}.k{font:9px monospace;width:58px}&lt;/style&gt;&lt;body&gt;&lt;h3&gt;Workspace changes&lt;/h3&gt;&lt;div class="row"&gt;&lt;span class="k"&gt;Files&lt;/span&gt;&lt;div class="bar"&gt;&lt;i style="width:72%"&gt;&lt;/i&gt;&lt;/div&gt;&lt;b&gt;18&lt;/b&gt;&lt;/div&gt;&lt;div class="row"&gt;&lt;span class="k"&gt;Tests&lt;/span&gt;&lt;div class="bar"&gt;&lt;i style="width:91%;background:#52d47c"&gt;&lt;/i&gt;&lt;/div&gt;&lt;b&gt;42&lt;/b&gt;&lt;/div&gt;&lt;div class="row"&gt;&lt;span class="k"&gt;Coverage&lt;/span&gt;&lt;div class="bar"&gt;&lt;i style="width:84%;background:#29a4df"&gt;&lt;/i&gt;&lt;/div&gt;&lt;b&gt;84%&lt;/b&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;' title="Rendered HTML artifact"></iframe>
+</div>
+</div>
+</div>
+</article>
+<article class="message tool" data-agent="atlas" data-types="tools" style="--worker-color:var(--worker-1)">
+<header class="message-head"><span>TOOL RESULT / TEST.RUN</span><time>10:25:31 · job j-31fd</time></header>
+<div class="message-body">
+<p><code>42 passed, 2 skipped in 1.27s</code></p>
+<p>Modified 11 files. Artifact <b>workspace-browser-test-report.json</b> was captured with the job result.</p>
+</div>
+</article>
+<article class="message agent worker-message" data-agent="sentry" data-types="workers" style="--worker-color:var(--worker-3)"><header class="message-head"><span>Sentry · Security reviewer</span><time>10:25:42</time></header><div class="message-body"><p>I checked the mount rules. The project root is read-only for reviewers, writable paths are limited to the agent worktree, and canonicalization occurs before policy evaluation.</p><div class="message-meta"><span class="message-tag">path policy</span><span class="message-tag">read-only review</span></div></div></article>
+<article class="message approval" data-agent="sentry" data-types="approvals"><header class="message-head"><span>Approval request · Sentry</span><time>10:26:03</time></header><div class="message-body"><p>Sentry requests one-time network access to verify the upstream package advisory. Scope: this task, this worker, ten minutes.</p><div class="message-meta"><span class="message-tag">network egress</span><span class="message-tag">expires 10m</span></div></div></article>
+<article class="message agent worker-message" data-agent="forge" data-types="workers" style="--worker-color:var(--worker-2)"><header class="message-head"><span>Forge · Registry engineer</span><time>10:26:18</time></header><div class="message-body"><p>The registry projection now updates from canonical events and survives reconnect without duplicate worker instances.</p></div></article>
+<article class="message tool" data-agent="delta" data-types="tools"><header class="message-head"><span>Delta · test.run</span><time>10:26:44</time></header><div class="message-body"><p><code>42 passed, 2 skipped in 1.27s</code></p><p>The worktree diff and structured test report were attached to task T-18.</p></div></article>
+<div class="empty-state" id="empty-state"><b>No entries match this view.</b><p>Clear the worker scope or enable another message type.</p></div>
+</div>
+</div>
+<div class="model-bar">
+<div class="control-select control-provider"><label for="provider">Inference</label><select id="provider"><option>Ollama Cloud</option><option>Ollama Local</option><option>OpenAI</option><option>Anthropic</option><option>OpenRouter</option></select></div>
+<div class="control-select control-model"><label for="model">Model</label><select id="model"><option>qwen3.5:cloud</option><option>minimax-m2.7:cloud</option><option>gpt-oss:120b</option><option>qwen3-coder</option></select></div>
+<div class="control-select control-mode"><label for="mode">Mode</label><select id="mode"><option>Execute</option><option>Plan</option><option>Review</option><option>Chat</option></select></div>
+<div class="control-select control-thinking"><label for="thinking">Thinking</label><select id="thinking"><option>High</option><option>Medium</option><option>Low</option><option>Auto</option></select></div>
+</div>
+<div class="input-panel">
+<textarea aria-label="Chat input" placeholder="Type a message or command…">Ask Sentry to review the workspace mount rules and report any path-escape risks.</textarea>
+<div class="input-tools">
+<button class="compose-context">+ Context</button><button class="compose-agent">@ Agent</button><button class="compose-command">/ Command</button><button class="compose-attach">Attach</button>
+<button class="skill-trigger" id="skill-trigger" type="button">/ Skill</button><button class="send compose-send">Send ↵</button>
+</div>
+<div class="skill-palette" id="skill-palette"><button class="skill-option" data-command="/review "><code>/review</code><span>Architecture and policy review</span></button><button class="skill-option" data-command="/test "><code>/test</code><span>Resolve and run focused tests</span></button><button class="skill-option" data-command="/research "><code>/research</code><span>Evidence-backed research workflow</span></button><button class="skill-option" data-command="/release "><code>/release</code><span>Release-readiness gates</span></button></div></div>
+<div class="terminal">
+<div class="terminal-head">
+<div class="term-tabs"><span class="term-tab active term-shell">Selected Shell</span><span class="term-tab term-runtime">Runtime</span><span class="term-tab term-tools">Tools</span><span class="term-tab term-events">Events</span></div>
+<span class="terminal-context" id="terminal-context">shell sh-4a1 · Atlas · pid 48122 · managed</span>
+</div>
+<div class="terminal-body" id="terminal-body"><span class="t-dim">10:25:21</span> <span class="t-tool">process.start</span> shell=sh-4a1 command="npm run dev"
+<span class="t-dim">10:25:22</span> <span class="t-ok">ready</span> local server listening on 127.0.0.1:5173
+<span class="t-dim">10:25:24</span> <span class="t-tool">stdout</span> rebuilding workspace tree
+<span class="t-dim">10:25:29</span> <span class="t-prompt">$</span> cargo test -p agent-harness-ui workspace
+<span class="t-dim">10:25:31</span> <span class="t-ok">ok</span> 42 passed; 0 failed; 2 ignored
+<span class="t-dim">10:25:32</span> <span class="t-dim">process remains attached · lease 00:19:42</span></div>
+</div>
+</section>
+<!-- RIGHT -->
+<section class="column right-col side-column">
+<div class="panel workspace-panel">
+<div class="panel-title">
+<span>Workspace</span>
+<div class="workspace-title-controls">
+<select aria-label="Workspace"><option>agent-harness</option><option>meskhetyu</option><option>atelier</option></select>
+<button class="add" title="Add directory">+</button>
+<button class="load">Load</button>
+</div>
+</div>
+<div class="file-explorer">
+<div class="file-toolbar"><input aria-label="Filter files" placeholder="Filter workspace files…"/><button class="file-new" title="New file">＋</button><button class="file-refresh" title="Refresh">↻</button><button class="file-collapse" title="Collapse all">⌃</button></div>
+<div class="file-tree">
+<div class="tree-row folder file-folder"><span class="twisty">⌄</span><svg viewbox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"></path></svg><span>agent-harness</span></div>
+<div class="tree-row folder depth-1 file-folder"><span class="twisty">⌄</span><svg viewbox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"></path></svg><span>frontend</span></div>
+<div class="tree-row folder depth-2 file-folder"><span class="twisty">⌄</span><svg viewbox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"></path></svg><span>src</span></div>
+<div class="tree-row selected depth-3 file-generic"><span class="twisty"></span><svg viewbox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h5"></path></svg><span>workspace_tree.tsx</span><span class="git m">M</span></div>
+<div class="tree-row depth-3 file-generic"><span class="twisty"></span><svg viewbox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h5"></path></svg><span>workspace_api.ts</span><span class="git a">A</span></div>
+<div class="tree-row depth-3 file-generic"><span class="twisty"></span><svg viewbox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h5"></path></svg><span>git_status.ts</span><span class="git m">M</span></div>
+<div class="tree-row folder depth-1 file-folder"><span class="twisty">›</span><svg viewbox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"></path></svg><span>backend</span></div>
+<div class="tree-row folder depth-1 file-folder"><span class="twisty">›</span><svg viewbox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"></path></svg><span>docs</span></div>
+<div class="tree-row folder depth-1 file-folder"><span class="twisty">›</span><svg viewbox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"></path></svg><span>electron</span></div>
+<div class="tree-row depth-1 file-generic"><span class="twisty"></span><svg viewbox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h5"></path></svg><span>package.json</span></div>
+</div>
+</div>
+<div class="git-status">
+<div><b>feature/electron-workbench</b><span>origin/main · ahead 3 · behind 0</span></div>
+<div class="git-counts"><i class="dirty">3 modified</i><i>2 added</i></div>
+<div><span>repo agent-harness · worktree Atlas</span></div><div></div>
+</div><div class="worktree-strip">
+<div class="worktree-strip-head"><b>Agent worktrees</b><span class="remote-private">private remote · origin</span></div>
+<div class="worktree-chips"><span class="worktree-chip"><strong>main</strong> · operator</span><span class="worktree-chip"><strong>ah/run-42/atlas</strong> · clean</span><span class="worktree-chip"><strong>ah/run-42/forge</strong> · +3</span><span class="worktree-chip"><strong>ah/integration/run-42</strong> · gated</span></div>
+</div>
+</div>
+<div class="panel conversation-panel">
+<div class="panel-title"><span>Conversations</span><button class="mini-button conversation-action">New</button></div>
+<div class="conversation-list">
+<article class="convo active convo-live" style="--convo-accent:var(--domain-conversations)"><div class="convo-head"><b>Workspace browser implementation</b><time>10:22</time></div><p>File tree, Git state, dynamic team review and path safety.</p><div class="convo-meta"><span>run-42</span><span>5 agents</span><span>active</span></div></article>
+<article class="convo convo-complete" style="--convo-accent:var(--task-2)"><div class="convo-head"><b>Execution broker design</b><time>Yesterday</time></div><p>Sandbox contracts, worker leases and result envelopes.</p><div class="convo-meta"><span>run-39</span><span>complete</span></div></article>
+<article class="convo convo-review" style="--convo-accent:var(--domain-agents)"><div class="convo-head"><b>Agent factory capability review</b><time>Aug 09</time></div><p>Attenuation, ad hoc definitions and runtime instance lifecycle.</p><div class="convo-meta"><span>run-37</span><span>3 agents</span><span>complete</span></div></article>
+<article class="convo convo-archived" style="--convo-accent:var(--domain-telemetry)"><div class="convo-head"><b>Context and memory integration</b><time>Aug 08</time></div><p>Source scopes, token packing and explicit memory writes.</p><div class="convo-meta"><span>run-33</span><span>archived</span></div></article>
+</div>
+</div>
+<div class="panel config-panel"><div class="panel-title"><span>Configuration</span><span class="sub">workspace scoped</span></div>
+<nav class="config-tabs">
+<button class="config-tab active" data-tab="tools">Tools</button>
+<button class="config-tab" data-tab="kb">KB</button><button class="config-tab" data-tab="skills">Skills</button>
+<button class="config-tab" data-tab="agents">Agents</button>
+<button class="config-tab" data-tab="hooks">Hooks</button>
+<button class="config-tab" data-tab="cron">Cron</button>
+<button class="config-tab" data-tab="conf">Conf</button>
+</nav>
+<div class="config-content">
+<section class="tab-pane active" id="tools">
+<div class="tab-toolbar"><input placeholder="Search tools…"/><select><option>All sources</option><option>Native</option><option>MCP</option><option>API</option></select></div>
+<div class="config-section-title">Workspace tools</div>
+<div class="config-item" style="--item-accent:var(--domain-shells)"><div class="config-icon" title="&gt;_"><svg viewbox="0 0 24 24"><rect height="15" rx="2" width="17" x="3.5" y="4.5"></rect><path d="m7.5 9 2.5 2.5L7.5 14M12.5 14h4"></path></svg></div><div><b>Shell / Process</b><span>Brokered process creation and tracked background shells.</span></div><i aria-checked="true" aria-label="Shell / Process enabled" class="toggle on" role="switch" tabindex="0"></i></div>
+<div class="config-item" style="--item-accent:var(--domain-workspace)"><div class="config-icon" title="FS"><svg viewbox="0 0 24 24"><path d="M3.5 7h6l2-2h4.5l2 2h2.5v12H3.5z"></path><path d="M3.5 10h17"></path></svg></div><div><b>Filesystem</b><span>Read/write inside approved workspace roots.</span></div><i aria-checked="true" aria-label="Filesystem enabled" class="toggle on" role="switch" tabindex="0"></i></div>
+<div class="config-item" style="--item-accent:var(--task-2)"><div class="config-icon" title="GIT"><svg viewbox="0 0 24 24"><circle cx="6" cy="5" r="2"></circle><circle cx="18" cy="7" r="2"></circle><circle cx="8" cy="19" r="2"></circle><path d="M6 7v5a7 7 0 0 0 7 7M8 5h3a7 7 0 0 1 7 7v-3"></path></svg></div><div><b>Git</b><span>Status, diff, branch, commit and worktrees.</span></div><i aria-checked="true" aria-label="Git enabled" class="toggle on" role="switch" tabindex="0"></i></div>
+<div class="config-item" style="--item-accent:var(--domain-topology)"><div class="config-icon" title="WEB"><svg viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5M10.5 4a10 10 0 0 1 0 13M4 10.5h13"></path></svg></div><div><b>Browser / Search</b><span>External network; approval may be required.</span></div><i aria-checked="false" aria-label="Browser / Search enabled" class="toggle" role="switch" tabindex="0"></i></div>
+<div class="config-section-title">MCP servers</div>
+<div class="config-item" style="--item-accent:var(--domain-kb)"><div class="config-icon" title="MCP"><svg viewbox="0 0 24 24"><path d="M8 4v5M16 4v5M6 9h12v2a6 6 0 0 1-6 6v3M9 4h-2M17 4h-2"></path></svg></div><div><b>PostgreSQL MCP</b><span>Connected · 8 tools · workspace scoped.</span></div><i aria-checked="true" aria-label="PostgreSQL MCP enabled" class="toggle on" role="switch" tabindex="0"></i></div>
+</section>
+<section class="tab-pane" id="kb">
+<div class="tab-toolbar"><input placeholder="Search knowledge bases…"/><button class="kb-primary-action">Attach</button></div>
+<div class="config-item" style="--item-accent:var(--task-2)"><div class="config-icon" title="KB"><svg viewbox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"></ellipse><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg></div><div><b>agent-harness-code</b><span>LanceDB · 18,442 chunks · source-linked.</span></div><i aria-checked="true" aria-label="agent-harness-code enabled" class="toggle on" role="switch" tabindex="0"></i></div>
+<div class="config-item" style="--item-accent:var(--domain-kb)"><div class="config-icon" title="KB"><svg viewbox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"></ellipse><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg></div><div><b>architecture-docs</b><span>LanceDB · 2,118 chunks · ADRs and specs.</span></div><i aria-checked="true" aria-label="architecture-docs enabled" class="toggle on" role="switch" tabindex="0"></i></div>
+<div class="config-item" style="--item-accent:var(--domain-conversations)"><div class="config-icon" title="KB"><svg viewbox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"></ellipse><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg></div><div><b>global-research</b><span>Remote vector store · detached.</span></div><i aria-checked="false" aria-label="global-research enabled" class="toggle" role="switch" tabindex="0"></i></div>
+<div class="config-section-title">Retrieval policy</div>
+<div class="form-grid"><label>Max results</label><input value="12"/><label>Reranker</label><select><option>local/bge-reranker</option></select><label>Memory write</label><select><option>Propose only</option></select></div>
+</section>
+<section class="tab-pane" id="skills">
+<div class="tab-toolbar"><input placeholder="Search skills and / commands…"/><button class="skills-primary-action">New skill</button></div>
+<div class="skill-command-bar"><code>/ command</code><span>Skills are versioned procedure modules. Invoking one never expands the current agent's capability grants.</span></div>
+<div class="config-section-title">Workspace skills</div>
+<div class="skill-card" style="--skill-accent:var(--info)"><div class="skill-command">/review</div><div class="skill-copy"><b>Architecture review</b><span>Review changed code against architecture, policy and acceptance criteria.</span><div class="skill-meta"><i>v1.3.0</i><i>workspace</i><i>inline</i></div></div><i aria-checked="true" class="toggle on" role="switch" tabindex="0"></i></div>
+<div class="skill-card" style="--skill-accent:var(--success)"><div class="skill-command">/test</div><div class="skill-copy"><b>Focused test pass</b><span>Resolve the relevant test set, execute it and return structured evidence.</span><div class="skill-meta"><i>v2.0.1</i><i>system</i><i>workflow</i></div></div><i aria-checked="true" class="toggle on" role="switch" tabindex="0"></i></div>
+<div class="skill-card" style="--skill-accent:var(--planning)"><div class="skill-command">/research</div><div class="skill-copy"><b>Evidence-backed research</b><span>Collect sources, preserve provenance and synthesize a decision brief.</span><div class="skill-meta"><i>v1.1.0</i><i>user</i><i>delegate</i></div></div><i aria-checked="true" class="toggle on" role="switch" tabindex="0"></i></div>
+<div class="skill-card" style="--skill-accent:var(--warning)"><div class="skill-command">/release</div><div class="skill-copy"><b>Release readiness</b><span>Run promotion gates, produce evidence and prepare release notes.</span><div class="skill-meta"><i>v0.9.4</i><i>workspace</i><i>workflow</i></div></div><i aria-checked="false" class="toggle" role="switch" tabindex="0"></i></div>
+<div class="skill-actions"><button>Edit selected</button><button>Clone</button><button>Import</button><button>Export</button><button>Remove</button></div>
+</section><section class="tab-pane" id="agents">
+<div class="tab-toolbar"><input placeholder="Search agent library…"/><button class="agents-primary-action">New agent</button></div>
+<div class="config-item" style="--item-accent:var(--root)"><div class="config-icon" title="A"><svg viewbox="0 0 24 24"><circle cx="12" cy="7" r="3"></circle><path d="M6 20v-2a6 6 0 0 1 12 0v2M4 10l-2 2 2 2M20 10l2 2-2 2"></path></svg></div><div><b>Architect agent</b><span>Eligible for Primary role · dynamic team authority.</span></div><i aria-checked="true" aria-label="Root Architect enabled" class="toggle on" role="switch" tabindex="0"></i></div>
+<div class="config-item" style="--item-accent:var(--task-2)"><div class="config-icon" title="A"><svg viewbox="0 0 24 24"><circle cx="12" cy="7" r="3"></circle><path d="M6 20v-2a6 6 0 0 1 12 0v2M4 10l-2 2 2 2M20 10l2 2-2 2"></path></svg></div><div><b>Interface Engineer</b><span>Electron, React, layout and accessibility.</span></div><i aria-checked="true" aria-label="Interface Engineer enabled" class="toggle on" role="switch" tabindex="0"></i></div>
+<div class="config-item" style="--item-accent:var(--task-8)"><div class="config-icon" title="A"><svg viewbox="0 0 24 24"><circle cx="12" cy="7" r="3"></circle><path d="M6 20v-2a6 6 0 0 1 12 0v2M4 10l-2 2 2 2M20 10l2 2-2 2"></path></svg></div><div><b>Security Reviewer</b><span>Read-only policy and isolation review.</span></div><i aria-checked="true" aria-label="Security Reviewer enabled" class="toggle on" role="switch" tabindex="0"></i></div>
+<div class="config-item" style="--item-accent:var(--domain-topology)"><div class="config-icon" title="A"><svg viewbox="0 0 24 24"><circle cx="12" cy="7" r="3"></circle><path d="M6 20v-2a6 6 0 0 1 12 0v2M4 10l-2 2 2 2M20 10l2 2-2 2"></path></svg></div><div><b>Research Analyst</b><span>Search, evidence and synthesis.</span></div><i aria-checked="false" aria-label="Research Analyst enabled" class="toggle" role="switch" tabindex="0"></i></div>
+<div class="schedule-actions"><button>Edit</button><button>Duplicate</button><button>Export</button><button>Delete</button></div>
+</section>
+<section class="tab-pane" id="hooks">
+<div class="tab-toolbar"><input placeholder="Search hooks and lifecycle phases…"/><button class="hooks-primary-action">New hook</button></div>
+<div class="hook-command-bar"><code>lifecycle hooks</code><span>Hooks observe, validate, transform or wrap platform operations. Project-local hooks never load before workspace trust.</span></div>
+<div class="config-section-title">Workspace hook registry</div>
+<div class="hook-row" style="--hook-accent:var(--success)"><i></i><div><b>Workspace trust gate</b><span>workspace.before_trust · validator · fail closed · 2s</span></div><em class="hook-mode">enabled</em></div>
+<div class="hook-row" style="--hook-accent:var(--info)"><i></i><div><b>Prompt and secret scanner</b><span>command.before_accept · transformer + validator · fail closed</span></div><em class="hook-mode">enabled</em></div>
+<div class="hook-row" style="--hook-accent:var(--planning)"><i></i><div><b>Model usage recorder</b><span>model.after_call · observer · async · fail open</span></div><em class="hook-mode">enabled</em></div>
+<div class="hook-row" style="--hook-accent:var(--domain-shells)"><i></i><div><b>Process policy guard</b><span>process.before_spawn · validator · fail closed · sandboxed</span></div><em class="hook-mode">enabled</em></div>
+<div class="hook-row" style="--hook-accent:var(--warning)"><i></i><div><b>Pre-promotion gate</b><span>git.before_integrate · validator · exact-commit evidence</span></div><em class="hook-mode">enabled</em></div>
+<div class="hook-row" style="--hook-accent:var(--neutral)"><i></i><div><b>Artifact provenance annotator</b><span>artifact.after_promote · observer · async</span></div><em class="hook-mode">paused</em></div>
+<div class="hook-actions"><button>Edit selected</button><button>Clone</button><button>Test</button><button>Import</button><button>Export</button><button>Remove</button></div>
+</section>
+<section class="tab-pane" id="cron">
+<div class="tab-toolbar"><select><option>All schedules</option><option>Enabled</option><option>Paused</option></select><button class="cron-primary-action">New job</button></div>
+<div class="schedule-card" style="--schedule-accent:var(--task-8)"><b>Nightly repository review</b><p>0 02 * * * · primary → security reviewer</p><div class="schedule-actions"><button class="action-edit">Edit</button><button class="action-run">Run</button><button class="action-pause">Pause</button><button class="action-remove">Remove</button></div></div>
+<div class="schedule-card" style="--schedule-accent:var(--domain-kb)"><b>Knowledge refresh</b><p>*/30 * * * * · ingest changed workspace files</p><div class="schedule-actions"><button class="action-edit">Edit</button><button class="action-run">Run</button><button class="action-pause">Pause</button><button class="action-remove">Remove</button></div></div>
+<div class="schedule-card" style="--schedule-accent:var(--domain-telemetry)"><b>Weekly usage report</b><p>0 09 * * MON · model and context summary</p><div class="schedule-actions"><button class="action-edit">Edit</button><button class="action-run">Run</button><button class="action-pause">Pause</button><button class="action-remove">Remove</button></div></div>
+</section>
+<section class="tab-pane" id="conf">
+<div class="config-section-title">Application</div>
+<div class="form-grid"><label>Theme</label><select id="theme-select"><option value="lumen-slate">Lumen Slate</option></select><label>Density</label><select><option>Comfortable</option><option>Compact</option><option>Large text</option></select><label>UI scale</label><select><option>100%</option><option selected="">110%</option><option>125%</option><option>150%</option></select><label>Autosave</label><select><option>On</option></select><label>Retention</label><input value="90 days"/></div>
+<div class="config-section-title">Runtime defaults</div>
+<div class="form-grid"><label>Provider</label><select><option>Ollama Cloud</option></select><label>Model</label><select><option>qwen3.5:cloud</option></select><label>Sandbox</label><select><option>Rootless Podman</option></select><label>Network</label><select><option>Deny by default</option></select></div>
+<div class="config-section-title">Background process policy</div>
+<div class="form-grid"><label>Detached jobs</label><select><option>Explicit only</option></select><label>Default TTL</label><input value="30m"/><label>Orphan cleanup</label><select><option>Terminate</option></select></div>
+</section>
+</div>
+</div>
+</section>
+</main>
+<script>
+(() => {
+  const allTypes = ['user','primary','workers','tools','system','approvals','artifacts'];
+  const activeTypes = new Set(allTypes);
+  let selectedWorker = null;
+
+  const messages = [...document.querySelectorAll('.chat-window .message')];
+  const agentCards = [...document.querySelectorAll('.agent-chip[data-agent]')];
+  const filterButtons = [...document.querySelectorAll('.filter-chip')];
+  const scopeChip = document.getElementById('scope-chip');
+  const empty = document.getElementById('empty-state');
+
+  function refreshTranscript() {
+    let visible = 0;
+    messages.forEach((message) => {
+      const types = (message.dataset.types || '').split(/\s+/).filter(Boolean);
+      const typeMatch = types.some((type) => activeTypes.has(type));
+      const workerMatch = !selectedWorker || message.dataset.agent === selectedWorker;
+      const show = typeMatch && workerMatch;
+      message.hidden = !show;
+      if (show) visible += 1;
+    });
+    empty.classList.toggle('show', visible === 0);
+    filterButtons.forEach((button) => {
+      const type = button.dataset.filter;
+      button.classList.toggle('active', type === 'all' ? activeTypes.size === allTypes.length : activeTypes.has(type));
+      button.setAttribute('aria-pressed', button.classList.contains('active') ? 'true' : 'false');
+    });
+  }
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const type = button.dataset.filter;
+      if (type === 'all') {
+        activeTypes.clear();
+        allTypes.forEach((item) => activeTypes.add(item));
+      } else if (activeTypes.has(type)) {
+        activeTypes.delete(type);
+      } else {
+        activeTypes.add(type);
+      }
+      refreshTranscript();
+    });
+  });
+
+  agentCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const agent = card.dataset.agent;
+      selectedWorker = selectedWorker === agent ? null : agent;
+      agentCards.forEach((item) => item.classList.toggle('selected', item.dataset.agent === selectedWorker));
+      if (selectedWorker) {
+        const label = card.querySelector('b').textContent;
+        const color = getComputedStyle(card).getPropertyValue('--task-color').trim();
+        scopeChip.textContent = `Viewing ${label}`;
+        scopeChip.classList.add('worker');
+        scopeChip.style.setProperty('--scope-color', color);
+      } else {
+        scopeChip.textContent = 'Primary conversation';
+        scopeChip.classList.remove('worker');
+        scopeChip.style.removeProperty('--scope-color');
+      }
+      refreshTranscript();
+    });
+  });
+
+  scopeChip.addEventListener('click', () => {
+    selectedWorker = null;
+    agentCards.forEach((item) => item.classList.remove('selected'));
+    scopeChip.textContent = 'Primary conversation';
+    scopeChip.classList.remove('worker');
+    scopeChip.style.removeProperty('--scope-color');
+    refreshTranscript();
+  });
+
+  document.querySelectorAll('.config-tab').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.config-tab').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach((p) => p.classList.remove('active'));
+      button.classList.add('active');
+      document.getElementById(button.dataset.tab).classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.toggle').forEach((toggle) => {
+    const flip = () => {
+      toggle.classList.toggle('on');
+      toggle.setAttribute('aria-checked', toggle.classList.contains('on') ? 'true' : 'false');
+    };
+    toggle.addEventListener('click', flip);
+    toggle.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); flip(); }
+    });
+  });
+
+  document.querySelectorAll('.task-check').forEach((check) => check.addEventListener('click', () => check.classList.toggle('done')));
+
+  const shellLogs = {
+    dev: ['shell sh-4a1 · Atlas · pid 48122 · managed', `<span class="t-dim">10:25:21</span> <span class="t-tool">process.start</span> shell=sh-4a1 command="npm run dev"
+<span class="t-dim">10:25:22</span> <span class="t-ok">ready</span> local server listening on 127.0.0.1:5173
+<span class="t-dim">10:25:24</span> <span class="t-tool">stdout</span> rebuilding workspace tree
+<span class="t-dim">10:25:29</span> <span class="t-prompt">$</span> cargo test -p agent-harness-ui workspace
+<span class="t-dim">10:25:31</span> <span class="t-ok">ok</span> 42 passed; 0 failed; 2 ignored
+<span class="t-dim">10:25:32</span> process remains attached · lease 00:19:42`],
+    test: ['shell sh-b92 · Delta · pid 48377 · managed', `<span class="t-dim">10:26:02</span> <span class="t-tool">process.start</span> cargo test --workspace
+<span class="t-dim">10:26:05</span> compiling agent-harness-runtime
+<span class="t-dim">10:26:28</span> test runtime::process_tracker ... <span class="t-ok">ok</span>
+<span class="t-dim">10:26:33</span> <span class="t-warn">running</span> integration::event_reconnect ...`],
+    server: ['shell sh-c18 · Sentry · pid 47802 · managed', `<span class="t-dim">10:17:03</span> <span class="t-tool">process.start</span> python -m http.server 8400
+<span class="t-dim">10:17:04</span> serving HTTP on 127.0.0.1 port 8400
+<span class="t-dim">10:24:09</span> <span class="t-warn">waiting</span> no active connections`],
+    lint: ['shell sh-21e · Quill · exited 0', `<span class="t-dim">10:24:36</span> <span class="t-tool">process.start</span> npm run lint
+<span class="t-dim">10:24:54</span> <span class="t-ok">complete</span> 0 errors, 0 warnings
+<span class="t-dim">10:24:55</span> sandbox resources released`]
+  };
+  document.querySelectorAll('.shell-row').forEach((row) => {
+    row.addEventListener('click', () => {
+      document.querySelectorAll('.shell-row').forEach((item) => item.classList.remove('selected'));
+      row.classList.add('selected');
+      const [title, body] = shellLogs[row.dataset.shell];
+      document.getElementById('terminal-context').textContent = title;
+      document.getElementById('terminal-body').innerHTML = body;
+    });
+  });
+
+  const primary = document.getElementById('primary-agent');
+  primary.addEventListener('change', () => {
+    document.querySelectorAll('.primary-message .message-head span').forEach((node) => node.textContent = `Primary agent · ${primary.value}`);
+  });
+  refreshTranscript();
+
+  const skillTrigger = document.getElementById('skill-trigger');
+  const skillPalette = document.getElementById('skill-palette');
+  const composerInput = document.querySelector('.input-panel textarea');
+  if (skillTrigger && skillPalette && composerInput) {
+    skillTrigger.addEventListener('click', () => skillPalette.classList.toggle('open'));
+    skillPalette.querySelectorAll('.skill-option').forEach((option) => {
+      option.addEventListener('click', () => {
+        composerInput.value = option.dataset.command + composerInput.value.replace(/^\/\S+\s*/, '');
+        skillPalette.classList.remove('open');
+        composerInput.focus();
+      });
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') skillPalette.classList.remove('open');
+    });
+  }
+
+})();
+</script></body></html>

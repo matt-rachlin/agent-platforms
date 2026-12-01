@@ -1,0 +1,26 @@
+(
+  version: 1,
+  id: "focus-transcript",
+  root: Split(
+    axis: Horizontal,
+    ratios: [0.76, 0.24],
+    children: [
+      Split(
+        axis: Vertical,
+        ratios: [0.77, 0.06, 0.17],
+        children: [
+          Widget(id: "transcript", instance: "transcript-focus"),
+          Widget(id: "inference-controls", instance: "inference-focus"),
+          Widget(id: "composer", instance: "composer-focus"),
+        ],
+      ),
+      Tabs(active: "tasks-focus", children: [
+        Widget(id: "tasks", instance: "tasks-focus"),
+        Widget(id: "agents-roster", instance: "agents-focus"),
+        Widget(id: "workspace-browser", instance: "workspace-focus"),
+        Widget(id: "config-notebook", instance: "config-focus"),
+      ]),
+    ],
+  ),
+)
+

@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@punty/app-contracts": ["../../packages/app-contracts/src/index.ts"],
+      "@punty/design-tokens": ["../../packages/design-tokens/src/index.ts"],
+      "@punty/platform-browser": ["../../packages/platform-browser/src/index.ts"],
+      "@punty/platform-electron": ["../../packages/platform-electron/src/index.ts"],
+      "@punty/projection-store": ["../../packages/projection-store/src/index.ts"],
+      "@punty/ui-primitives": ["../../packages/ui-primitives/src/index.ts"],
+      "@punty/widget-runtime": ["../../packages/widget-runtime/src/index.ts"],
+      "@punty/workbench-widgets": ["../../packages/widgets/workbench/src/index.ts"]
+    }
+  },
+  "include": ["src", "test"]
+}

@@ -1,0 +1,24 @@
+initialize_if_missing: true
+default_branch: main
+initial_commit: prompt
+main_worktree_owner: integrator
+agent_worktrees:
+  enabled: true
+  root: ${XDG_STATE_HOME}/punty/worktrees/${workspace_id}
+  one_writable_per_agent: true
+  default_ttl_seconds: 86400
+  preserve_unmerged: true
+branch_templates:
+  agent: ah/run/${run_short}/${agent_short}/${task_slug}
+  integration: ah/integration/${run_short}
+  review: ah/review/${run_short}/${reviewer_short}
+remote_policy:
+  automatic_creation: false
+  default_visibility: private
+  credentials_in_sandbox: false
+  push_requires_approval: true
+promotion:
+  exact_commit: true
+  agents_may_merge_main: false
+  required_gate: just promote
+  operator_approval: true

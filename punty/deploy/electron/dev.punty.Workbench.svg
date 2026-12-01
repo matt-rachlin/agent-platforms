@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Punty Workbench</title>
+  <desc id="desc">A layered widget workbench in a plum instrument frame</desc>
+  <rect x="5" y="5" width="118" height="118" rx="18" fill="#0D0E10" stroke="#0B0C0F" stroke-width="10"/>
+  <rect x="10" y="10" width="108" height="108" rx="12" fill="#5B4068" stroke="#745781" stroke-width="4"/>
+  <rect x="20" y="24" width="88" height="18" rx="3" fill="#1C1D20" stroke="#0B0C0F" stroke-width="4"/>
+  <rect x="20" y="50" width="40" height="54" rx="3" fill="#F4F2EF" stroke="#0B0C0F" stroke-width="4"/>
+  <rect x="68" y="50" width="40" height="24" rx="3" fill="#1C1D20" stroke="#0B0C0F" stroke-width="4"/>
+  <rect x="68" y="80" width="40" height="24" rx="3" fill="#1C1D20" stroke="#0B0C0F" stroke-width="4"/>
+  <path d="M30 33H98" fill="none" stroke="#45C5C8" stroke-width="5" stroke-linecap="square"/>
+  <path d="M78 62H98M78 92H98" fill="none" stroke="#45C5C8" stroke-width="5" stroke-linecap="square"/>
+  <circle cx="30" cy="33" r="5" fill="#F5BF39" stroke="#0B0C0F" stroke-width="3"/>
+  <circle cx="40" cy="66" r="7" fill="#D43828" stroke="#0B0C0F" stroke-width="3"/>
+  <circle cx="40" cy="90" r="7" fill="#29A4DF" stroke="#0B0C0F" stroke-width="3"/>
+  <circle cx="72" cy="62" r="5" fill="#52D47C" stroke="#0B0C0F" stroke-width="3"/>
+  <circle cx="72" cy="92" r="5" fill="#FF9D3D" stroke="#0B0C0F" stroke-width="3"/>
+</svg>

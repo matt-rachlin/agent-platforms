@@ -1,0 +1,42 @@
+(
+  version: 1,
+  id: "default-workbench",
+  root: Split(
+    axis: Horizontal,
+    ratios: [0.19, 0.60, 0.21],
+    children: [
+      Split(
+        axis: Vertical,
+        ratios: [0.24, 0.53, 0.16, 0.07],
+        children: [
+          Widget(id: "tasks", instance: "tasks-main"),
+          Tabs(active: "agents", children: [
+            Widget(id: "agents-roster", instance: "agents-main"),
+            Widget(id: "agent-topology", instance: "topology-main"),
+          ]),
+          Widget(id: "usage-meters", instance: "usage-main"),
+          Widget(id: "activity-indicator", instance: "activity-main"),
+        ],
+      ),
+      Split(
+        axis: Vertical,
+        ratios: [0.66, 0.04, 0.12, 0.18],
+        children: [
+          Widget(id: "transcript", instance: "transcript-main"),
+          Widget(id: "inference-controls", instance: "inference-main"),
+          Widget(id: "composer", instance: "composer-main"),
+          Widget(id: "runtime-terminal", instance: "terminal-main"),
+        ],
+      ),
+      Split(
+        axis: Vertical,
+        ratios: [0.30, 0.20, 0.50],
+        children: [
+          Widget(id: "workspace-browser", instance: "workspace-main"),
+          Widget(id: "workspace-conversations", instance: "conversations-main"),
+          Widget(id: "config-notebook", instance: "config-main"),
+        ],
+      ),
+    ],
+  ),
+)

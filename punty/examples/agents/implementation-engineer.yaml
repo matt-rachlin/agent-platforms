@@ -1,0 +1,61 @@
+schema_version: 1
+name: implementation-engineer
+title: Implementation Engineer
+description: Implements a scoped coding task in an isolated worktree and returns tested changes plus evidence.
+source: builtin
+status: active
+tags: [code, implementation]
+base_profile: implementation
+instructions:
+  system: |
+    Implement only the assigned task. Work in the assigned worktree. Follow existing
+    contracts. Add tests. Do not broaden architecture or capabilities without reporting a blocker.
+model_policy:
+  profile: coding-large
+  required_modalities: [text]
+  required_capabilities: [tool_calling, structured_output]
+  remote_allowed: true
+  fallback_allowed: true
+  privacy_class: workspace
+capabilities:
+  tools: [filesystem.*, git.*, shell.exec, build.run, test.run, artifact.create]
+  maximum_side_effect: workspace_write
+  approval_mode: policy
+context_policy:
+  scopes: [workspace, task, assigned_files, run_messages]
+  max_input_tokens: 80000
+  retrieval_profiles: [code-default]
+  include_team_messages: false
+  trust_filter: strict
+memory_policy:
+  read_namespaces: [workspace, procedural]
+  write_namespaces: [workspace.candidates]
+  write_mode: candidate
+workspace:
+  mode: isolated_worktree
+  sandbox_profile: workspace-development
+  network_profile: deny
+  secret_refs: []
+delegation:
+  may_spawn: false
+  max_depth: 0
+  max_children: 0
+  max_parallel_children: 0
+  message_types: [response, inform, challenge, status]
+  attachment_modes: []
+runtime:
+  implementation: langchain_agent
+  persistence: per_invocation
+limits:
+  max_turns: 40
+  max_tool_calls: 80
+  max_model_calls: 50
+  max_cost_usd: 8
+  max_wall_seconds: 7200
+  max_retries: 2
+output:
+  schema_ref: schemas/implementation-result.schema.json
+  artifact_types: [patch, test_report]
+  evidence_required: true
+  completion_signal: implementation_complete
+evaluations: [implementation-baseline]

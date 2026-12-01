@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dev.punty.Desktop</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <name>Punty</name>
+  <summary>Native workbench for multi-agent orchestration</summary>
+  <developer id="dev.punty">
+    <name>Punty Project</name>
+  </developer>
+  <description>
+    <p>
+      Punty is a native operator workbench for an independently running
+      Punty control plane. It presents workspaces, runs, agents, tasks,
+      approvals, runtime output, files, and configuration in one modular desktop.
+    </p>
+    <p>
+      The desktop is a client: orchestration, policy, model routing, schedules,
+      tools, and execution remain authoritative in the Python service.
+    </p>
+  </description>
+  <launchable type="desktop-id">dev.punty.Desktop.desktop</launchable>
+  <provides>
+    <binary>punty-desktop</binary>
+  </provides>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-08-10">
+      <description>
+        <p>Initial native Fedora Wayland vertical slice.</p>
+      </description>
+    </release>
+  </releases>
+</component>

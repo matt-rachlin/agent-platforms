@@ -1,0 +1,29 @@
+name: punty-demo
+services:
+  harness:
+    build:
+      context: ..
+      dockerfile: deploy/containers/Containerfile.api
+    image: localhost/punty-api:0.1.0-demo
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      PUNTY_MODE: demo
+      PUNTY_AUTH_REQUIRED: "true"
+      PUNTY_OPERATOR_TOKEN: ${PUNTY_OPERATOR_TOKEN:?set PUNTY_OPERATOR_TOKEN to at least 32 random characters}
+      PUNTY_PUBLIC_BASE_URL: http://127.0.0.1:8000
+      PUNTY_DEMO_SEED: "true"
+      PUNTY_LOCAL_EXECUTOR_ENABLED: "false"
+      PUNTY_PODMAN_EXECUTOR_ENABLED: "false"
+    volumes:
+      - harness_data:/data:Z
+      - harness_workspaces:/workspaces:Z
+      - harness_artifacts:/artifacts:Z
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    read_only: true
+    tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=128m"]
+    restart: unless-stopped
+volumes:
+  harness_data: {}
+  harness_workspaces: {}
+  harness_artifacts: {}

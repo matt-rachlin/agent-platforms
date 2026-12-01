@@ -1,0 +1,27 @@
+widget_id: workbench.tasks
+version: 1.0.0
+title: Tasks
+category: operations
+icon: task-list
+factory: '@agent-harness/widgets/tasks#create'
+min_size:
+  width: 260
+  height: 140
+preferred_region: left.operations
+required_projections:
+- tasks
+- agents
+commands:
+- task.create
+- task.update
+- task.cancel
+settings_schema:
+  type: object
+state_schema:
+  type: object
+migrations: []
+slots:
+- toolbar
+capabilities:
+- keyboard
+- virtual-list

@@ -1,0 +1,44 @@
+default:
+    @just --list
+
+setup:
+    uv sync
+
+# Run dev server (foreground with auto-reload)
+dev:
+    uv run uvicorn claw.server.app:app --reload --host 0.0.0.0 --port 8100
+
+# Run dev server in background
+start:
+    @mkdir -p data
+    uv run uvicorn claw.server.app:app --host 0.0.0.0 --port 8100 > data/claw.log 2>&1 & echo $! > data/claw.pid
+    @echo "Started (pid $(cat data/claw.pid)), logs at data/claw.log"
+
+# Stop background dev server
+stop:
+    @if [ -f data/claw.pid ]; then kill $(cat data/claw.pid) 2>/dev/null && rm data/claw.pid && echo "Stopped"; else echo "Not running"; fi
+
+test *args:
+    uv run pytest {{ args }}
+
+lint:
+    uv run ruff check .
+    uv run ruff format --check .
+
+fix:
+    uv run ruff check --fix .
+    uv run ruff format .
+
+# Apply schema to host postgres (m database, claw schema)
+db-setup:
+    psql -d m -f sql/01_schema.sql
+    psql -d m -f sql/02_seed.sql
+
+# Drop and recreate claw schema
+db-reset:
+    psql -d m -c "DROP SCHEMA IF EXISTS claw CASCADE;"
+    just db-setup
+
+# Connect to claw schema
+db-shell:
+    psql -d m -c "SET search_path TO claw, public;" -c "\dt"

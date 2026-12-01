@@ -1,0 +1,64 @@
+# Sandbox runtime profile for the single-container RunPod GPU pod (ADR-020).
+#
+# This profile DERIVES from fedora-agent-v1 and is weaker than it. The difference is
+# not a tuning detail: it is written down here, in withdrawn_controls, because the
+# adversarial suite goes green in this environment while silently skipping a control.
+# A profile that cannot say what it dropped is indistinguishable from the baseline,
+# which is exactly the confusion this file exists to prevent.
+id: runpod-nested-v1
+derives_from: fedora-agent-v1
+image: ghcr.io/OWNER/punty-worker   # pinned by repo digest at deploy time; see below
+user: "10001:10001"
+root_filesystem: read_only
+capabilities: []
+no_new_privileges: true
+network:
+  default: deny
+mounts:
+  # ":Z" is still emitted by plan_container, but the host has no SELinux, so it is a
+  # no-op here. Recorded as "unavailable" rather than "Z" so the profile does not
+  # claim a relabel that never happens.
+  workspace: {target: /workspace, access: read_write, selinux: unavailable}
+tmpfs:
+  - {target: /tmp, options: "rw,nosuid,nodev,noexec,size=256m"}
+  - {target: /run, options: "rw,nosuid,nodev,noexec,size=32m"}
+limits:
+  cpu: 2
+  memory_mb: 2048
+  pids: 128
+  disk_mb: 4096
+  timeout_seconds: 300
+
+# Controls this profile does NOT provide, relative to fedora-agent-v1.
+# Each entry names the test that would have attested it, so a green suite run with a
+# non-empty skip list can be reconciled against this file mechanically.
+withdrawn_controls:
+  - id: selinux_mcs_isolation
+    reason: >
+      The pod runs on a Debian/Ubuntu host with no SELinux. The ":Z" option emitted by
+      plan_container is a no-op, so concurrent sandboxes are not separated by an MCS
+      category pair and the workspace carries no container_file_t label. Containment
+      between concurrent sandboxes rests on the mount namespace, dropped capabilities
+      and seccomp alone.
+    unattested_tests:
+      - tests/test_podman_sandbox.py::test_selinux_relabels_the_workspace_and_confines_the_process
+
+# Note the deliberate omission relative to fedora-agent-v1: the "SELinux enforcing and
+# correct volume labels" line is gone. That deletion is the honest statement, and it is
+# a reviewable diff rather than a silent behavioural difference.
+validation_required:
+  - rootless user namespace mapping
+  - cgroup v2 resource enforcement          # verified by reading /sys/fs/cgroup in-container
+  - default-deny egress
+  - cancellation and TTL cleanup
+  - no host socket or privileged mount
+  - sandbox escape adversarial suite
+
+# Preconditions the deployment must satisfy before this profile may be used at all.
+# deploy/runpod/probe-nested-podman.sh answers the first three; a "false" on either of
+# the last two makes the profile unusable rather than merely weaker.
+preconditions:
+  podman_version_min: "4.3"                 # keep-id:uid=,gid= does not parse below this
+  cgroup_v2_limits_enforced: required
+  storage_driver_not_vfs: required          # vfs has no CoW; see ADR-020 Consequence
+  image_pinned_by_repo_digest: required

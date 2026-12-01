@@ -1,0 +1,54 @@
+schema_version: 1
+skill_id: skill_workspace_review
+name: review
+title: Architecture review
+description: Review changed code against architecture, policy, and acceptance criteria.
+version: 1.3.0
+command: review
+aliases: [arch-review]
+namespace: workspace
+scope: workspace
+owner: workspace
+status: enabled
+tags: [review, architecture]
+execution:
+  mode: inline
+instructions:
+  entrypoint: instructions.md
+  modules: [evidence.md]
+capability_policy:
+  required: [workspace.read, git.diff, test.run]
+  maximum_side_effect: read_only
+  allow_network: false
+  readable_paths: ["workspace:**"]
+  approval_class: none
+tool_policy_ref: policy://review-tools
+context_policy_ref: policy://workspace-review-context
+memory_policy_ref: policy://no-durable-write
+hook_bindings: [hook_pre_review_evidence]
+arguments_schema:
+  type: object
+  properties:
+    paths:
+      type: array
+      items: {type: string}
+    focus: {type: string}
+  additionalProperties: false
+result_schema:
+  type: object
+  required: [findings, evidence_refs]
+  properties:
+    findings: {type: array}
+    evidence_refs:
+      type: array
+      items: {type: string}
+limits:
+  max_cost_usd: 2.0
+  max_seconds: 1200
+  max_tool_calls: 30
+compatibility:
+  harness_api: ">=1.0"
+evaluations: [eval://review-contract-v1]
+provenance:
+  source: workspace
+  imported_by: operator

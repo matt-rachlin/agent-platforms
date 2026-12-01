@@ -1,0 +1,34 @@
+set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
+
+format:
+    uv run ruff format .
+    pnpm --dir apps/web format
+
+lint:
+    uv run ruff check .
+    pnpm --dir apps/web lint
+
+typecheck:
+    uv run pyright
+    pnpm --dir apps/web typecheck
+
+test-unit:
+    uv run pytest -m "unit"
+    pnpm --dir apps/web test
+
+test-contract:
+    uv run pytest -m "contract"
+
+test-integration:
+    uv run pytest -m "integration"
+
+test-security:
+    uv run pytest -m "security"
+
+test-e2e:
+    pnpm --dir apps/web playwright test
+
+check: format lint typecheck test-unit test-contract
+
+promote:
+    ./scripts/promote-exact-commit.sh

@@ -1,0 +1,27 @@
+[package]
+name = "desktop_app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+async-trait.workspace = true
+desktop_api = { path = "../desktop_api" }
+desktop_artifacts = { path = "../desktop_artifacts" }
+desktop_components = { path = "../desktop_components" }
+desktop_shell = { path = "../desktop_shell" }
+desktop_state = { path = "../desktop_state" }
+desktop_terminal = { path = "../desktop_terminal" }
+desktop_theme = { path = "../desktop_theme" }
+desktop_widgets = { path = "../desktop_widgets" }
+futures.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile = "=3.25.0"

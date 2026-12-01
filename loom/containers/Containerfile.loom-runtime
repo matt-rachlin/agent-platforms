@@ -1,0 +1,70 @@
+# Loom runtime — the deployable base image for Mode-B pipeline containers
+# (ADR-065 §"Container packaging"; loom-pipeline-mode-design §"Container
+# packaging"). Bundles the pinned loom project + its runtime deps behind the
+# `loom` CLI. Secrets/config (the Postgres DSN, the Valkey URL, the litellm
+# route + key) are NEVER baked — they are injected at run via env/mounts
+# (see containers/README.md and containers/loom.env.example).
+#
+# Build from the repo root so pyproject.toml / uv.lock / src are in context:
+#   podman build -f containers/Containerfile.loom-runtime -t loom-runtime:dev .
+#
+# Digest-pinned 2026-07-10 so a rebuild is reproducible (repin with
+#   podman pull docker.io/library/python:3.12-slim &&
+#   podman image inspect ... --format '{{index .RepoDigests 0}}'
+# and the same for ghcr.io/astral-sh/uv). Matches the lab's digest-pin rule
+# (Containerfile.lab-experiment) while staying standalone.
+
+# --- uv (pinned to the host's 0.10.6) — copied in, not pip-installed --------- #
+FROM ghcr.io/astral-sh/uv@sha256:2f2ccd27bbf953ec7a9e3153a4563705e41c852a5e1912b438fc44d88d6cb52c AS uv
+
+# --- runtime base: Python 3.12 (matches requires-python >=3.12,<3.13) -------- #
+FROM docker.io/library/python@sha256:423ed6ab25b1921a477529254bfeeabf5855151dc2c3141699a1bfc852199fbf
+
+# uv resolves against the committed uv.lock; never fetch a managed interpreter
+# (use the base image's system python3.12), always copy wheels into the venv.
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PYTHON_DOWNLOADS=never \
+    UV_PYTHON=python3.12 \
+    PYTHONUNBUFFERED=1
+
+COPY --from=uv /uv /uvx /usr/local/bin/
+
+WORKDIR /app
+
+# 1. Dependency layer — cached until the lock/manifest changes. `--no-dev`
+#    excludes the ruff/mypy/pytest group; `--frozen` forbids re-resolution
+#    (fails loudly if uv.lock is stale rather than silently drifting).
+#    README.md is referenced by pyproject `readme = "README.md"`.
+COPY pyproject.toml uv.lock README.md ./
+RUN uv sync --frozen --no-dev --no-install-project
+
+# 2. Project layer — install the loom package itself against the locked deps.
+#    `--no-editable` COPIES loom into the venv site-packages (a real wheel
+#    install) instead of an editable ".pth" pointing back at /app/src — so the
+#    deployable image does not depend on the source tree being readable at
+#    runtime by the non-root user, and `src/` can be dropped from the image.
+COPY src ./src
+RUN uv sync --frozen --no-dev --no-editable \
+    && rm -rf /app/src
+
+# The console script `loom` lands in the project venv; put it on PATH.
+ENV PATH="/app/.venv/bin:$PATH"
+
+# Artifacts always land on the mounted /outputs volume (host ~/outputs/loom).
+ENV LOOM_ARTIFACT_ROOT=/outputs
+
+# 3. Non-root runtime user (defense-in-depth; the authz/confirmation gates
+#    inside the worker remain the real gate — ADR-065 §governance). uid 10001
+#    matches the lab's agent-sandbox convention so a `--userns=keep-id:uid=10001`
+#    mapping lines the container user up with the host owner of the bind mount.
+RUN groupadd -g 10001 loom \
+    && useradd -u 10001 -g 10001 -m -s /bin/bash loom \
+    && mkdir -p /outputs \
+    && chown loom:loom /outputs
+USER loom
+
+# Default entrypoint is the CLI itself; the per-pipeline image narrows it to a
+# single `loom pipeline run <name>` headless job (Containerfile.pipeline).
+ENTRYPOINT ["loom"]
+CMD ["--help"]

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://punty.local/schemas/model-policy.schema.json",
+  "title": "Model Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile"
+  ],
+  "properties": {
+    "profile": {
+      "type": "string"
+    },
+    "model_selection": {
+      "description": "Optional exact provider:model route. Null inherits the run model selection.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 3,
+      "maxLength": 300,
+      "pattern": "^[^:\\s]+:.+$",
+      "default": null
+    },
+    "required_modalities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "text",
+          "vision",
+          "audio",
+          "embedding",
+          "reranking",
+          "image_generation"
+        ]
+      }
+    },
+    "required_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "provider_allow": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "provider_deny": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "local_only": {
+      "type": "boolean",
+      "default": false
+    },
+    "remote_allowed": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_cost_usd_per_call": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "max_latency_ms": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "min_context_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "fallback_allowed": {
+      "type": "boolean",
+      "default": true
+    },
+    "structured_output_required": {
+      "type": "boolean",
+      "default": false
+    },
+    "privacy_class": {
+      "type": "string",
+      "enum": [
+        "public",
+        "workspace",
+        "sensitive",
+        "restricted"
+      ],
+      "default": "workspace"
+    }
+  }
+}

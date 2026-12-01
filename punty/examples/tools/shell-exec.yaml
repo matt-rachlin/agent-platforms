@@ -1,0 +1,43 @@
+schema_version: 1
+name: shell.exec
+version: 1.0.0
+title: Execute command
+description: Execute an argument-vector command in an isolated sandbox. Demo uses a restricted local backend.
+source: native
+input_schema:
+  type: object
+  required: [argv]
+  additionalProperties: false
+  properties:
+    argv:
+      type: array
+      minItems: 1
+      items: {type: string}
+    cwd: {type: string}
+    env:
+      type: object
+      additionalProperties: {type: string}
+output_schema: {type: "null"}
+execution_backend: sandbox
+side_effect: workspace_write
+idempotency: unknown
+retry_safe: false
+timeout_seconds: 30
+resource_profile:
+  cpu: 2
+  memory_mb: 2048
+  pids: 128
+filesystem_scope:
+  read: ["workspace:**"]
+  write: ["workspace:**"]
+network_scope:
+  profile: deny
+secret_dependencies: []
+trust: untrusted
+enabled: true
+consent_projection:
+  target_type: command
+  selector_paths: [argv.0]
+  fingerprint_paths: [argv]
+  target_label: Command executable
+  review_summary: Review the exact executable and command fingerprint before authorizing one sandboxed workspace write.

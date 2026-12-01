@@ -1,0 +1,23 @@
+default:
+    @just --list
+
+setup:
+    pnpm install
+
+# Frontend only (browser at localhost:1420)
+dev:
+    pnpm vite
+
+# Frontend + Electron window
+dev-electron:
+    pnpm dev:electron
+
+# Build production
+build:
+    pnpm build:electron
+
+lint:
+    pnpm biome check .
+
+fix:
+    pnpm biome check --fix .

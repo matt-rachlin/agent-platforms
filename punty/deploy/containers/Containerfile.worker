@@ -1,0 +1,26 @@
+FROM fedora:43
+RUN dnf -y install \
+    bash coreutils findutils git python3 python3-pip python3-pytest \
+    nodejs npm make gcc gcc-c++ rust cargo jq ripgrep \
+    ffmpeg-free tesseract tesseract-langpack-eng \
+    && dnf clean all
+RUN useradd --create-home --uid 10001 agent
+# The notebook adapter deliberately needs only its stdlib runner, not the API's
+# dependency graph. Copy the reviewed package module verbatim so builds cannot drift by
+# resolving PyPI dependencies, then prove the module is importable in the image.
+COPY src/punty/__init__.py /opt/punty/punty/__init__.py
+COPY src/punty/tools/__init__.py /opt/punty/punty/tools/__init__.py
+COPY src/punty/tools/notebook_runner.py /opt/punty/punty/tools/notebook_runner.py
+COPY src/punty/tools/media_runner.py /opt/punty/punty/tools/media_runner.py
+COPY src/punty/hooks/sandbox_runner.py /opt/punty-runner/hook_runner.py
+ENV PYTHONPATH=/opt/punty
+RUN python3 -c "import punty.tools.notebook_runner as notebook; import punty.tools.media_runner as media; assert notebook.MAX_CELLS == 1000; assert media.MAX_STREAMS == 64" \
+    && python3 -I -S /opt/punty-runner/hook_runner.py --self-test \
+    && ffmpeg -version \
+    && ffprobe -version \
+    && tesseract --version \
+    && tesseract --list-langs | grep -Fx eng
+USER agent
+WORKDIR /workspace
+ENV HOME=/home/agent LANG=C.UTF-8
+CMD ["bash","-lc","echo 'Punty worker image ready'; sleep infinity"]

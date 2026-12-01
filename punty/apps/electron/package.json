@@ -1,0 +1,35 @@
+{
+  "name": "@punty/electron",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tsc -p tsconfig.json --pretty false",
+    "dev": "npm run build --silent && electron .",
+    "start": "electron .",
+    "test": "node --experimental-strip-types --test test/security.test.ts test/composition.test.ts test/data-plane-auth.test.ts test/live-data.test.ts test/live-workbench-data.test.ts",
+    "test:live-auth": "npm run build --silent && node --experimental-strip-types --test test/live-auth-smoke.test.ts"
+  },
+  "dependencies": {
+    "@punty/app-contracts": "*",
+    "@punty/design-tokens": "*",
+    "@punty/platform-browser": "*",
+    "@punty/platform-electron": "*",
+    "@punty/projection-store": "*",
+    "@punty/ui-primitives": "*",
+    "@punty/widget-runtime": "*",
+    "@punty/workbench-widgets": "*",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "electron": "43.3.0",
+    "vite": "8.1.5",
+    "typescript": "5.8.3"
+  }
+}

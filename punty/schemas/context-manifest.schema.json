@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://punty.local/schemas/context-manifest.schema.json",
+  "title": "Context Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "context_manifest_id",
+    "model_request_id",
+    "workspace_id",
+    "run_id",
+    "agent_instance_id",
+    "sources",
+    "token_allocation",
+    "content_hash"
+  ],
+  "properties": {
+    "context_manifest_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "model_request_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "workspace_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "turn_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "agent_instance_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_type",
+          "source_id",
+          "trust",
+          "content_hash"
+        ],
+        "properties": {
+          "source_type": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "trust": {
+            "type": "string"
+          },
+          "instruction_authority": {
+            "type": "string"
+          },
+          "transformations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "content_hash": {
+            "type": "string"
+          },
+          "token_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "token_allocation": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "redactions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "content_hash": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

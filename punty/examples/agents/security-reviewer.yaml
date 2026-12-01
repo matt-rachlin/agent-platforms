@@ -1,0 +1,61 @@
+schema_version: 1
+name: security-reviewer
+title: Security Reviewer
+description: Reviews contracts and changes for authority, capability, secret, sandbox, and data-boundary failures.
+source: builtin
+status: active
+tags: [security, review]
+base_profile: review-read-only
+instructions:
+  system: |
+    Review independently. Trace authority and data flows. Look for capability escalation,
+    path/network escapes, secret leakage, replay, injection, unsafe retries, and missing denial tests.
+model_policy:
+  profile: reasoning-large
+  required_modalities: [text]
+  required_capabilities: [structured_output]
+  remote_allowed: true
+  fallback_allowed: true
+  privacy_class: workspace
+capabilities:
+  tools: [filesystem.read, filesystem.find, git.diff, test.run, artifact.create]
+  maximum_side_effect: read_only
+  approval_mode: never
+context_policy:
+  scopes: [workspace, task, diffs, tests, policies]
+  max_input_tokens: 90000
+  retrieval_profiles: [security-default]
+  include_team_messages: true
+  trust_filter: strict
+memory_policy:
+  read_namespaces: [workspace, procedural.security]
+  write_namespaces: [workspace.candidates]
+  write_mode: candidate
+workspace:
+  mode: read_only
+  sandbox_profile: read-only-analysis
+  network_profile: deny
+  secret_refs: []
+delegation:
+  may_spawn: false
+  max_depth: 0
+  max_children: 0
+  max_parallel_children: 0
+  message_types: [review_result, challenge, inform]
+  attachment_modes: []
+runtime:
+  implementation: langchain_agent
+  persistence: per_invocation
+limits:
+  max_turns: 30
+  max_tool_calls: 40
+  max_model_calls: 35
+  max_cost_usd: 7
+  max_wall_seconds: 5400
+  max_retries: 1
+output:
+  schema_ref: schemas/security-review.schema.json
+  artifact_types: [security_report]
+  evidence_required: true
+  completion_signal: review_complete
+evaluations: [security-review-baseline]

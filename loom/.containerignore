@@ -1,0 +1,15 @@
+# Keep the image build context small + reproducible. Only pyproject.toml,
+# uv.lock, README.md, and src/ are needed to `uv sync --frozen` the runtime.
+.venv/
+.git/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.env
+tests/
+outputs/

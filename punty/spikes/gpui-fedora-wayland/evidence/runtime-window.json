@@ -1,0 +1,13 @@
+{
+  "observedDate": "2026-08-10",
+  "compositor": "Hyprland",
+  "mapped": true,
+  "visible": true,
+  "acceptsInput": true,
+  "position": [498, 40],
+  "size": [724, 1388],
+  "class": "dev.agentharness.DesktopSpike",
+  "title": "Agent Harness · GPUI Fedora/Wayland spike",
+  "xwayland": false,
+  "requestedWindowSize": [780, 460]
+}

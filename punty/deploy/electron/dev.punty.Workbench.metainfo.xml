@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dev.punty.Workbench</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <name>Punty Workbench</name>
+  <summary>Electron workbench for multi-agent orchestration</summary>
+  <developer id="dev.punty">
+    <name>Punty Project</name>
+  </developer>
+  <description>
+    <p>
+      Punty Workbench is a thin Electron host for the shared Punty
+      renderer runtime. It presents workspaces, runs, agents, tasks, approvals,
+      widgets, files, and configuration against an independently running control
+      plane.
+    </p>
+    <p>
+      The host starts no backend, exposes no filesystem, Git, shell, process, or
+      credential API to the renderer, and holds the operator credential in the main
+      process only. Orchestration, policy, model routing, schedules, tools, and
+      execution remain authoritative in the Python service.
+    </p>
+  </description>
+  <launchable type="desktop-id">dev.punty.Workbench.desktop</launchable>
+  <provides>
+    <binary>punty-workbench</binary>
+  </provides>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-08-11">
+      <description>
+        <p>Initial packaged Electron workbench host.</p>
+      </description>
+    </release>
+  </releases>
+</component>

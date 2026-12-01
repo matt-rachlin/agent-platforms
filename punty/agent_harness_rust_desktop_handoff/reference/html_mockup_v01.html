@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agent Harness — Rust Desktop UI Mockup</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --page:#0d0e10;
+  --frame:#5b4068;
+  --frame-hi:#745781;
+  --frame-low:#2a2030;
+  --panel:#1c1d20;
+  --panel-2:#24262a;
+  --panel-3:#2d3035;
+  --surface:#ada5b4;
+  --surface-2:#c5becb;
+  --paper:#f4f2ef;
+  --ink:#121316;
+  --light:#f3f1ec;
+  --muted:#a6a2aa;
+  --line:#0b0c0f;
+  --line-soft:#474950;
+  --yellow:#f5bf39;
+  --blue:#29a4df;
+  --red:#d43828;
+  --green:#52d47c;
+  --orange:#ff9d3d;
+  --violet:#9a69bc;
+  --cyan:#45c5c8;
+  --shadow:rgba(0,0,0,.35);
+  --display:"Barlow Condensed",sans-serif;
+  --body:"Inter",sans-serif;
+  --mono:"Azeret Mono",monospace;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:var(--page);overflow:hidden}
+body{font-family:var(--body);color:var(--light)}
+button,input,select,textarea{font:inherit}
+button,select{cursor:default}
+svg{display:block}
+
+.app{
+  width:calc(100vw - 22px);
+  height:calc(100vh - 22px);
+  min-width:1380px;
+  min-height:800px;
+  margin:11px;
+  padding:10px;
+  background:var(--frame);
+  border:3px solid var(--line);
+  box-shadow:
+    inset 0 0 0 3px var(--frame-hi),
+    inset 0 0 0 7px var(--frame-low),
+    0 18px 50px var(--shadow);
+  display:grid;
+  grid-template-columns:300px minmax(700px,1fr) 330px;
+  gap:10px;
+}
+
+.column{
+  min-width:0;
+  min-height:0;
+  display:grid;
+  gap:9px;
+}
+
+.left-col{grid-template-rows:210px minmax(0,1fr) 118px 46px}
+.center-col{grid-template-rows:minmax(0,1fr) 42px 108px 160px}
+.right-col{grid-template-rows:282px 176px minmax(0,1fr)}
+
+.panel{
+  min-width:0;
+  min-height:0;
+  border:3px solid var(--line);
+  background:var(--panel);
+  box-shadow:inset 0 0 0 1px #34363b;
+  overflow:hidden;
+}
+
+.panel-title{
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 12px;
+  border-bottom:2px solid var(--line);
+  background:#242529;
+  font:700 16px var(--display);
+  letter-spacing:.045em;
+  text-transform:uppercase;
+}
+
+.panel-title .sub{
+  font:500 9px var(--mono);
+  color:var(--muted);
+  letter-spacing:.02em;
+  text-transform:none;
+}
+
+.mini-button{
+  height:23px;
+  padding:0 8px;
+  border:2px solid var(--line);
+  background:var(--yellow);
+  color:var(--ink);
+  font:700 10px var(--mono);
+  text-transform:uppercase;
+}
+.mini-button.blue{background:var(--blue)}
+.mini-button.red{background:var(--red);color:white}
+.mini-button.dark{background:#34363b;color:white;border-color:#0d0e10}
+
+/* TASKS */
+.task-list{
+  height:calc(100% - 34px);
+  padding:9px;
+  overflow:auto;
+}
+.task{
+  display:grid;
+  grid-template-columns:18px 9px minmax(0,1fr) auto;
+  gap:8px;
+  align-items:start;
+  padding:8px 7px;
+  margin-bottom:6px;
+  border:1px solid transparent;
+  background:#202125;
+}
+.task:hover{border-color:#3d3f45}
+.task-check{
+  width:15px;height:15px;border:2px solid #b9b7bb;background:#16171a;margin-top:1px
+}
+.task-check.done{background:var(--green);border-color:var(--green);position:relative}
+.task-check.done:after{content:"✓";position:absolute;left:1px;top:-4px;color:#0b0c0d;font:700 12px var(--mono)}
+.task-color{width:8px;height:8px;border-radius:50%;margin-top:4px}
+.task-main b{display:block;font:600 11px/1.3 var(--body)}
+.task-main span{display:block;margin-top:3px;color:var(--muted);font:500 8px/1.35 var(--mono)}
+.task-state{font:700 8px var(--mono);text-transform:uppercase;color:var(--yellow)}
+.task-state.done{color:var(--green)}
+.task-state.blocked{color:var(--red)}
+
+/* AGENTS */
+.agents-panel{
+  display:grid;
+  grid-template-rows:34px 74px minmax(0,1fr);
+}
+.agent-chips{
+  padding:9px 10px 4px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px 8px;
+}
+.agent-chip{
+  height:24px;
+  display:grid;
+  grid-template-columns:10px 1fr auto;
+  gap:6px;
+  align-items:center;
+  padding:0 8px;
+  border:2px solid var(--line);
+  color:#111;
+  font:700 9px var(--mono);
+}
+.agent-chip .pulse{
+  width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.15)
+}
+.agent-chip small{font:600 7px var(--mono);opacity:.72}
+.agent-graph{
+  position:relative;
+  margin:6px 10px 10px;
+  border-top:1px solid #36383e;
+  background:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:22px 22px;
+  min-height:0;
+}
+.agent-graph svg{width:100%;height:100%}
+.graph-line{stroke:#dad7dc;stroke-width:5;stroke-linecap:round}
+.graph-line.active{stroke:var(--yellow)}
+.graph-node{stroke:#111;stroke-width:3}
+.graph-node-ring{fill:none;stroke:rgba(255,255,255,.25);stroke-width:2}
+.graph-label{font:600 8px var(--mono);fill:#eee;text-anchor:middle}
+
+/* METERS */
+.meter-panel{
+  padding:7px 9px;
+  display:grid;
+  grid-template-rows:repeat(3,1fr);
+  gap:5px;
+}
+.meter-row{
+  display:grid;
+  grid-template-columns:110px minmax(0,1fr) 37px;
+  gap:7px;
+  align-items:center;
+}
+.meter-row b{font:700 9px var(--mono);text-transform:uppercase}
+.meter-track{
+  height:16px;border:2px solid var(--line);background:#55575c;padding:1px
+}
+.meter-fill{height:100%;background:var(--red)}
+.meter-fill.green{background:var(--green)}
+.meter-fill.yellow{background:var(--yellow)}
+.meter-row span{font:600 8px var(--mono);text-align:right;color:#d4d1d7}
+
+/* STATUS */
+.activity{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  font:600 21px var(--display);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.activity-dot{
+  width:10px;height:10px;border-radius:50%;background:var(--red);
+  box-shadow:0 0 0 4px rgba(212,56,40,.15);
+  animation:pulse 1.25s infinite ease-in-out
+}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(.82)}50%{opacity:1;transform:scale(1.05)}}
+
+/* CHAT */
+.chat-panel{
+  display:grid;
+  grid-template-rows:34px minmax(0,1fr);
+  background:var(--surface);
+}
+.chat-window{
+  min-height:0;
+  padding:9px;
+  overflow:auto;
+  background:#a9a2b0;
+}
+.message{
+  margin-bottom:9px;
+  border:3px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  box-shadow:0 2px 0 rgba(0,0,0,.22);
+}
+.message-head{
+  min-height:27px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:4px 9px;
+  border-bottom:2px solid var(--line);
+  color:#08090a;
+  font:700 10px var(--mono);
+}
+.message.user .message-head{background:var(--blue)}
+.message.agent .message-head{background:var(--red)}
+.message.system .message-head{background:var(--yellow)}
+.message.tool .message-head{background:#69727c;color:#fff}
+.message-body{
+  padding:12px 14px;
+  font:400 12px/1.55 var(--body);
+}
+.message-body p{margin:0 0 8px}
+.message-body p:last-child{margin-bottom:0}
+.message-meta{
+  display:flex;gap:6px;flex-wrap:wrap;margin-top:9px
+}
+.message-tag{
+  padding:3px 6px;border:1px solid #c2bec1;background:#ece8e5;
+  font:600 8px var(--mono)
+}
+.rich-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px
+}
+.media-card{
+  border:2px solid #17181a;background:#e9e6e2;padding:8px
+}
+.media-card h4{margin:0 0 7px;font:700 10px var(--mono);text-transform:uppercase}
+.media-visual{
+  height:105px;border:1px solid #8f8c90;background:
+    radial-gradient(circle at 26% 30%,#f5bf39 0 6px,transparent 7px),
+    radial-gradient(circle at 60% 52%,#29a4df 0 9px,transparent 10px),
+    linear-gradient(135deg,#34363b 0 35%,#694f76 35% 67%,#d43828 67%);
+}
+.artifact-card{
+  border:2px solid #17181a;background:#fff;padding:6px
+}
+.artifact-card .artifact-title{
+  display:flex;justify-content:space-between;padding:3px 4px 7px;
+  font:700 9px var(--mono)
+}
+.artifact-card iframe{
+  width:100%;height:118px;border:1px solid #999;background:white
+}
+
+/* SETTINGS BAR */
+.model-bar{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:5px;
+  padding:4px;
+  border:3px solid var(--line);
+  background:#292a2e;
+}
+.control-select{
+  display:grid;grid-template-columns:auto 1fr;align-items:center;min-width:0
+}
+.control-select label{
+  height:28px;display:flex;align-items:center;padding:0 8px;
+  background:#b7b4b9;color:#111;border:2px solid #111;border-right:0;
+  font:700 9px var(--mono);text-transform:uppercase
+}
+.control-select select{
+  min-width:0;height:28px;border:2px solid #111;background:var(--yellow);
+  color:#111;padding:0 23px 0 7px;font:700 9px var(--mono)
+}
+
+/* INPUT */
+.input-panel{
+  border:3px solid var(--line);
+  background:var(--paper);
+  display:grid;
+  grid-template-rows:minmax(0,1fr) 30px;
+}
+.input-panel textarea{
+  min-height:0;resize:none;border:0;outline:0;padding:12px 13px;
+  background:var(--paper);color:#151619;font:500 13px/1.5 var(--mono)
+}
+.input-tools{
+  border-top:2px solid var(--line);
+  display:flex;align-items:center;gap:5px;padding:3px 5px;background:#d8d4d0
+}
+.input-tools button{
+  height:22px;border:1px solid #111;background:#b7b4b9;
+  font:700 8px var(--mono);text-transform:uppercase
+}
+.input-tools .send{margin-left:auto;background:var(--red);color:white}
+
+/* TERMINAL */
+.terminal{
+  border:3px solid var(--line);
+  background:#18191b;
+  display:grid;
+  grid-template-rows:27px minmax(0,1fr)
+}
+.terminal-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 8px;border-bottom:1px solid #3a3c40;
+  font:600 9px var(--mono);color:#d8d5da
+}
+.term-tabs{display:flex;height:100%}
+.term-tab{
+  display:flex;align-items:center;padding:0 9px;border-right:1px solid #3a3c40;
+  color:#9d999f
+}
+.term-tab.active{color:white;border-top:2px solid var(--yellow);background:#202125}
+.terminal-body{
+  overflow:auto;padding:9px 11px;color:#e7e5e8;
+  font:500 10px/1.55 var(--mono);white-space:pre-wrap
+}
+.t-prompt{color:var(--yellow)}
+.t-tool{color:var(--blue)}
+.t-ok{color:var(--green)}
+.t-dim{color:#89868d}
+
+/* WORKSPACE */
+.workspace-panel{
+  display:grid;
+  grid-template-rows:36px minmax(0,1fr) 61px;
+}
+.workspace-head{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 31px 53px;
+  gap:5px;
+  align-items:center;
+  padding:4px 6px;
+  background:#2a2b2f;border-bottom:2px solid #111
+}
+.workspace-head select{
+  min-width:0;height:26px;border:2px solid #111;background:#d3d0d3;
+  color:#111;padding:0 7px;font:700 10px var(--mono)
+}
+.workspace-head button{
+  height:26px;border:2px solid #111;font:700 9px var(--mono)
+}
+.workspace-head .add{background:var(--yellow)}
+.workspace-head .load{background:var(--blue)}
+.file-explorer{
+  min-height:0;
+  display:grid;
+  grid-template-rows:30px minmax(0,1fr);
+  background:#202125
+}
+.file-toolbar{
+  display:flex;align-items:center;gap:5px;padding:4px 6px;
+  border-bottom:1px solid #393b40
+}
+.file-toolbar input{
+  min-width:0;flex:1;height:21px;border:1px solid #53565c;background:#151619;
+  color:#ddd;padding:0 7px;font:500 8px var(--mono)
+}
+.file-toolbar button{
+  width:23px;height:21px;border:1px solid #53565c;background:#2e3035;color:#ddd;
+  font:700 10px var(--mono)
+}
+.file-tree{
+  min-height:0;overflow:auto;padding:6px 6px 8px;font:500 9px/1.55 var(--mono)
+}
+.tree-row{
+  height:22px;display:flex;align-items:center;gap:6px;padding:0 5px;color:#dad7dc;
+  border:1px solid transparent
+}
+.tree-row:hover{background:#2b2d31}
+.tree-row.selected{background:#46364f;border-color:#765481}
+.tree-row .twisty{width:10px;color:#8c8990}
+.tree-row svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6}
+.tree-row.folder{color:var(--yellow)}
+.tree-row .git{margin-left:auto;font:700 8px var(--mono)}
+.git.m{color:var(--orange)}
+.git.a{color:var(--green)}
+.git.u{color:var(--red)}
+.depth-1{padding-left:17px}.depth-2{padding-left:31px}.depth-3{padding-left:45px}
+.git-status{
+  border-top:2px solid #111;background:#292a2e;padding:7px 8px;
+  display:grid;grid-template-columns:1fr auto;gap:5px;
+  font:500 8px/1.4 var(--mono)
+}
+.git-status b{font-weight:700;color:var(--yellow)}
+.git-status span{color:#bbb7bd}
+.git-counts{display:flex;gap:5px;align-items:start}
+.git-counts i{font-style:normal;padding:2px 5px;border:1px solid #4e5055}
+.git-counts .dirty{color:var(--orange)}
+
+/* CONVERSATIONS */
+.conversation-panel{display:grid;grid-template-rows:34px minmax(0,1fr)}
+.conversation-list{overflow:auto;padding:7px}
+.convo{
+  margin-bottom:6px;border:1px solid #4b4d52;background:#242529;padding:8px
+}
+.convo.active{border:2px solid var(--yellow);padding:7px}
+.convo-head{display:flex;justify-content:space-between;gap:8px}
+.convo b{font:700 10px var(--mono)}
+.convo time{font:500 7px var(--mono);color:#9d99a0}
+.convo p{margin:5px 0 0;color:#c4c0c6;font:400 9px/1.4 var(--body)}
+.convo-meta{display:flex;gap:5px;margin-top:6px}
+.convo-meta span{padding:2px 4px;border:1px solid #47494e;font:600 7px var(--mono);color:#aaa6ad}
+
+/* CONFIG TABS */
+.config-panel{display:grid;grid-template-rows:32px minmax(0,1fr);background:var(--surface)}
+.config-tabs{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  border-bottom:3px solid #111;background:#222327
+}
+.config-tab{
+  border:0;border-right:2px solid #111;background:#66646a;color:#eee;
+  font:700 9px var(--mono);text-transform:uppercase
+}
+.config-tab.active{background:var(--yellow);color:#111}
+.config-content{min-height:0;overflow:hidden;color:#111}
+.tab-pane{display:none;height:100%;overflow:auto;padding:8px;background:#aca5b1}
+.tab-pane.active{display:block}
+.tab-toolbar{
+  display:flex;gap:5px;margin-bottom:7px
+}
+.tab-toolbar input,.tab-toolbar select{
+  min-width:0;flex:1;height:24px;border:2px solid #111;background:#efedeb;padding:0 7px;
+  font:600 8px var(--mono)
+}
+.tab-toolbar button{height:24px;border:2px solid #111;background:var(--yellow);font:700 8px var(--mono)}
+.config-item{
+  display:grid;grid-template-columns:28px minmax(0,1fr) auto;
+  gap:8px;align-items:center;padding:7px;margin-bottom:5px;
+  border:2px solid #111;background:#e6e3e1
+}
+.config-icon{
+  width:28px;height:28px;border:2px solid #111;background:#292a2e;color:white;
+  display:grid;place-items:center;font:700 9px var(--mono)
+}
+.config-item b{display:block;font:700 9px var(--mono)}
+.config-item span{display:block;margin-top:2px;color:#5c5a5e;font:500 7.5px/1.35 var(--mono)}
+.toggle{
+  width:36px;height:18px;border:2px solid #111;background:#777;position:relative
+}
+.toggle:after{
+  content:"";position:absolute;width:12px;height:12px;left:2px;top:1px;background:#ddd;border:1px solid #111
+}
+.toggle.on{background:var(--green)}
+.toggle.on:after{left:18px}
+.config-section-title{
+  margin:10px 0 5px;font:700 10px var(--display);text-transform:uppercase;color:#2b202f
+}
+.schedule-grid{display:grid;grid-template-columns:1fr auto;gap:6px}
+.schedule-card{
+  border:2px solid #111;background:#e5e2df;padding:8px;margin-bottom:6px
+}
+.schedule-card b{font:700 9px var(--mono)}
+.schedule-card p{margin:4px 0 0;font:500 8px/1.35 var(--mono);color:#555}
+.schedule-actions{display:flex;gap:3px;margin-top:7px}
+.schedule-actions button{border:1px solid #111;background:#bbb7bd;font:700 7px var(--mono)}
+.form-grid{display:grid;grid-template-columns:105px 1fr;gap:6px;align-items:center}
+.form-grid label{font:700 8px var(--mono)}
+.form-grid input,.form-grid select{
+  min-width:0;height:24px;border:2px solid #111;background:#eee;padding:0 6px;font:500 8px var(--mono)
+}
+
+/* scrollbars */
+*{scrollbar-width:thin;scrollbar-color:#79777d #202125}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:#202125}
+::-webkit-scrollbar-thumb{background:#79777d;border:2px solid #202125}
+
+@media(max-width:1500px){
+  .app{grid-template-columns:275px minmax(650px,1fr) 310px}
+}
+</style>
+</head>
+<body>
+<main class="app">
+
+  <!-- LEFT -->
+  <section class="column left-col">
+    <div class="panel">
+      <div class="panel-title">
+        <span>Task List</span>
+        <button class="mini-button">+ Task</button>
+      </div>
+      <div class="task-list">
+        <div class="task">
+          <i class="task-check done"></i><i class="task-color" style="background:var(--green)"></i>
+          <div class="task-main"><b>Map workspace architecture</b><span>agent-1 · completed 10:14</span></div>
+          <span class="task-state done">done</span>
+        </div>
+        <div class="task">
+          <i class="task-check"></i><i class="task-color" style="background:var(--green)"></i>
+          <div class="task-main"><b>Implement agent registry</b><span>agent-2 · src/agents</span></div>
+          <span class="task-state">running</span>
+        </div>
+        <div class="task">
+          <i class="task-check"></i><i class="task-color" style="background:var(--orange)"></i>
+          <div class="task-main"><b>Review sandbox permissions</b><span>agent-3 · waiting on files</span></div>
+          <span class="task-state">queued</span>
+        </div>
+        <div class="task">
+          <i class="task-check"></i><i class="task-color" style="background:var(--red)"></i>
+          <div class="task-main"><b>Run integration test suite</b><span>agent-4 · blocked by build</span></div>
+          <span class="task-state blocked">blocked</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel agents-panel">
+      <div class="panel-title">
+        <span>Live Agents</span>
+        <span class="sub">5 running · 1 waiting</span>
+      </div>
+      <div class="agent-chips">
+        <div class="agent-chip" style="background:var(--green)"><i class="pulse"></i><span>AGENT-1</span><small>DONE</small></div>
+        <div class="agent-chip" style="background:var(--red);color:white"><i class="pulse"></i><span>AGENT-4</span><small>BLOCK</small></div>
+        <div class="agent-chip" style="background:var(--green)"><i class="pulse"></i><span>AGENT-2</span><small>RUN</small></div>
+        <div class="agent-chip" style="background:var(--red);color:white"><i class="pulse"></i><span>AGENT-5</span><small>RUN</small></div>
+        <div class="agent-chip" style="background:var(--orange)"><i class="pulse"></i><span>AGENT-3</span><small>QUEUE</small></div>
+        <div class="agent-chip" style="background:var(--cyan)"><i class="pulse"></i><span>ROOT</span><small>PLAN</small></div>
+      </div>
+      <div class="agent-graph">
+        <svg viewBox="0 0 270 250" preserveAspectRatio="xMidYMid meet" aria-label="Live multi-agent topology">
+          <line class="graph-line active" x1="135" y1="38" x2="78" y2="104"/>
+          <line class="graph-line" x1="135" y1="38" x2="160" y2="104"/>
+          <line class="graph-line" x1="78" y1="104" x2="45" y2="185"/>
+          <line class="graph-line active" x1="160" y1="104" x2="120" y2="185"/>
+          <line class="graph-line" x1="160" y1="104" x2="205" y2="185"/>
+          <line class="graph-line" x1="205" y1="185" x2="235" y2="223"/>
+          <circle class="graph-node-ring" cx="135" cy="38" r="20"/>
+          <circle class="graph-node" cx="135" cy="38" r="15" fill="#45c5c8"/>
+          <circle class="graph-node" cx="78" cy="104" r="15" fill="#ff9d3d"/>
+          <circle class="graph-node" cx="160" cy="104" r="15" fill="#52d47c"/>
+          <circle class="graph-node" cx="45" cy="185" r="15" fill="#52d47c"/>
+          <circle class="graph-node" cx="120" cy="185" r="15" fill="#d43828"/>
+          <circle class="graph-node" cx="205" cy="185" r="15" fill="#d43828"/>
+          <circle class="graph-node" cx="235" cy="223" r="12" fill="#9a69bc"/>
+          <text class="graph-label" x="135" y="66">ROOT</text>
+          <text class="graph-label" x="78" y="131">REVIEW</text>
+          <text class="graph-label" x="160" y="131">BUILD</text>
+          <text class="graph-label" x="45" y="213">A1</text>
+          <text class="graph-label" x="120" y="213">A4</text>
+          <text class="graph-label" x="205" y="213">A5</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="panel meter-panel">
+      <div class="meter-row"><b>5-hour window</b><div class="meter-track"><div class="meter-fill" style="width:68%"></div></div><span>68%</span></div>
+      <div class="meter-row"><b>Weekly window</b><div class="meter-track"><div class="meter-fill yellow" style="width:83%"></div></div><span>83%</span></div>
+      <div class="meter-row"><b>Context</b><div class="meter-track"><div class="meter-fill green" style="width:42%"></div></div><span>54k</span></div>
+    </div>
+
+    <div class="panel activity"><span>Thinking…</span><i class="activity-dot"></i></div>
+  </section>
+
+  <!-- CENTER -->
+  <section class="column center-col">
+    <div class="panel chat-panel">
+      <div class="panel-title"><span>Conversation</span><span class="sub">run-42 · main thread · canonical transcript</span></div>
+      <div class="chat-window">
+        <article class="message user">
+          <header class="message-head"><span>USER</span><time>10:22:31 · 08/10/2026</time></header>
+          <div class="message-body">
+            <p>Build the workspace browser first, then have a second agent review the Git and path-safety behavior. Keep the implementation isolated from the control-plane state.</p>
+            <div class="message-meta"><span class="message-tag">@root</span><span class="message-tag">mode: execute</span><span class="message-tag">2 attachments</span></div>
+          </div>
+        </article>
+
+        <article class="message agent">
+          <header class="message-head"><span>ROOT / ORCHESTRATOR</span><time>10:22:39 · 08/10/2026</time></header>
+          <div class="message-body">
+            <p>I split the work into implementation and review. <b>agent-2</b> owns the file-tree component and workspace API; <b>agent-3</b> owns the path and Git safety review.</p>
+            <p>The shared project remains read-only to the reviewer. The builder has a per-agent worktree and no network access.</p>
+          </div>
+        </article>
+
+        <article class="message system">
+          <header class="message-head"><span>SYSTEM EVENT</span><time>10:22:42 · team created</time></header>
+          <div class="message-body">
+            <p><b>Dynamic team instantiated:</b> root → agent-2 (implementation), agent-3 (security review), agent-5 (integration).</p>
+            <div class="message-meta"><span class="message-tag">team-18</span><span class="message-tag">3 children</span><span class="message-tag">budget $4.00</span></div>
+          </div>
+        </article>
+
+        <article class="message agent">
+          <header class="message-head"><span>AGENT-2 / INTERFACE ENGINEER</span><time>10:25:18 · 08/10/2026</time></header>
+          <div class="message-body">
+            <p>The embedded explorer now supports nested folders, selected-file state, Git decorations, branch metadata, and a workspace-scoped search box.</p>
+            <div class="rich-grid">
+              <div class="media-card">
+                <h4>Rich media attachment</h4>
+                <div class="media-visual"></div>
+              </div>
+              <div class="artifact-card">
+                <div class="artifact-title"><span>HTML ARTIFACT</span><span>rendered</span></div>
+                <iframe title="Rendered HTML artifact" srcdoc='<!doctype html><html><style>body{margin:0;font-family:Arial;background:#f7f5f1;color:#222;padding:10px}h3{font-size:12px;margin:0 0 8px}.row{display:flex;align-items:center;gap:6px;margin:5px 0}.bar{height:8px;background:#ddd;flex:1}.bar i{display:block;height:100%;background:#d43828}.k{font:9px monospace;width:58px}</style><body><h3>Workspace changes</h3><div class="row"><span class="k">Files</span><div class="bar"><i style="width:72%"></i></div><b>18</b></div><div class="row"><span class="k">Tests</span><div class="bar"><i style="width:91%;background:#52d47c"></i></div><b>42</b></div><div class="row"><span class="k">Coverage</span><div class="bar"><i style="width:84%;background:#29a4df"></i></div><b>84%</b></div></body></html>'></iframe>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="message tool">
+          <header class="message-head"><span>TOOL RESULT / TEST.RUN</span><time>10:25:31 · job j-31fd</time></header>
+          <div class="message-body">
+            <p><code>42 passed, 2 skipped in 1.27s</code></p>
+            <p>Modified 11 files. Artifact <b>workspace-browser-test-report.json</b> was captured with the job result.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="model-bar">
+      <div class="control-select"><label for="provider">Inference</label><select id="provider"><option>Ollama Cloud</option><option>Ollama Local</option><option>OpenAI</option><option>Anthropic</option><option>OpenRouter</option></select></div>
+      <div class="control-select"><label for="model">Model</label><select id="model"><option>qwen3.5:cloud</option><option>minimax-m2.7:cloud</option><option>gpt-oss:120b</option><option>qwen3-coder</option></select></div>
+      <div class="control-select"><label for="mode">Mode</label><select id="mode"><option>Execute</option><option>Plan</option><option>Review</option><option>Chat</option></select></div>
+      <div class="control-select"><label for="thinking">Thinking</label><select id="thinking"><option>High</option><option>Medium</option><option>Low</option><option>Auto</option></select></div>
+    </div>
+
+    <div class="input-panel">
+      <textarea aria-label="Chat input" placeholder="Type a message or command…">Ask agent-3 to review the workspace mount rules and report any path escape risks.</textarea>
+      <div class="input-tools">
+        <button>+ Context</button><button>@ Agent</button><button>/ Command</button><button>Attach</button>
+        <button class="send">Send ↵</button>
+      </div>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-head">
+        <div class="term-tabs"><span class="term-tab active">Runtime</span><span class="term-tab">Tools</span><span class="term-tab">Events</span></div>
+        <span>agent-2 · sandbox sbox-91 · follow output</span>
+      </div>
+      <div class="terminal-body"><span class="t-dim">10:25:21</span> <span class="t-tool">tool.call</span> filesystem.write path=frontend/src/workspace/tree.rs
+<span class="t-dim">10:25:22</span> <span class="t-tool">tool.call</span> git.diff --stat
+<span class="t-dim">10:25:22</span>  11 files changed, 824 insertions(+), 17 deletions(-)
+<span class="t-dim">10:25:29</span> <span class="t-prompt">$</span> cargo test -p agent-harness-ui workspace
+<span class="t-dim">10:25:31</span> <span class="t-ok">ok</span> 42 passed; 0 failed; 2 ignored
+<span class="t-dim">10:25:31</span> <span class="t-tool">artifact.capture</span> workspace-browser-test-report.json
+<span class="t-dim">10:25:32</span> <span class="t-prompt">$</span> <span class="t-dim">█</span></div>
+    </div>
+  </section>
+
+  <!-- RIGHT -->
+  <section class="column right-col">
+    <div class="panel workspace-panel">
+      <div class="workspace-head">
+        <select aria-label="Workspace"><option>agent-harness</option><option>meskhetyu</option><option>atelier</option></select>
+        <button class="add" title="Add directory">+</button>
+        <button class="load">Load</button>
+      </div>
+
+      <div class="file-explorer">
+        <div class="file-toolbar">
+          <input aria-label="Filter files" placeholder="Filter workspace files…" />
+          <button title="New file">＋</button><button title="Refresh">↻</button><button title="Collapse all">⌃</button>
+        </div>
+        <div class="file-tree">
+          <div class="tree-row folder"><span class="twisty">⌄</span><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg><span>agent-harness</span></div>
+          <div class="tree-row folder depth-1"><span class="twisty">⌄</span><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg><span>frontend</span></div>
+          <div class="tree-row folder depth-2"><span class="twisty">⌄</span><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg><span>src</span></div>
+          <div class="tree-row selected depth-3"><span class="twisty"></span><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h5"/></svg><span>workspace_tree.rs</span><span class="git m">M</span></div>
+          <div class="tree-row depth-3"><span class="twisty"></span><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h5"/></svg><span>workspace_api.rs</span><span class="git a">A</span></div>
+          <div class="tree-row depth-3"><span class="twisty"></span><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h5"/></svg><span>git_status.rs</span><span class="git m">M</span></div>
+          <div class="tree-row folder depth-1"><span class="twisty">›</span><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg><span>backend</span></div>
+          <div class="tree-row folder depth-1"><span class="twisty">›</span><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg><span>docs</span></div>
+          <div class="tree-row folder depth-1"><span class="twisty">›</span><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg><span>.claude</span></div>
+          <div class="tree-row depth-1"><span class="twisty"></span><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h5"/></svg><span>Cargo.toml</span></div>
+          <div class="tree-row depth-1"><span class="twisty"></span><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h5"/></svg><span>README.md</span></div>
+        </div>
+      </div>
+
+      <div class="git-status">
+        <div><b>feature/workspace-browser</b><span>origin/main · ahead 3 · behind 0</span></div>
+        <div class="git-counts"><i class="dirty">3 modified</i><i>2 added</i></div>
+        <div><span>repo agent-harness · clean index · worktree agent-2</span></div><div></div>
+      </div>
+    </div>
+
+    <div class="panel conversation-panel">
+      <div class="panel-title"><span>Workspace Conversations</span><button class="mini-button">New</button></div>
+      <div class="conversation-list">
+        <article class="convo active">
+          <div class="convo-head"><b>Workspace browser implementation</b><time>10:22</time></div>
+          <p>File tree, Git state, dynamic team review and path safety.</p>
+          <div class="convo-meta"><span>run-42</span><span>5 agents</span><span>active</span></div>
+        </article>
+        <article class="convo">
+          <div class="convo-head"><b>Execution broker design</b><time>Yesterday</time></div>
+          <p>Sandbox contracts, worker leases and result envelopes.</p>
+          <div class="convo-meta"><span>run-39</span><span>complete</span></div>
+        </article>
+        <article class="convo">
+          <div class="convo-head"><b>Frontend visual system</b><time>Aug 08</time></div>
+          <p>Desktop layout, typography and status surfaces.</p>
+          <div class="convo-meta"><span>run-31</span><span>archived</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="panel config-panel">
+      <nav class="config-tabs">
+        <button class="config-tab active" data-tab="tools">Tools</button>
+        <button class="config-tab" data-tab="kb">KB</button>
+        <button class="config-tab" data-tab="agents">Agent</button>
+        <button class="config-tab" data-tab="cron">Cron</button>
+        <button class="config-tab" data-tab="conf">Conf</button>
+      </nav>
+
+      <div class="config-content">
+        <section class="tab-pane active" id="tools">
+          <div class="tab-toolbar"><input placeholder="Search tools…" /><select><option>All sources</option><option>Native</option><option>MCP</option><option>API</option></select></div>
+          <div class="config-section-title">Workspace tools</div>
+          <div class="config-item"><div class="config-icon">&gt;_</div><div><b>Shell</b><span>Scoped command execution in the active sandbox.</span></div><i class="toggle on"></i></div>
+          <div class="config-item"><div class="config-icon">FS</div><div><b>Filesystem</b><span>Read and write inside approved workspace roots.</span></div><i class="toggle on"></i></div>
+          <div class="config-item"><div class="config-icon">GIT</div><div><b>Git</b><span>Status, diff, branch, commit and worktree operations.</span></div><i class="toggle on"></i></div>
+          <div class="config-item"><div class="config-icon">WEB</div><div><b>Browser / Search</b><span>External network access; approval may be required.</span></div><i class="toggle"></i></div>
+          <div class="config-section-title">MCP servers</div>
+          <div class="config-item"><div class="config-icon">MCP</div><div><b>PostgreSQL MCP</b><span>Connected · 8 tools · workspace scoped.</span></div><i class="toggle on"></i></div>
+        </section>
+
+        <section class="tab-pane" id="kb">
+          <div class="tab-toolbar"><input placeholder="Search knowledge bases…" /><button>Attach</button></div>
+          <div class="config-item"><div class="config-icon">KB</div><div><b>agent-harness-code</b><span>LanceDB · 18,442 chunks · source-linked code index.</span></div><i class="toggle on"></i></div>
+          <div class="config-item"><div class="config-icon">KB</div><div><b>architecture-docs</b><span>LanceDB · 2,118 chunks · architecture and ADRs.</span></div><i class="toggle on"></i></div>
+          <div class="config-item"><div class="config-icon">KB</div><div><b>global-research</b><span>Remote vector store · external material.</span></div><i class="toggle"></i></div>
+          <div class="config-section-title">Attached context policy</div>
+          <div class="form-grid"><label>Max results</label><input value="12"/><label>Reranker</label><select><option>local/bge-reranker</option></select><label>Write memory</label><select><option>Propose only</option></select></div>
+        </section>
+
+        <section class="tab-pane" id="agents">
+          <div class="tab-toolbar"><input placeholder="Search agent library…" /><button>New agent</button></div>
+          <div class="config-item"><div class="config-icon">A</div><div><b>Root Architect</b><span>Default root agent · dynamic team authority.</span></div><i class="toggle on"></i></div>
+          <div class="config-item"><div class="config-icon">A</div><div><b>Interface Engineer</b><span>Rust UI, layout, components and accessibility.</span></div><i class="toggle on"></i></div>
+          <div class="config-item"><div class="config-icon">A</div><div><b>Security Reviewer</b><span>Read-only review, policy and isolation checks.</span></div><i class="toggle on"></i></div>
+          <div class="config-item"><div class="config-icon">A</div><div><b>Research Analyst</b><span>Search, evidence collection and synthesis.</span></div><i class="toggle"></i></div>
+          <div class="schedule-actions"><button>Edit selected</button><button>Duplicate</button><button>Export</button><button>Delete</button></div>
+        </section>
+
+        <section class="tab-pane" id="cron">
+          <div class="tab-toolbar"><select><option>All schedules</option><option>Enabled</option><option>Paused</option></select><button>New job</button></div>
+          <div class="schedule-card"><b>Nightly repository review</b><p>0 02 * * * · root-agent → security-reviewer · workspace agent-harness</p><div class="schedule-actions"><button>Edit</button><button>Run now</button><button>Pause</button><button>Remove</button></div></div>
+          <div class="schedule-card"><b>Knowledge base refresh</b><p>*/30 * * * * · ingest changed files into agent-harness-code</p><div class="schedule-actions"><button>Edit</button><button>Run now</button><button>Pause</button><button>Remove</button></div></div>
+          <div class="schedule-card"><b>Weekly usage report</b><p>0 09 * * MON · summarize model, context and subscription use</p><div class="schedule-actions"><button>Edit</button><button>Run now</button><button>Pause</button><button>Remove</button></div></div>
+        </section>
+
+        <section class="tab-pane" id="conf">
+          <div class="config-section-title">Application</div>
+          <div class="form-grid">
+            <label>Theme</label><select><option>Plum / Charcoal</option></select>
+            <label>Density</label><select><option>Compact</option><option>Comfortable</option></select>
+            <label>Autosave</label><select><option>On</option></select>
+            <label>Event retention</label><input value="90 days"/>
+          </div>
+          <div class="config-section-title">Runtime defaults</div>
+          <div class="form-grid">
+            <label>Provider</label><select><option>Ollama Cloud</option></select>
+            <label>Model</label><select><option>qwen3.5:cloud</option></select>
+            <label>Sandbox</label><select><option>Rootless Podman</option></select>
+            <label>Network</label><select><option>Deny by default</option></select>
+          </div>
+          <div class="config-section-title">Notifications</div>
+          <div class="config-item"><div class="config-icon">!</div><div><b>Approval alerts</b><span>Flash status indicator and system notification.</span></div><i class="toggle on"></i></div>
+          <div class="config-item"><div class="config-icon">LOG</div><div><b>Verbose local logs</b><span>Persist debug output outside the transcript.</span></div><i class="toggle on"></i></div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  document.querySelectorAll('.config-tab').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.config-tab').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach((p) => p.classList.remove('active'));
+      button.classList.add('active');
+      document.getElementById(button.dataset.tab).classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.toggle').forEach((toggle) => {
+    toggle.addEventListener('click', () => toggle.classList.toggle('on'));
+  });
+
+  document.querySelectorAll('.task-check').forEach((check) => {
+    check.addEventListener('click', () => check.classList.toggle('done'));
+  });
+</script>
+</body>
+</html>

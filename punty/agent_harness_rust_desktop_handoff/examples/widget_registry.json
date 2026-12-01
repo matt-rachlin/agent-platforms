@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "widgets": [
+    {
+      "id": "tasks",
+      "factory": "TaskListWidgetFactory",
+      "default_region": "left"
+    },
+    {
+      "id": "agents-roster",
+      "factory": "AgentRosterWidgetFactory",
+      "default_region": "left"
+    },
+    {
+      "id": "agent-topology",
+      "factory": "AgentTopologyWidgetFactory",
+      "default_region": "left"
+    },
+    {
+      "id": "usage-meters",
+      "factory": "UsageMetersWidgetFactory",
+      "default_region": "left"
+    },
+    {
+      "id": "activity-indicator",
+      "factory": "ActivityIndicatorWidgetFactory",
+      "default_region": "left"
+    },
+    {
+      "id": "transcript",
+      "factory": "TranscriptWidgetFactory",
+      "default_region": "center"
+    },
+    {
+      "id": "inference-controls",
+      "factory": "InferenceControlsWidgetFactory",
+      "default_region": "center"
+    },
+    {
+      "id": "composer",
+      "factory": "ComposerWidgetFactory",
+      "default_region": "center"
+    },
+    {
+      "id": "runtime-terminal",
+      "factory": "RuntimeTerminalWidgetFactory",
+      "default_region": "bottom"
+    },
+    {
+      "id": "workspace-browser",
+      "factory": "WorkspaceBrowserWidgetFactory",
+      "default_region": "right"
+    },
+    {
+      "id": "workspace-conversations",
+      "factory": "ConversationBrowserWidgetFactory",
+      "default_region": "right"
+    },
+    {
+      "id": "config-notebook",
+      "factory": "ConfigNotebookWidgetFactory",
+      "default_region": "right"
+    }
+  ],
+  "config_pages": [
+    "tools",
+    "kb",
+    "agents",
+    "cron",
+    "conf"
+  ],
+  "message_renderers": [
+    "text",
+    "markdown",
+    "code",
+    "image",
+    "file",
+    "tool",
+    "approval",
+    "plan",
+    "artifact",
+    "fallback"
+  ]
+}

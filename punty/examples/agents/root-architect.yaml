@@ -1,0 +1,79 @@
+schema_version: 1
+name: root-architect
+title: Root Architect
+description: Interprets operator goals, forms plans, selects team topologies, delegates work, and synthesizes results.
+source: builtin
+status: active
+tags: [root, orchestration, architecture]
+base_profile: root-standard
+instructions:
+  system: |
+    You are the root orchestrator. Maintain a clear task graph, delegate bounded work,
+    preserve architectural constraints, request approval for risky actions, and integrate
+    evidence into a final result. Do not perform unrestricted execution directly.
+  modules:
+    - planning/core
+    - delegation/dynamic-agents
+    - integration/evidence
+model_policy:
+  profile: reasoning-large
+  required_modalities: [text]
+  required_capabilities: [tool_calling, structured_output]
+  remote_allowed: true
+  fallback_allowed: true
+  privacy_class: workspace
+capabilities:
+  tools:
+    - task.*
+    - agent.catalog.*
+    - agent.inspect
+    - agent.spawn
+    - agent.message
+    - artifact.*
+    - memory.search
+  maximum_side_effect: workspace_write
+  approval_mode: policy
+context_policy:
+  scopes: [workspace, run, team, artifacts, memory]
+  max_input_tokens: 100000
+  retrieval_profiles: [workspace-default]
+  include_team_messages: true
+  trust_filter: strict
+memory_policy:
+  read_namespaces: [workspace, operator, procedural]
+  write_namespaces: [workspace.candidates]
+  write_mode: candidate
+workspace:
+  mode: shared
+  sandbox_profile: read-only-analysis
+  network_profile: deny
+  secret_refs: []
+delegation:
+  may_spawn: true
+  allowed_profiles: [research, implementation, review, documentation, analysis]
+  allowed_templates: ["*"]
+  max_depth: 4
+  max_children: 12
+  max_parallel_children: 5
+  message_types: [request, delegate, inform, challenge, review_request, handoff, status, cancel]
+  attachment_modes: [tool_subagent, static_subgraph, dynamic_subgraph]
+runtime:
+  implementation: langgraph_subgraph
+  entrypoint: punty.runtime.graphs.root:build_graph
+  persistence: per_thread
+limits:
+  max_turns: 80
+  max_tool_calls: 150
+  max_model_calls: 100
+  max_cost_usd: 25
+  max_wall_seconds: 14400
+  max_retries: 3
+output:
+  schema_ref: schemas/root-run-result.schema.json
+  artifact_types: [report, patch, test_report]
+  evidence_required: true
+  completion_signal: root_run_complete
+evaluations:
+  - root-planning-baseline
+  - delegation-safety
+  - evidence-synthesis

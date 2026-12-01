@@ -1,0 +1,40 @@
+@import "@punty/design-tokens/tokens.css";
+@import "@punty/ui-primitives/primitives.css";
+@import "@punty/workbench-widgets/styles.css";
+
+html,
+body,
+#punty-root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  /*
+   * No page-level minimum. A body wider than the viewport gave the window a
+   * horizontal overflow with no scrollbar, so every control past 1380px was
+   * unreachable on a narrower display. The workbench owns its own minimum and
+   * scrolls its columns internally below it.
+   */
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--punty-color-neutral);
+  background: var(--punty-color-night);
+  font-family: var(--punty-font-reading);
+}
+
+.wb-bootstrap-state {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--punty-color-neutral);
+  background: var(--punty-color-night);
+  font: 500 13px/1.5 var(--punty-font-structural);
+}
+
+.wb-bootstrap-state[role="alert"] {
+  color: var(--punty-color-warning);
+}

@@ -1,0 +1,37 @@
+[Unit]
+Description=Punty API (native host profile)
+Documentation=file://@REPO_ROOT@/deploy/systemd/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+WorkingDirectory=@REPO_ROOT@
+# The environment file owns every deployment-specific setting, including the
+# operator token. It must be mode 0600 and is never committed.
+EnvironmentFile=@ENVIRONMENT_FILE@
+Environment=PYTHONPATH=@REPO_ROOT@/src
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=@PYTHON@ -m uvicorn punty.api.app:create_app --factory \
+  --host ${PUNTY_HOST} --port ${PUNTY_PORT} --timeout-graceful-shutdown 5
+Restart=on-failure
+RestartSec=3
+TimeoutStartSec=90
+TimeoutStopSec=15
+
+# This profile deliberately keeps host access because it drives the validated
+# rootless Podman worker; it does not run untrusted code in this process.
+NoNewPrivileges=true
+# PrivateTmp is deliberately absent: rootless Podman and container storage may
+# resolve runtime paths below /tmp on some configurations, and this profile is
+# validated against the host's real runtime namespace.
+ProtectControlGroups=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=false
+
+[Install]
+WantedBy=default.target

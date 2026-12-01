@@ -1,0 +1,15 @@
+[package]
+name = "punty-gpui-fedora-wayland-spike"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# Keep this technical probe independent from the eventual production desktop
+# workspace. The production crate graph must consume GPUI only through its own
+# framework adapter.
+[workspace]
+
+[dependencies]
+gpui = { git = "https://github.com/zed-industries/zed.git", rev = "4bd1993783703e92affb781503916d1f152f599f", default-features = false }
+gpui_platform = { git = "https://github.com/zed-industries/zed.git", rev = "4bd1993783703e92affb781503916d1f152f599f", default-features = false, features = ["wayland"] }
+

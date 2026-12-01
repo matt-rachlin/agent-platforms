@@ -1,0 +1,35 @@
+[Unit]
+Description=Punty local appliance
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+ContainerName=punty
+Image=localhost/punty-api:0.1.0
+Network=punty.network
+PublishPort=127.0.0.1:8000:8000
+Volume=punty-data.volume:/data:Z
+Volume=punty-workspaces.volume:/workspaces:Z
+Volume=punty-artifacts.volume:/artifacts:Z
+Environment=PUNTY_MODE=local
+Environment=PUNTY_AUTH_REQUIRED=true
+Environment=PUNTY_PUBLIC_BASE_URL=http://127.0.0.1:8000
+EnvironmentFile=%h/.config/punty/environment
+Environment=PUNTY_DEMO_SEED=true
+Environment=PUNTY_LOCAL_EXECUTOR_ENABLED=false
+Environment=PUNTY_PODMAN_EXECUTOR_ENABLED=false
+ReadOnly=true
+NoNewPrivileges=true
+DropCapability=all
+Tmpfs=/tmp:rw,nosuid,nodev,noexec,size=128m
+HealthCmd=python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health',timeout=2).read()"
+HealthInterval=15s
+HealthTimeout=4s
+HealthRetries=4
+
+[Service]
+Restart=on-failure
+TimeoutStartSec=90
+
+[Install]
+WantedBy=default.target

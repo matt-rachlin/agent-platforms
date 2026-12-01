@@ -1,0 +1,27 @@
+{
+  "name": "@punty/widget-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing.ts",
+    "./dependency-rule": "./scripts/check-widget-boundaries.mjs",
+    "./schemas/widget-manifest": "./schemas/widget-manifest.schema.json",
+    "./schemas/layout-manifest": "./schemas/layout-manifest.schema.json"
+  },
+  "types": "./src/index.ts",
+  "scripts": {
+    "check": "tsc -p tsconfig.json --pretty false",
+    "test": "node --experimental-strip-types --test test/layout.test.ts test/registries.test.ts test/context.test.ts test/replacement.test.ts test/schema-contract.test.ts",
+    "test:boundaries": "node --test scripts/check-widget-boundaries.test.mjs",
+    "check:widget-boundaries": "node scripts/check-widget-boundaries.mjs"
+  },
+  "dependencies": {
+    "@punty/app-contracts": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "5.8.3"
+  }
+}

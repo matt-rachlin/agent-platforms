@@ -1,0 +1,19 @@
+FROM python:3.13-slim AS runtime
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/*
+RUN useradd --create-home --uid 10001 harness
+WORKDIR /app
+COPY deploy/requirements-production.lock ./deploy/requirements-production.lock
+COPY src ./src
+COPY schemas ./schemas
+COPY examples ./examples
+COPY apps/static-demo ./apps/static-demo
+RUN python -m pip install --no-cache-dir --require-hashes -r deploy/requirements-production.lock
+RUN mkdir -p /data /workspaces /artifacts && chown -R harness:harness /app /data /workspaces /artifacts
+USER harness
+ENV PYTHONPATH=/app/src PUNTY_HOST=0.0.0.0 PUNTY_PORT=8000 PUNTY_DATA_DIR=/data PUNTY_WORKSPACE_ROOT=/workspaces PUNTY_ARTIFACT_ROOT=/artifacts PUNTY_DB_URL=sqlite:////data/harness.db PUNTY_STATIC_APP_DIR=/app/apps/static-demo PUNTY_SCHEMA_DIR=/app/schemas PUNTY_EXAMPLES_DIR=/app/examples
+EXPOSE 8000
+HEALTHCHECK --interval=15s --timeout=4s --start-period=15s --retries=4 CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health',timeout=2).read()"
+CMD ["python","-m","uvicorn","punty.api.app:create_app","--factory","--host","0.0.0.0","--port","8000"]

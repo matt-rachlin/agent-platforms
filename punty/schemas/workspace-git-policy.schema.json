@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://punty.local/schemas/workspace-git-policy.schema.json",
+  "title": "Workspace Git Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "initialize_if_missing",
+    "default_branch",
+    "initial_commit",
+    "main_worktree_owner",
+    "agent_worktrees",
+    "branch_templates",
+    "remote_policy",
+    "promotion"
+  ],
+  "properties": {
+    "initialize_if_missing": {"type": "boolean"},
+    "default_branch": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9._/-]*[A-Za-z0-9])?$"
+    },
+    "initial_commit": {"enum": ["prompt", "automatic", "never"]},
+    "main_worktree_owner": {"enum": ["operator", "integrator"]},
+    "agent_worktrees": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "root",
+        "one_writable_per_agent",
+        "default_ttl_seconds",
+        "preserve_unmerged"
+      ],
+      "properties": {
+        "enabled": {"const": true},
+        "root": {"type": "string", "minLength": 1, "maxLength": 4096},
+        "one_writable_per_agent": {"const": true},
+        "default_ttl_seconds": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 2592000
+        },
+        "preserve_unmerged": {"const": true}
+      }
+    },
+    "branch_templates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agent", "integration", "review"],
+      "properties": {
+        "agent": {"type": "string", "minLength": 1, "maxLength": 255},
+        "integration": {"type": "string", "minLength": 1, "maxLength": 255},
+        "review": {"type": "string", "minLength": 1, "maxLength": 255}
+      }
+    },
+    "remote_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "automatic_creation",
+        "default_visibility",
+        "credentials_in_sandbox",
+        "push_requires_approval"
+      ],
+      "properties": {
+        "automatic_creation": {"const": false},
+        "default_visibility": {"const": "private"},
+        "credentials_in_sandbox": {"const": false},
+        "push_requires_approval": {"const": true}
+      }
+    },
+    "promotion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exact_commit",
+        "agents_may_merge_main",
+        "required_gate",
+        "operator_approval"
+      ],
+      "properties": {
+        "exact_commit": {"const": true},
+        "agents_may_merge_main": {"const": false},
+        "required_gate": {"type": "string", "minLength": 1, "maxLength": 200},
+        "operator_approval": {"const": true}
+      }
+    }
+  }
+}

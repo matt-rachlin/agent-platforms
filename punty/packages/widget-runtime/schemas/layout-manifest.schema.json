@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://punty.local/schemas/layout-manifest.schema.json",
+  "title": "Punty hierarchical layout manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "layoutId", "presetVersion", "root"],
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "layoutId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]+$" },
+    "presetVersion": { "type": "string", "minLength": 1 },
+    "root": { "$ref": "#/$defs/node" }
+  },
+  "$defs": {
+    "nodeBase": {
+      "type": "object",
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "type": "string" },
+        "id": { "type": "string", "minLength": 1 },
+        "size": { "type": "number", "exclusiveMinimum": 0 },
+        "minSize": { "type": "number", "minimum": 0 }
+      }
+    },
+    "node": {
+      "oneOf": [
+        { "$ref": "#/$defs/split" },
+        { "$ref": "#/$defs/stack" },
+        { "$ref": "#/$defs/tabs" },
+        { "$ref": "#/$defs/widget" },
+        { "$ref": "#/$defs/overlaySlot" },
+        { "$ref": "#/$defs/conditional" }
+      ]
+    },
+    "split": {
+      "unevaluatedProperties": false,
+      "allOf": [
+        { "$ref": "#/$defs/nodeBase" },
+        {
+          "type": "object",
+          "required": ["direction", "children"],
+          "properties": {
+            "type": { "const": "split" },
+            "direction": { "enum": ["horizontal", "vertical"] },
+            "children": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/node" } }
+          }
+        }
+      ]
+    },
+    "stack": {
+      "unevaluatedProperties": false,
+      "allOf": [
+        { "$ref": "#/$defs/nodeBase" },
+        {
+          "type": "object",
+          "required": ["children"],
+          "properties": {
+            "type": { "const": "stack" },
+            "direction": { "enum": ["horizontal", "vertical"] },
+            "children": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/node" } }
+          }
+        }
+      ]
+    },
+    "tabs": {
+      "unevaluatedProperties": false,
+      "allOf": [
+        { "$ref": "#/$defs/nodeBase" },
+        {
+          "type": "object",
+          "required": ["tabs"],
+          "properties": {
+            "type": { "const": "tabs" },
+            "defaultActiveTabId": { "type": "string" },
+            "tabs": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "title", "node"],
+                "properties": {
+                  "id": { "type": "string", "minLength": 1 },
+                  "title": { "type": "string", "minLength": 1 },
+                  "node": { "$ref": "#/$defs/node" }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "widget": {
+      "unevaluatedProperties": false,
+      "allOf": [
+        { "$ref": "#/$defs/nodeBase" },
+        {
+          "type": "object",
+          "required": ["widgetId", "instanceId"],
+          "properties": {
+            "type": { "const": "widget" },
+            "widgetId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]+$" },
+            "instanceId": { "type": "string", "minLength": 1 },
+            "settings": true
+          }
+        }
+      ]
+    },
+    "overlaySlot": {
+      "unevaluatedProperties": false,
+      "allOf": [
+        { "$ref": "#/$defs/nodeBase" },
+        {
+          "type": "object",
+          "required": ["slotId", "base", "overlays"],
+          "properties": {
+            "type": { "const": "overlay-slot" },
+            "slotId": { "type": "string", "minLength": 1 },
+            "base": { "$ref": "#/$defs/node" },
+            "overlays": { "type": "array", "items": { "$ref": "#/$defs/node" } }
+          }
+        }
+      ]
+    },
+    "conditional": {
+      "unevaluatedProperties": false,
+      "allOf": [
+        { "$ref": "#/$defs/nodeBase" },
+        {
+          "type": "object",
+          "required": ["condition", "whenTrue"],
+          "properties": {
+            "type": { "const": "conditional" },
+            "condition": { "$ref": "#/$defs/condition" },
+            "whenTrue": { "$ref": "#/$defs/node" },
+            "whenFalse": { "$ref": "#/$defs/node" }
+          }
+        }
+      ]
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "flag"],
+          "properties": {
+            "kind": { "const": "feature-flag" },
+            "flag": { "type": "string", "minLength": 1 },
+            "equals": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "projection", "oneOf"],
+          "properties": {
+            "kind": { "const": "projection-health" },
+            "projection": { "type": "string", "minLength": 1 },
+            "oneOf": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "enum": ["loading", "ready", "stale", "degraded", "unavailable"] }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "capability"],
+          "properties": {
+            "kind": { "const": "capability" },
+            "capability": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": { "const": "viewport-min" },
+            "width": { "type": "number", "minimum": 0 },
+            "height": { "type": "number", "minimum": 0 }
+          },
+          "anyOf": [{ "required": ["width"] }, { "required": ["height"] }]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "conditions"],
+          "properties": {
+            "kind": { "enum": ["all", "any"] },
+            "conditions": { "type": "array", "items": { "$ref": "#/$defs/condition" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "condition"],
+          "properties": {
+            "kind": { "const": "not" },
+            "condition": { "$ref": "#/$defs/condition" }
+          }
+        }
+      ]
+    }
+  }
+}

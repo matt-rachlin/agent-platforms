@@ -1,0 +1,485 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://punty.local/schemas/agent.schema.json",
+  "title": "Agent Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "description",
+    "source",
+    "instructions",
+    "model_policy",
+    "capabilities",
+    "context_policy",
+    "memory_policy",
+    "workspace",
+    "delegation",
+    "limits",
+    "output"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z][a-z0-9]*_[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{2,63}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "builtin",
+        "workspace",
+        "user",
+        "imported",
+        "ad_hoc",
+        "external"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "deprecated",
+        "retired"
+      ],
+      "default": "draft"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "base_profile": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "instructions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system"
+      ],
+      "properties": {
+        "system": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_template": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "model_policy": {
+      "$ref": "model-policy.schema.json"
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mcp_servers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "api_scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "connection_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          },
+          "description": "Explicit connector account grants; connection IDs never imply credentials by possession alone."
+        },
+        "maximum_side_effect": {
+          "type": "string",
+          "enum": [
+            "read_only",
+            "workspace_write",
+            "external_read",
+            "external_write",
+            "host_control",
+            "credentialed_action",
+            "destructive"
+          ]
+        },
+        "approval_mode": {
+          "type": "string",
+          "enum": [
+            "never",
+            "policy",
+            "always"
+          ],
+          "default": "policy"
+        }
+      },
+      "required": [
+        "tools",
+        "maximum_side_effect"
+      ]
+    },
+    "context_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "max_input_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "retrieval_profiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "include_team_messages": {
+          "type": "boolean",
+          "default": true
+        },
+        "trust_filter": {
+          "type": "string",
+          "enum": [
+            "strict",
+            "standard",
+            "permissive"
+          ],
+          "default": "standard"
+        }
+      },
+      "required": [
+        "scopes"
+      ]
+    },
+    "memory_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "read_namespaces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "write_namespaces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "write_mode": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "candidate",
+            "automatic"
+          ],
+          "default": "candidate"
+        },
+        "retention": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "read_namespaces",
+        "write_mode"
+      ]
+    },
+    "workspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "read_only",
+            "shared",
+            "isolated_copy",
+            "isolated_worktree",
+            "ephemeral_overlay"
+          ]
+        },
+        "mounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "access"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "access": {
+                "type": "string",
+                "enum": [
+                  "read",
+                  "write"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "sandbox_profile": {
+          "type": "string"
+        },
+        "network_profile": {
+          "type": "string",
+          "default": "deny"
+        },
+        "secret_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "mode",
+        "sandbox_profile"
+      ]
+    },
+    "delegation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "may_spawn": {
+          "type": "boolean"
+        },
+        "allowed_profiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowed_templates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "max_depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "max_children": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 128
+        },
+        "max_parallel_children": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "message_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "attachment_modes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "tool_subagent",
+              "static_subgraph",
+              "dynamic_subgraph",
+              "service_agent"
+            ]
+          }
+        }
+      },
+      "required": [
+        "may_spawn",
+        "max_depth",
+        "max_children"
+      ]
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "implementation": {
+          "type": "string",
+          "enum": [
+            "langchain_agent",
+            "langgraph_subgraph",
+            "deterministic_workflow",
+            "external_service"
+          ]
+        },
+        "entrypoint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "persistence": {
+          "type": "string",
+          "enum": [
+            "per_invocation",
+            "per_thread",
+            "stateless",
+            "harness_durable"
+          ]
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_turns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "max_tool_calls": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "max_model_calls": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "max_cost_usd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "max_wall_seconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "max_retries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        }
+      },
+      "required": [
+        "max_retries"
+      ]
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artifact_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_required": {
+          "type": "boolean"
+        },
+        "completion_signal": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_required"
+      ]
+    },
+    "evaluations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

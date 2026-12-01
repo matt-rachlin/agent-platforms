@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://punty.local/schemas/skill-definition.schema.json",
+  "title": "Punty Skill Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "title",
+    "description",
+    "version",
+    "command",
+    "scope",
+    "owner",
+    "status",
+    "execution",
+    "instructions",
+    "capability_policy",
+    "arguments_schema",
+    "result_schema",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {"const": 1, "default": 1},
+    "skill_id": {"type": "string", "pattern": "^skill_[A-Za-z0-9_-]+$"},
+    "name": {"type": "string", "pattern": "^[a-z][a-z0-9-]{1,62}$"},
+    "title": {"type": "string", "minLength": 1, "maxLength": 120},
+    "description": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "command": {"$ref": "#/$defs/command"},
+    "aliases": {
+      "type": "array",
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/command"}
+    },
+    "namespace": {"$ref": "#/$defs/scope"},
+    "scope": {"$ref": "#/$defs/scope"},
+    "owner": {"type": "string", "minLength": 1, "maxLength": 200},
+    "status": {"enum": ["draft", "enabled", "disabled", "deprecated"]},
+    "tags": {
+      "type": "array",
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {"type": "string"}
+    },
+    "execution": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode"],
+          "properties": {"mode": {"const": "inline"}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "agent_profile_ref"],
+          "properties": {
+            "mode": {"const": "delegate"},
+            "agent_profile_ref": {"type": "string", "minLength": 1, "maxLength": 500}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "workflow_ref"],
+          "properties": {
+            "mode": {"const": "workflow"},
+            "workflow_ref": {"type": "string", "minLength": 1, "maxLength": 500}
+          }
+        }
+      ]
+    },
+    "instructions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entrypoint"],
+      "properties": {
+        "entrypoint": {"$ref": "#/$defs/packagePath"},
+        "modules": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/packagePath"}
+        }
+      }
+    },
+    "capability_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required"],
+      "properties": {
+        "required": {"$ref": "#/$defs/stringSet"},
+        "mcp_servers": {"$ref": "#/$defs/stringSet"},
+        "api_scopes": {"$ref": "#/$defs/stringSet"},
+        "connection_ids": {"$ref": "#/$defs/stringSet"},
+        "maximum_side_effect": {
+          "enum": [
+            "read_only",
+            "workspace_write",
+            "external_read",
+            "external_write",
+            "host_control",
+            "credentialed_action",
+            "destructive"
+          ]
+        },
+        "allow_network": {"type": "boolean"},
+        "readable_paths": {"$ref": "#/$defs/stringSet"},
+        "writable_paths": {"$ref": "#/$defs/stringSet"},
+        "may_spawn_agents": {"type": "boolean"},
+        "max_children": {"type": "integer", "minimum": 0, "maximum": 128},
+        "approval_class": {"type": "string", "minLength": 1, "maxLength": 120}
+      }
+    },
+    "allowed_models": {"$ref": "#/$defs/stringSet"},
+    "tool_policy_ref": {"type": "string", "maxLength": 500},
+    "context_policy_ref": {"type": "string", "maxLength": 500},
+    "memory_policy_ref": {"type": "string", "maxLength": 500},
+    "hook_bindings": {"$ref": "#/$defs/stringSet"},
+    "consent_projection": {
+      "anyOf": [
+        {"$ref": "#/$defs/consentProjection"},
+        {"type": "null"}
+      ],
+      "default": null
+    },
+    "arguments_schema": {"$ref": "#/$defs/schemaValue"},
+    "result_schema": {"$ref": "#/$defs/schemaValue"},
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_cost_usd": {"type": "number", "minimum": 0, "maximum": 100000},
+        "max_seconds": {"type": "integer", "minimum": 1, "maximum": 86400},
+        "max_tool_calls": {"type": "integer", "minimum": 0, "maximum": 10000},
+        "max_argument_bytes": {"type": "integer", "minimum": 1, "maximum": 2000000},
+        "max_result_bytes": {"type": "integer", "minimum": 1, "maximum": 10000000}
+      }
+    },
+    "compatibility": {"type": "object"},
+    "evaluations": {"$ref": "#/$defs/stringSet"},
+    "examples": {"$ref": "#/$defs/stringSet"},
+    "provenance": {"type": "object"},
+    "signature": {"type": ["object", "null"]}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "capability_policy": {
+            "required": ["approval_class", "maximum_side_effect"],
+            "properties": {
+              "approval_class": {"not": {"const": "none"}},
+              "maximum_side_effect": {"not": {"const": "read_only"}}
+            }
+          }
+        }
+      },
+      "then": {
+        "required": ["consent_projection"],
+        "properties": {
+          "consent_projection": {"$ref": "#/$defs/consentProjection"}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "command": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,31}$"},
+    "scope": {"enum": ["system", "user", "workspace", "run"]},
+    "consentProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_type", "target_label", "review_summary"],
+      "properties": {
+        "target_type": {
+          "enum": [
+            "workspace_path",
+            "workspace",
+            "run",
+            "agent",
+            "task",
+            "schedule",
+            "process",
+            "command",
+            "external_destination",
+            "external_account",
+            "external_entity",
+            "ref"
+          ]
+        },
+        "selector_paths": {
+          "type": "array",
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/selectorPath"}
+        },
+        "context": {
+          "type": ["string", "null"],
+          "enum": ["workspace", "run", "agent", null]
+        },
+        "operation_path": {
+          "anyOf": [
+            {"$ref": "#/$defs/selectorPath"},
+            {"type": "null"}
+          ]
+        },
+        "fingerprint_paths": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/selectorPath"}
+        },
+        "target_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+        },
+        "review_summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+        }
+      },
+      "oneOf": [
+        {
+          "required": ["selector_paths"],
+          "properties": {
+            "selector_paths": {"minItems": 1},
+            "context": {"type": "null"}
+          }
+        },
+        {
+          "required": ["context"],
+          "properties": {
+            "context": {"enum": ["workspace", "run", "agent"]},
+            "selector_paths": {"maxItems": 0}
+          }
+        }
+      ]
+    },
+    "selectorPath": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?:\\.(?:[A-Za-z_][A-Za-z0-9_]*|[0-9]+))*$"
+    },
+    "packagePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\).+$"
+    },
+    "stringSet": {
+      "type": "array",
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {"type": "string"}
+    },
+    "schemaValue": {
+      "oneOf": [
+        {"type": "object"},
+        {"$ref": "#/$defs/packagePath"}
+      ]
+    }
+  }
+}

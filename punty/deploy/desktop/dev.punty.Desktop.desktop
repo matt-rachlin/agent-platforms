@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Punty
+GenericName=Multi-agent workbench
+Comment=Operate the Punty control plane from a native workbench
+Exec=punty-desktop
+TryExec=punty-desktop
+Icon=dev.punty.Desktop
+Terminal=false
+Categories=Development;
+Keywords=AI;agents;orchestration;research;development;
+StartupNotify=true
+StartupWMClass=dev.punty.Desktop
+Actions=Mock;
+
+[Desktop Action Mock]
+Name=Open without a backend (mock)
+Exec=punty-desktop --mock

@@ -1,0 +1,25 @@
+{
+  "name": "punty-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/electron",
+    "packages/*",
+    "packages/widgets/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace @punty/electron run dev",
+    "dev:electron": "npm --workspace @punty/electron run dev",
+    "build": "npm run build:electron",
+    "build:electron": "npm --workspace @punty/electron run build",
+    "test": "npm run test:contracts",
+    "test:contracts": "npm --workspace @punty/projection-store run test && npm --workspace @punty/widget-runtime run test && npm --workspace @punty/widget-runtime run test:boundaries && npm --workspace @punty/widget-runtime run check:widget-boundaries && npm --workspace @punty/platform-browser run test && npm --workspace @punty/platform-electron run test && npm --workspace @punty/workbench-widgets run test && npm --workspace @punty/electron run test && npm --workspace @punty/electron run test:live-auth",
+    "test:visual": "npm run build:electron && npm --workspace @punty/workbench-widgets run test:visual",
+    "check": "npm run check:contracts && npm run check:widget-boundaries",
+    "check:contracts": "npm --workspace @punty/app-contracts run check && npm --workspace @punty/design-tokens run check && npm --workspace @punty/ui-primitives run check && npm --workspace @punty/projection-store run check && npm --workspace @punty/widget-runtime run check && npm --workspace @punty/platform-browser run check && npm --workspace @punty/platform-electron run check && npm --workspace @punty/workbench-widgets run check && npm --workspace @punty/electron run check",
+    "check:widget-boundaries": "npm --workspace @punty/widget-runtime run check:widget-boundaries"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

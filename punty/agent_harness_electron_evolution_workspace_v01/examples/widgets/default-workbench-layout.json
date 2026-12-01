@@ -1,0 +1,107 @@
+{
+  "layout_id": "layout.default-workbench",
+  "version": "1.0.0",
+  "type": "split",
+  "direction": "horizontal",
+  "children": [
+    {
+      "type": "stack",
+      "id": "left.operations",
+      "size": 0.18,
+      "children": [
+        {
+          "type": "widget",
+          "widget_id": "workbench.tasks"
+        },
+        {
+          "type": "widget",
+          "widget_id": "workbench.delegated-agents"
+        },
+        {
+          "type": "widget",
+          "widget_id": "workbench.topology"
+        },
+        {
+          "type": "widget",
+          "widget_id": "workbench.running-shells"
+        },
+        {
+          "type": "widget",
+          "widget_id": "workbench.telemetry"
+        }
+      ]
+    },
+    {
+      "type": "stack",
+      "id": "center.workspace",
+      "size": 0.62,
+      "children": [
+        {
+          "type": "widget",
+          "widget_id": "workbench.transcript"
+        },
+        {
+          "type": "widget",
+          "widget_id": "workbench.inference-controls"
+        },
+        {
+          "type": "widget",
+          "widget_id": "workbench.composer"
+        },
+        {
+          "type": "widget",
+          "widget_id": "workbench.terminal"
+        }
+      ]
+    },
+    {
+      "type": "stack",
+      "id": "right.resources",
+      "size": 0.2,
+      "children": [
+        {
+          "type": "widget",
+          "widget_id": "workbench.workspace-browser"
+        },
+        {
+          "type": "widget",
+          "widget_id": "workbench.conversations"
+        },
+        {
+          "type": "tabs",
+          "id": "configuration.notebook",
+          "children": [
+            {
+              "type": "widget",
+              "widget_id": "config.tools"
+            },
+            {
+              "type": "widget",
+              "widget_id": "config.knowledge"
+            },
+            {
+              "type": "widget",
+              "widget_id": "config.skills"
+            },
+            {
+              "type": "widget",
+              "widget_id": "config.agents"
+            },
+            {
+              "type": "widget",
+              "widget_id": "config.hooks"
+            },
+            {
+              "type": "widget",
+              "widget_id": "config.cron"
+            },
+            {
+              "type": "widget",
+              "widget_id": "config.settings"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

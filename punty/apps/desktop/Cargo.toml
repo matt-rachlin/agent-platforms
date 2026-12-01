@@ -1,0 +1,26 @@
+[package]
+name = "punty-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+desktop_app = { path = "../../crates/desktop_app" }
+desktop_api = { path = "../../crates/desktop_api" }
+desktop_components = { path = "../../crates/desktop_components" }
+desktop_gpui = { path = "../../crates/desktop_gpui" }
+desktop_shell = { path = "../../crates/desktop_shell" }
+desktop_state = { path = "../../crates/desktop_state", optional = true }
+desktop_testing = { path = "../../crates/desktop_testing", optional = true }
+desktop_theme = { path = "../../crates/desktop_theme" }
+serde_json = { workspace = true, optional = true }
+thiserror.workspace = true
+
+[features]
+default = []
+fixtures = ["dep:desktop_state", "dep:desktop_testing", "dep:serde_json"]
+
+[dev-dependencies]
+tempfile = "=3.25.0"

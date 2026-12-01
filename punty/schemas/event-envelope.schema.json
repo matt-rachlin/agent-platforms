@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://punty.local/schemas/event-envelope.schema.json",
+  "title": "Canonical Event Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_kind",
+    "event_version",
+    "sequence",
+    "global_sequence",
+    "occurred_at",
+    "workspace_id",
+    "aggregate",
+    "actor",
+    "correlation_id",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "event_kind": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+    },
+    "event_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "global_sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "workspace_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "turn_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "agent_instance_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "skill_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "skill_version_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "skill_invocation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hook_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hook_version_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hook_invocation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "repository_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "worktree_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "integration_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "team_instance_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "aggregate": {
+      "type": "object",
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "correlation_id": {
+      "type": "string"
+    },
+    "causation_id": {
+      "description": "The evt_ id of the canonical event that caused this event, or null when this event begins a causal chain. Never an aggregate id (msg_, toolcall_, approval_, modelreq_): those belong in the payload.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^evt_[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "previous_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "event_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

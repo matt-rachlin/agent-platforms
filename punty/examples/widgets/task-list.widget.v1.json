@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "widget_id": "workbench.tasks",
+  "version": "1.0.0",
+  "title": "Task List",
+  "icon": "list-checks",
+  "category": "operations",
+  "factory": "@punty/widgets-tasks#createTaskListWidget",
+  "min_size": {
+    "width": 240,
+    "height": 180
+  },
+  "preferred_region": "left.operations",
+  "required_projections": [
+    "tasks.byWorkspace",
+    "tasks.order"
+  ],
+  "required_services": [
+    "tasks"
+  ],
+  "commands": [
+    "task.create",
+    "task.select"
+  ],
+  "settings_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "showCompleted": { "type": "boolean" }
+    }
+  },
+  "state_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "expandedTaskIds": {
+        "type": "array",
+        "items": { "type": "string" },
+        "uniqueItems": true
+      }
+    }
+  },
+  "migrations": [
+    {
+      "id": "task-list-state-0.9-to-1.0",
+      "from_version": "0.9.0",
+      "to_version": "1.0.0"
+    }
+  ],
+  "slots": [
+    {
+      "id": "task-actions",
+      "accepts": ["task-action"],
+      "cardinality": "many"
+    }
+  ],
+  "capabilities": [
+    "navigation",
+    "selection"
+  ],
+  "compatibility": {
+    "runtime": "^0.1.0",
+    "projections": {
+      "tasks.byWorkspace": "1",
+      "tasks.order": "1"
+    }
+  }
+}

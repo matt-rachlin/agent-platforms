@@ -1,0 +1,1 @@
+Run the bootstrap gate without changing files: `make test-backend`, `python -m compileall -q src`, `PYTHONPATH=src python -m punty.cli doctor`, validate all JSON schemas/examples, start the API on an unused port, probe health/workspaces/runs/static UI, verify a demo event chain, and report failures with exact reproduction commands.
